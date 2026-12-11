@@ -13,10 +13,10 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:group {"className":"su-hero__content","layout":{"type":"constrained","contentSize":"700px","justifyContent":"left"}} -->
 <div class="wp-block-group su-hero__content">
 <!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"gold"} --><p class="is-style-eyebrow has-gold-color has-text-color">Shepherd Universe</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":1,"textColor":"white","fontSize":"display"} --><h1 class="wp-block-heading has-white-color has-text-color has-display-font-size">Every Dog Has a <em class="su-serif-accent">Story.</em></h1><!-- /wp:heading -->
-<!-- wp:paragraph {"className":"is-style-standfirst","textColor":"cream","fontSize":"lg"} --><p class="is-style-standfirst has-cream-color has-text-color has-lg-font-size">Welcome to a universe built around dogs: stories that move you, gear worth owning, a community that understands, and trusted help close to home.</p><!-- /wp:paragraph -->
-<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"is-style-accent"} --><div class="wp-block-button is-style-accent"><a class="wp-block-button__link wp-element-button" href="/magazine/">Read the stories</a></div><!-- /wp:button -->
-<!-- wp:button {"className":"is-style-ghost-light"} --><div class="wp-block-button is-style-ghost-light"><a class="wp-block-button__link wp-element-button" href="/community/join/">Create your dog’s profile</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+<!-- wp:heading {"level":1,"textColor":"white","fontSize":"display"} --><h1 class="wp-block-heading has-white-color has-text-color has-display-font-size">Every Look, Every Phase, Every Mile With Your <em class="su-serif-accent">German Shepherd.</em></h1><!-- /wp:heading -->
+<!-- wp:paragraph {"className":"is-style-standfirst","textColor":"cream","fontSize":"lg"} --><p class="is-style-standfirst has-cream-color has-text-color has-lg-font-size">Heartfelt stories, calm step-by-step guides, and gear that actually solves problems, from the land-shark weeks to your hundredth trail together.</p><!-- /wp:paragraph -->
+<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"is-style-accent"} --><div class="wp-block-button is-style-accent"><a class="wp-block-button__link wp-element-button" href="/magazine/">Explore Stories &amp; Guides</a></div><!-- /wp:button -->
+<!-- wp:button {"className":"is-style-ghost-light"} --><div class="wp-block-button is-style-ghost-light"><a class="wp-block-button__link wp-element-button" href="/shop/">Shop Top Picks</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
 <!-- wp:html -->

@@ -2,6 +2,8 @@
 
 Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshipping storefront.
 
+> **Current direction (2026-12-11): "Kennel & Hearth".** The palette and type in `US_GSD_WEB_TEMPLATE_BLUEPRINT.md` §3 supersede the navy/gold values below. In the theme, color slugs keep their old names (`navy` = Espresso #1A1409, `charcoal` = Cocoa #412A21, `gold` = Ribbon Gold #F2C14E, `gold-ink` = Terracotta Deep #A8432A, `slate-dark` = Stone #6B5D52), so templates did not need rewriting.
+>
 > **Phase 3 update (website preview).** Research basis: `COMPETITOR_DESIGN_RESEARCH.md`. Additions below take precedence over older notes in this file.
 >
 > - **Hero headline:** "Every Dog Has a Story." (chosen over "Welcome to a Universe Built Around Dogs." and "Where Every Dog Belongs."). It is emotional and editorial, and it ties directly to dog profiles and member stories. The other two lines are reused: "Welcome to a universe built around dogs" opens the hero standfirst, and "Where every dog belongs." heads the Community page.

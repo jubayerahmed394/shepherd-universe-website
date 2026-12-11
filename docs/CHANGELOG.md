@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-11: Kennel & Hearth re-skin (WordPress theme 0.4.0)
+### Changed
+- WordPress theme re-skinned to the US German Shepherd blueprint (`US_GSD_WEB_TEMPLATE_BLUEPRINT.md`): espresso / cocoa / terracotta / ribbon gold / cream palette (existing color slugs kept, values changed; new `warm` and `terracotta` tokens), warm white page background.
+- Fonts: Poppins (headings), Inter (body), Oswald (labels and eyebrows), Lora italic (standfirsts and quotes), all self-hosted (OFL). Manrope, DM Sans and Source Serif 4 removed.
+- Hero now uses "Every Look, Every Phase, Every Mile With Your German Shepherd." with "Explore Stories & Guides" and "Shop Top Picks".
+### Fixed
+- Wider Poppins headings caused 2–7 px horizontal overflow on Community, Join and Partners at phone and tablet widths: grid tracks now `minmax(0, 1fr)`, form fields `box-sizing: border-box`, post action buttons wrap.
+### Tests
+- 289 browser checks and 129 PHP checks passing after the re-skin.
+
+## 2026-12-11: Static website template (`site-template/`)
+- Standalone, responsive HTML/CSS/JS template (Home, feed, article, Gear & Guides) with all copy in `assets/js/content.js` and a single-file preview build. 93 browser and accessibility checks passing.
+
 ## 2026-12-11: Phase 3 (Website design & live preview)
 ### Added
 - `docs/COMPETITOR_DESIGN_RESEARCH.md`: The Dodo homepage and article inspected by direct fetch and headless render. What to learn, what must differ, opportunities.

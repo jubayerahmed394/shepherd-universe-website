@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SU_THEME_VERSION', '0.3.0' );
+define( 'SU_THEME_VERSION', '0.4.0' );
 
 add_action(
 	'after_setup_theme',
@@ -41,7 +41,7 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		foreach ( array( 'manrope-latin-wght-normal.woff2', 'dm-sans-latin-wght-normal.woff2' ) as $font ) {
+		foreach ( array( 'poppins-latin-800-normal.woff2', 'inter-latin-wght-normal.woff2' ) as $font ) {
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 				esc_url( get_theme_file_uri( 'assets/fonts/' . $font ) )

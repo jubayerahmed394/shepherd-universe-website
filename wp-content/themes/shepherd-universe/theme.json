@@ -14,28 +14,38 @@
 			"palette": [
 				{
 					"slug": "navy",
-					"name": "Deep Navy",
-					"color": "#101D2D"
+					"name": "Espresso",
+					"color": "#1A1409"
 				},
 				{
 					"slug": "charcoal",
-					"name": "Charcoal",
-					"color": "#202329"
+					"name": "Cocoa",
+					"color": "#412A21"
 				},
 				{
 					"slug": "gold",
-					"name": "Warm Gold",
-					"color": "#C6A66B"
+					"name": "Ribbon Gold",
+					"color": "#F2C14E"
 				},
 				{
 					"slug": "gold-ink",
-					"name": "Gold Ink (text on light, 4.7:1 on cream)",
-					"color": "#856629"
+					"name": "Terracotta Deep (accent text, 5.7:1 on warm white)",
+					"color": "#A8432A"
+				},
+				{
+					"slug": "terracotta",
+					"name": "Terracotta (panels, large text)",
+					"color": "#C25133"
 				},
 				{
 					"slug": "cream",
-					"name": "Warm Cream",
-					"color": "#F5F1E9"
+					"name": "Cream",
+					"color": "#F0E6DA"
+				},
+				{
+					"slug": "warm",
+					"name": "Warm White (page background)",
+					"color": "#FBF8F3"
 				},
 				{
 					"slug": "white",
@@ -44,23 +54,23 @@
 				},
 				{
 					"slug": "slate",
-					"name": "Slate Grey (large text only)",
-					"color": "#777D87"
+					"name": "Stone Light (large text only)",
+					"color": "#8A7D72"
 				},
 				{
 					"slug": "slate-dark",
-					"name": "Slate Grey Dark (small text)",
-					"color": "#5F656E"
+					"name": "Stone (small text)",
+					"color": "#6B5D52"
 				},
 				{
 					"slug": "hairline",
 					"name": "Hairline",
-					"color": "#E3DDD0"
+					"color": "#E5D9CB"
 				},
 				{
 					"slug": "navy-soft",
-					"name": "Navy Soft",
-					"color": "#1B2B40"
+					"name": "Espresso Soft",
+					"color": "#2B2117"
 				}
 			]
 		},
@@ -71,66 +81,82 @@
 			"fontFamilies": [
 				{
 					"slug": "heading",
-					"name": "Manrope",
-					"fontFamily": "Manrope, \"Helvetica Neue\", Arial, sans-serif",
+					"name": "Poppins",
+					"fontFamily": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "Manrope",
-							"fontWeight": "200 800",
+							"fontFamily": "Poppins",
+							"fontWeight": "600",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/manrope-latin-wght-normal.woff2"
+								"file:./assets/fonts/poppins-latin-600-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/poppins-latin-700-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Poppins",
+							"fontWeight": "800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/poppins-latin-800-normal.woff2"
 							]
 						}
 					]
 				},
 				{
 					"slug": "body",
-					"name": "DM Sans",
-					"fontFamily": "\"DM Sans\", \"Helvetica Neue\", Arial, sans-serif",
+					"name": "Inter",
+					"fontFamily": "Inter, \"Helvetica Neue\", Arial, sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "100 1000",
+							"fontFamily": "Inter",
+							"fontWeight": "100 900",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/dm-sans-latin-wght-normal.woff2"
-							]
-						},
-						{
-							"fontFamily": "DM Sans",
-							"fontWeight": "100 1000",
-							"fontStyle": "italic",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/dm-sans-latin-wght-italic.woff2"
+								"file:./assets/fonts/inter-latin-wght-normal.woff2"
 							]
 						}
 					]
 				},
 				{
 					"slug": "serif",
-					"name": "Source Serif 4",
-					"fontFamily": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+					"name": "Lora (italic)",
+					"fontFamily": "Lora, Georgia, \"Times New Roman\", serif",
 					"fontFace": [
 						{
-							"fontFamily": "Source Serif 4",
-							"fontWeight": "200 900",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/source-serif-4-latin-wght-normal.woff2"
-							]
-						},
-						{
-							"fontFamily": "Source Serif 4",
-							"fontWeight": "200 900",
+							"fontFamily": "Lora",
+							"fontWeight": "400 700",
 							"fontStyle": "italic",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/source-serif-4-latin-wght-italic.woff2"
+								"file:./assets/fonts/lora-latin-wght-italic.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "label",
+					"name": "Oswald (labels)",
+					"fontFamily": "Oswald, \"Arial Narrow\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Oswald",
+							"fontWeight": "200 700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/oswald-latin-wght-normal.woff2"
 							]
 						}
 					]
@@ -285,7 +311,7 @@
 	},
 	"styles": {
 		"color": {
-			"background": "var(--wp--preset--color--white)",
+			"background": "var(--wp--preset--color--warm)",
 			"text": "var(--wp--preset--color--charcoal)"
 		},
 		"spacing": {
