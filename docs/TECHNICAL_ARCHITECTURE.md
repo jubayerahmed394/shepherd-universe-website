@@ -39,8 +39,13 @@ shepherd-universe/                 (git repo root — tracks ONLY our code + doc
 ├── docs/                          all project documentation
 ├── design/                        mockups, tokens export, image briefs
 ├── tools/
-│   ├── setup-local.sh             reproducible local install (WP-CLI)
-│   └── plugins.txt                pinned plugin list
+│   ├── setup-local.sh             reproducible local install (WP-CLI); `serve` starts the dev server
+│   ├── wp                         WP-CLI wrapper for ./wordpress
+│   ├── router.php                 PHP dev-server router
+│   ├── seed-local.php             local pages + labelled sample content (and `remove`)
+│   ├── make-placeholders.php      labelled placeholder images
+│   ├── sample-media/              placeholder JPGs for seeding
+│   └── plugins.txt                pinned plugin list (from Phase 3)
 ├── tests/
 │   ├── php/                       PHPUnit (WP test suite) for shepherd-core
 │   └── e2e/                       Playwright: flows, mobile, a11y (axe)
@@ -85,6 +90,19 @@ Third-party plugins are **not committed**. They are installed by version from `t
 - Products in a review article are linked as *affiliate* with automatic `rel="sponsored nofollow"` and a disclosure notice.
 - Creating a public dog profile posts a BuddyPress activity item ("X added a dog").
 - Directory listings use the shared breed taxonomy for breeders/rescues.
+
+## 4a. Implemented in Phase 2
+
+| Component | File | Purpose |
+|---|---|---|
+| Module detection | `shepherd-core/src/Modules.php` | A division is "active" only when its plugin is loaded; checkout flag; local-only design preview |
+| Roles | `src/Roles.php` | 6 custom roles, versioned re-sync, `su_member` default role |
+| Taxonomies | `src/Taxonomies.php` | `su_breed` shared taxonomy, seeded categories/tags |
+| Section visibility | `src/SectionVisibility.php` | Hides homepage sections that would be empty or link to unbuilt features |
+| Magazine routes | `src/MagazineRoutes.php` | Makes `/magazine/{category}/{article}/` resolve. Needed because the category base and permalink prefix are both `magazine` |
+| Environment guard | `mu-plugins/su-env.php` | No outgoing email and `noindex` outside production |
+
+**Local runtime:** PHP built-in server + `tools/router.php` (pretty permalinks without Apache). On real hosting, Apache/Nginx rewrite rules replace the router.
 
 ## 5. Checkout lock (Store)
 

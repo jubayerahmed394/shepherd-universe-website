@@ -32,8 +32,8 @@ German Shepherds are the flagship breed, but every breed is supported. A shared 
 |---|---|---|
 | 0 Audit | `AUDIT_REPORT.md` | ✅ Done |
 | 1 Architecture & planning | The docs in `/docs` | ✅ Initial drafts done, need owner review |
-| 2 Core design | Block theme, design tokens, header/footer/home, cards | ⏳ Next |
-| 3 Magazine | Article template, TOC, sources, reading time, save | — |
+| 2 Core design | Block theme, design tokens, header/footer/home, cards | ✅ Done, pending owner review |
+| 3 Magazine | Article template, TOC, sources, reading time, save | ⏳ Next |
 | 4 Store | WooCommerce catalogue + affiliate, checkout disabled | — |
 | 5 Community | BuddyPress + My Dogs + moderation | — |
 | 6 Academy | Tutor LMS structure and templates | — |
@@ -46,12 +46,12 @@ German Shepherds are the flagship breed, but every breed is supported. A shared 
 
 | # | Decision | Why it matters | Blocking? |
 |---|---|---|---|
-| D1 | **Create a private GitHub repo** (or approve me to push to one you name) | This cloud session is temporary, so work is lost without a remote | **Yes, before Phase 2 ends** |
-| D2 | Approve local dev setup in this container: install MariaDB from Ubuntu packages, download WP-CLI and WordPress core | Needed to run and test WordPress here. Free, and affects this container only | **Yes, for Phase 2** |
+| D1 | **OPEN:** **Create a private GitHub repo** (or approve me to push to one you name) | This cloud session is temporary, so work is lost without a remote | **Yes, before Phase 2 ends** |
+| D2 | ✅ Approved 2026-12-11. Local dev setup in this container: install MariaDB from Ubuntu packages, download WP-CLI and WordPress core | Needed to run and test WordPress here. Free, and affects this container only | **Yes, for Phase 2** |
 | D3 | Hosting choice (later) | Staging and launch | No, Phase 10 |
 | D4 | Email (SMTP) provider | Registration and notification email delivery | No, Phase 5 |
 | D5 | Photography source: your own photos, or a licensed stock source | Premium look depends on it | No, placeholders until then |
-| D6 | Heading font: **Manrope** (recommended, calmer and more premium) or Poppins | Design system | No, defaulted to Manrope |
+| D6 | Heading font: **Manrope** (implemented) or Poppins | Design system | No. Switching is a one-line change in `theme.json` |
 | D7 | Group discussions: BuddyPress group activity (no extra plugin) vs. adding bbPress forums | Plugin count vs. threaded forums | No, Phase 5 |
 
 ## 5. What is explicitly out of scope until approved

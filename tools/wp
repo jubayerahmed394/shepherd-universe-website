@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Convenience wrapper: tools/wp <command>  (runs WP-CLI against ./wordpress)
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+EXTRA=(); [[ $EUID -eq 0 ]] && EXTRA=(--allow-root)
+exec "$ROOT/tools/bin/wp" --path="$ROOT/wordpress" "${EXTRA[@]}" "$@"

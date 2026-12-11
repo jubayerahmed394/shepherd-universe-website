@@ -24,6 +24,9 @@ Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshippin
 | Gold on White | 2.32 : 1 | ❌ Never for text. Decorative only |
 | White on Gold | 2.32 : 1 | ❌ Gold buttons use **navy** text (7.34 : 1) |
 
+### Focus indicators
+Gold on white is only 2.32 : 1, below the 3 : 1 that WCAG 2.2 requires for focus indicators. Focus rings are therefore **3px navy on light surfaces** and **3px gold on navy surfaces** (header, footer, hero, dark sections, open menu).
+
 ## 2. Typography
 
 | Role | Font | Notes |
@@ -34,7 +37,9 @@ Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshippin
 
 All are SIL Open Font License, **self-hosted** (no Google Fonts requests, which is better for privacy and performance). Only the needed weights are subset as `woff2`.
 
-Fluid scale (`clamp`): xs 0.8125 · sm 0.875 · base 1 · md 1.125 · lg 1.375 · xl 1.75 · 2xl 2.25 · 3xl 3 · display 3.5–4.5 rem.
+Fluid scale (`clamp`), as `theme.json` slugs: `xs` 0.8125 · `sm` 0.875 · `base` 1 · `md` 1.0625–1.1875 · `lg` 1.1875–1.5 · `xl` 1.4–2 · `xxl` 1.75–2.625 · `xxxl` 2.125–3.5 · `display` 2.625–5 rem.
+
+> Slugs must not start with a digit: WordPress turns `2xl` into the CSS variable `--2-xl`, which silently breaks references. That is why `xxl`/`xxxl` are used.
 Line height: body 1.65, headings 1.15. Measure: articles max 68ch.
 
 ## 3. Spacing & layout
@@ -58,6 +63,19 @@ Line height: body 1.65, headings 1.15. Measure: articles max 68ch.
 | Dog card | Portrait 4:5 photo, name, breed, owner. Respects visibility |
 | Course card | Image, level, lessons count, instructor |
 | Disclosure notice | Cream box with gold left rule. Used for affiliate/sponsored |
+
+## 4a. Implementation map (Phase 2)
+
+| Element | Where |
+|---|---|
+| Tokens | `wp-content/themes/shepherd-universe/theme.json` |
+| Component CSS | `assets/css/theme.css` (~16 KB, no build step) |
+| Header / footer | `parts/header.html`, `parts/footer.html` (editable in Site Editor) |
+| Homepage | `templates/front-page.html` → 12 patterns `patterns/home-*.php` |
+| Cards | `patterns/card-*.php`; article card lives inside the Query Loop templates |
+| Block styles | Paragraph: Eyebrow, Standfirst. Button: Gold accent, Ghost, Ghost (on dark) |
+| Section visibility classes | `su-requires-{module}`, `su-auto-hide`, `su-preview-only` (handled by shepherd-core) |
+| Placeholders | `assets/img/placeholders/*.webp`: labelled, brand-toned, no photography |
 
 ## 5. Motion
 

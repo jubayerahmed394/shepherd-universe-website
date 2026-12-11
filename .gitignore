@@ -25,3 +25,7 @@ vendor/
 .DS_Store
 /test-results/
 /playwright-report/
+
+# Local-only
+/tools/bin/
+.local-credentials

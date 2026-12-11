@@ -1,0 +1,11 @@
+{
+  "name": "shepherd-universe-e2e",
+  "private": true,
+  "description": "Browser tests for the local Shepherd Universe site. Uses the system Playwright install.",
+  "scripts": {
+    "test": "node run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}

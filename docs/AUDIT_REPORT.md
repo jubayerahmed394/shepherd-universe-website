@@ -32,6 +32,8 @@ Nothing was deleted or overwritten. This is a greenfield project.
 
 **Latest WordPress core (from api.wordpress.org):** 7.2.
 
+> **Update (Phase 2, owner-approved):** MariaDB 10.11.14, WP-CLI and WordPress 7.2 are now installed in this container. WP-CLI runs with `--allow-root` here only because the sandbox runs as root; the scripts add it automatically only when the user is root.
+
 ## 3. Important environment risk: this session is temporary
 
 This container is **ephemeral**. Files here disappear when the session ends unless they are pushed to a git remote (for example a private GitHub repository the owner creates). A local git repository was created, but **it has no remote yet**. This is the most urgent thing to resolve. See "Owner decisions needed" in `PROJECT_PLAN.md`.

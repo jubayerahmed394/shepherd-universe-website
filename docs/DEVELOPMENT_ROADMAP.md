@@ -5,8 +5,8 @@ Every phase ends with: tests run (real results in `TEST_REPORT.md`), docs update
 ## Phase 0: Audit ✅
 ## Phase 1: Architecture & planning ✅ (drafts; pending owner review)
 
-## Phase 2: Core design and local environment (next)
-**Requires approval D2 (local setup) and ideally D1 (git remote).**
+## Phase 2: Core design and local environment ✅ (pending owner review)
+Done 2026-12-11. See `CHANGELOG.md` and `TEST_REPORT.md`. Approval D2 was given; D1 (git remote) is still open.
 1. `tools/setup-local.sh`: install MariaDB, WP-CLI, latest WordPress into `./wordpress/`, link our `wp-content` code, create admin with random password (printed once, never committed).
 2. `shepherd-universe` block theme: `theme.json` tokens, self-hosted fonts, header, footer, nav drawer, buttons.
 3. Card patterns: article, product, directory, dog, course.
@@ -14,7 +14,7 @@ Every phase ends with: tests run (real results in `TEST_REPORT.md`), docs update
 5. `shepherd-core` skeleton: feature flags, `su_breed` taxonomy, roles registered.
 6. Tests: Playwright at 390 / 768 / 1440 widths, keyboard nav of header/drawer, axe accessibility scan.
 
-## Phase 3: Magazine
+## Phase 3: Magazine (next)
 Categories, article template (TOC, reading time, sources block, related, share, save article), author pages, Rank Math Article schema, comment moderation, editorial policy page. Sample content clearly marked as placeholder.
 
 ## Phase 4: Store (checkout disabled)
