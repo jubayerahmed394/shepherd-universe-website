@@ -196,6 +196,60 @@ if ( $priv && $pub ) {
 }
 $check( 'Rank Math: Instant Indexing (external pings) disabled', ! in_array( 'instant-indexing', (array) get_option( 'rank_math_modules' ), true ) );
 
+// ---------- 0.5.0 platform modules ----------
+foreach ( array( 'su_film', 'su_course', 'su_listing', 'su_enquiry' ) as $pt ) {
+	$check( "post type registered: $pt", post_type_exists( $pt ) );
+}
+$check( 'enquiries are not public', ! get_post_type_object( 'su_enquiry' )->public && ! get_post_type_object( 'su_enquiry' )->publicly_queryable );
+$check( 'enquiries cannot be created from the admin UI', 'do_not_allow' === get_post_type_object( 'su_enquiry' )->cap->create_posts );
+foreach ( array( 'su_film_cat' => 7, 'su_course_cat' => 7, 'su_service' => 7 ) as $tax => $n ) {
+	$terms = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => false ) );
+	$check( "$tax seeded with $n terms", ! is_wp_error( $terms ) && count( $terms ) === $n, is_wp_error( $terms ) ? $terms->get_error_message() : (string) count( $terms ) );
+}
+foreach ( array( 'german-shepherds', 'training', 'behaviour', 'health', 'nutrition', 'puppies', 'senior-dogs' ) as $slug ) {
+	$check( "new magazine category exists: $slug", (bool) term_exists( $slug, 'category' ) );
+}
+$check( 'product category training-equipment exists', (bool) term_exists( 'training-equipment', 'product_cat' ) );
+// Film URL parsing: only YouTube / Vimeo, privacy-enhanced embeds.
+$yt = ShepherdCore\Films::video( 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' );
+$check( 'film: YouTube link becomes a youtube-nocookie embed', is_array( $yt ) && str_contains( $yt['embed'] ?? '', 'youtube-nocookie.com/embed/dQw4w9WgXcQ' ), wp_json_encode( $yt ) );
+$vm = ShepherdCore\Films::video( 'https://vimeo.com/76979871' );
+$check( 'film: Vimeo link becomes a dnt=1 player embed', is_array( $vm ) && str_contains( $vm['embed'] ?? '', 'player.vimeo.com/video/76979871' ) && str_contains( $vm['embed'] ?? '', 'dnt=1' ), wp_json_encode( $vm ) );
+$check( 'film: other hosts are rejected', ! ShepherdCore\Films::video( 'https://evil.example/video.mp4' ) );
+$check( 'film: demo films have no video URL (no fake players)', array() === get_posts( array( 'post_type' => 'su_film', 'numberposts' => -1, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_su_demo', 'value' => '1' ), array( 'key' => 'su_video_url', 'value' => '', 'compare' => '!=' ) ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+// Breeds: ten profiles with every section and sources.
+$breed_slugs = array( 'german-shepherd', 'golden-retriever', 'labrador-retriever', 'french-bulldog', 'goldendoodle', 'border-collie', 'rottweiler', 'siberian-husky', 'beagle', 'dachshund' );
+foreach ( $breed_slugs as $slug ) {
+	$t       = get_term_by( 'slug', $slug, 'su_breed' );
+	$missing = $t ? array_filter( array_keys( ShepherdCore\Breeds::SECTIONS ), static fn( $k ) => '' === trim( (string) get_term_meta( $t->term_id, 'su_breed_' . $k, true ) ) ) : array( 'term' );
+	$check( "breed profile complete: $slug", ! $missing, 'missing: ' . implode( ', ', $missing ) );
+}
+// Directory: verified flag rules.
+$listing = get_posts( array( 'post_type' => 'su_listing', 'numberposts' => 1 ) );
+if ( $listing ) {
+	$check( 'demo listings are never verified', ! get_post_meta( $listing[0]->ID, 'su_verified', true ) );
+	$author = get_users( array( 'role' => 'su_member', 'number' => 1 ) );
+	$check( 'members cannot set the verified flag', ! $author || ! user_can( $author[0], 'edit_others_posts' ) );
+}
+// Academy: no course is purchasable or open in the demo.
+$open = get_posts( array( 'post_type' => 'su_course', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => 'su_course_status', 'meta_value' => 'open' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+$check( 'no demo course is marked open for enrolment', array() === $open );
+// Affiliate: route, robots and prices.
+global $wp_rewrite;
+$check( '/go/ID rewrite rule registered', isset( get_option( 'rewrite_rules' )['^go/([0-9]+)/?$'] ) );
+$check( 'robots.txt disallows /go/ when the site is public', str_contains( apply_filters( 'robots_txt', "User-agent: *\n", 1 ), 'Disallow: /go/' ) );
+// SEO guard: demo items excluded from sitemaps.
+$demo_film = get_posts( array( 'post_type' => 'su_film', 'numberposts' => 1, 'meta_key' => '_su_demo', 'meta_value' => '1' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+if ( $demo_film ) {
+	$check( 'sitemap: demo film row is excluded', false === ShepherdCore\Seo::sitemap_entry( array( 'loc' => 'x' ), 'post', $demo_film[0] ) );
+}
+$check( 'sitemap: a normal article row is kept', is_array( ShepherdCore\Seo::sitemap_entry( array( 'loc' => 'x' ), 'post', get_posts( array( 'numberposts' => 1 ) )[0] ) ) );
+// Trending + partnerships plumbing.
+$check( 'view beacon REST route registered', (bool) array_filter( array_keys( rest_get_server()->get_routes() ), static fn( $r ) => str_starts_with( $r, '/shepherd/v1/view' ) ) );
+$check( 'partner form handler registered for visitors', has_action( 'admin_post_nopriv_su_partner' ) && has_action( 'admin_post_su_partner' ) );
+$check( 'enquiry privacy exporter registered', array_key_exists( 'shepherd-enquiries', apply_filters( 'wp_privacy_personal_data_exporters', array() ) ) );
+$check( 'enquiry privacy eraser registered', array_key_exists( 'shepherd-enquiries', apply_filters( 'wp_privacy_personal_data_erasers', array() ) ) );
+
 // ---------- Environment guard ----------
 $sent = wp_mail( 'someone@example.test', 'Test', 'Body' );
 $check( 'local environment suppresses outgoing email (wp_mail short-circuited)', $sent && has_filter( 'pre_wp_mail' ) );

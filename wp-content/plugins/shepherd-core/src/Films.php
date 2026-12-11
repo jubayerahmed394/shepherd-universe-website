@@ -43,25 +43,7 @@ final class Films {
 	}
 
 	public static function register(): void {
-		register_post_type(
-			self::POST_TYPE,
-			array(
-				'labels'        => array(
-					'name'          => __( 'Films', 'shepherd-core' ),
-					'singular_name' => __( 'Film', 'shepherd-core' ),
-					'add_new_item'  => __( 'Add new film', 'shepherd-core' ),
-					'edit_item'     => __( 'Edit film', 'shepherd-core' ),
-					'all_items'     => __( 'All films', 'shepherd-core' ),
-				),
-				'public'        => true,
-				'show_in_rest'  => true,
-				'menu_icon'     => 'dashicons-video-alt3',
-				'menu_position' => 6,
-				'has_archive'   => 'films',
-				'rewrite'       => array( 'slug' => 'films', 'with_front' => false ),
-				'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'custom-fields' ),
-			)
-		);
+		// Taxonomies first: their films/category and films/playlist rules must precede the post type's attachment rule.
 		register_taxonomy(
 			self::TAX_CAT,
 			self::POST_TYPE,
@@ -84,6 +66,25 @@ final class Films {
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
 				'rewrite'           => array( 'slug' => 'films/playlist', 'with_front' => false ),
+			)
+		);
+		register_post_type(
+			self::POST_TYPE,
+			array(
+				'labels'        => array(
+					'name'          => __( 'Films', 'shepherd-core' ),
+					'singular_name' => __( 'Film', 'shepherd-core' ),
+					'add_new_item'  => __( 'Add new film', 'shepherd-core' ),
+					'edit_item'     => __( 'Edit film', 'shepherd-core' ),
+					'all_items'     => __( 'All films', 'shepherd-core' ),
+				),
+				'public'        => true,
+				'show_in_rest'  => true,
+				'menu_icon'     => 'dashicons-video-alt3',
+				'menu_position' => 6,
+				'has_archive'   => 'films',
+				'rewrite'       => array( 'slug' => 'films', 'with_front' => false ),
+				'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'custom-fields' ),
 			)
 		);
 		register_taxonomy_for_object_type( 'su_breed', self::POST_TYPE );
@@ -191,7 +192,13 @@ final class Films {
 			$args['exclude']   = array( get_the_ID() );
 			$args['tax_query'] = $cats ? array( array( 'taxonomy' => self::TAX_CAT, 'terms' => $cats ) ) : array(); // phpcs:ignore WordPress.DB.SlowDBQuery
 		}
+		if ( ! empty( $attrs['skipFeatured'] ) && empty( $tax ) ) {
+			$args['offset'] = 1; // The newest film is already shown by the film-feature block above.
+		}
 		$films = self::query( $args );
+		if ( ! $films && ! empty( $attrs['related'] ) && is_singular( self::POST_TYPE ) ) {
+			$films = self::query( array( 'numberposts' => $args['numberposts'], 'exclude' => array( get_the_ID() ) ) ); // No same-category films yet: show the newest others.
+		}
 		if ( ! $films ) {
 			return ! empty( $attrs['related'] ) ? '' : '<div class="su-empty"><p>' . esc_html__( 'No films here yet. New films are added as they are finished.', 'shepherd-core' ) . '</p></div>';
 		}

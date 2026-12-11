@@ -400,3 +400,15 @@ foreach ( $listings as list( $title, $service, $country, $region, $city, $image 
 	wp_set_object_terms( $id, array( $service ), ShepherdCore\Directory::TAX );
 	set_post_thumbnail( $id, $img( $image ) );
 }
+
+/* ------------------------------------------------------------------ Rank Math: sitemaps for the new content types */
+// Demo items are still excluded per-row by ShepherdCore\Seo::sitemap_entry().
+$su_rm = get_option( 'rank-math-options-sitemap' );
+if ( is_array( $su_rm ) ) {
+	foreach ( array( 'pt_su_film_sitemap', 'pt_su_course_sitemap', 'pt_su_listing_sitemap', 'tax_su_film_cat_sitemap', 'tax_su_playlist_sitemap', 'tax_su_course_cat_sitemap', 'tax_su_service_sitemap' ) as $su_key ) {
+		$su_rm[ $su_key ] = 'on';
+	}
+	update_option( 'rank-math-options-sitemap', $su_rm );
+	delete_transient( 'rank_math_sitemap_cache' );
+	WP_CLI::log( '  Rank Math sitemaps enabled for films, courses, listings and their taxonomies' );
+}

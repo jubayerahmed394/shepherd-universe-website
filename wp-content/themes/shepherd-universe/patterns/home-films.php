@@ -21,6 +21,6 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:shepherd/film-feature /-->
-<!-- wp:shepherd/film-grid {"count":3} /-->
+<!-- wp:shepherd/film-grid {"count":3,"skipFeatured":true} /-->
 </section>
 <!-- /wp:group -->

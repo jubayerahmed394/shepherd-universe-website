@@ -9,7 +9,7 @@
 $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets/img/demo/' . $n . '.webp' ) );
 ?>
 <!-- wp:html -->
-<section class="su-dir-hero"><img class="su-dir-hero__img" src="<?php echo $su_img( 'directory-hero' ); ?>" alt="" fetchpriority="high" decoding="async"><div class="su-dir-hero__inner"><p class="is-style-eyebrow">Pet Directory</p><h1 class="su-dir-hero__title">Find trusted care for your dog.</h1><p class="is-style-standfirst">Trainers, groomers, vets, boarding, walkers and responsible breeders across the United States, United Kingdom, Canada and Australia.</p></div></section>
+<section class="su-dir-hero"><img class="su-dir-hero__img" src="<?php echo $su_img( 'directory-hero' ); ?>" alt="" fetchpriority="high" decoding="async"><div class="su-dir-hero__inner"><p class="is-style-eyebrow">Pet Directory</p><h1 class="su-dir-hero__title">Find trusted care for your dog.</h1><p class="is-style-standfirst">Trainers, groomers, vets, boarding, walkers, rescues and pet-friendly places across the United States, United Kingdom, Canada and Australia.</p></div></section>
 <!-- /wp:html -->
 <!-- wp:group {"tagName":"section","className":"su-section su-directory-page","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
 <section class="wp-block-group su-section su-directory-page" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">

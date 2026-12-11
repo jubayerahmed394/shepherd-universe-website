@@ -1,5 +1,5 @@
 /**
- * Shepherd Universe — browser test suite (Phase 2).
+ * Shepherd Universe — browser test suite (Phase 2, extended for 0.5.0 platform modules).
  *
  * Requires the local site running (tools/setup-local.sh serve) and the local
  * seed applied. Run: node tests/e2e/run.mjs   (BASE_URL overrides the target)
@@ -28,7 +28,10 @@ const check = (name, ok, detail = '') => {
 };
 
 const articleUrl = wp('post', 'list', '--post_type=post', '--field=url', '--posts_per_page=1').replace(BASE, '');
-const PAGES = ['/', '/magazine/', '/magazine/news/', articleUrl, '/shop/', '/shop/category/apparel/', '/shop/product/rope-tug-toy/', '/community/', '/community/dogs/', '/community/dogs/nova/', '/academy/', '/directory/', '/partners/', '/about/', '/community/join/', '/breeds/german-shepherd/', '/?s=dog', '/shop/problem/walks-pulling/', '/saved-articles/'];
+const PAGES = ['/', '/magazine/', '/magazine/news/', articleUrl, '/shop/', '/shop/category/apparel/', '/shop/product/rope-tug-toy/', '/community/', '/community/dogs/', '/community/dogs/nova/', '/academy/', '/directory/', '/partners/', '/about/', '/community/join/', '/breeds/german-shepherd/', '/?s=dog', '/shop/problem/walks-pulling/', '/saved-articles/',
+	'/films/', '/films/category/gsd-stories/', '/films/born-to-work-a-day-with-search-and-rescue-shepherds/', '/breeds/', '/breeds/goldendoodle/',
+	'/academy/courses/', '/academy/courses/responsible-ownership-essentials/', '/academy/topic/puppy-foundations/',
+	'/directory/listing/example-dog-walkers/', '/directory/service/veterinarians/', '/shop/category/training-equipment/'];
 
 const browser = await chromium.launch();
 
@@ -107,7 +110,7 @@ for (const [label, [w, h]] of Object.entries(VIEWPORTS)) {
 	const p = await ctx.newPage();
 	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 	const openBtn = p.locator('header nav.su-primary-nav .wp-block-navigation__responsive-container-open');
-	const magLink = p.locator('header nav.su-primary-nav a', { hasText: 'Dog Magazine' });
+	const magLink = p.locator('header nav.su-primary-nav a', { hasText: /^Magazine$/ }).first();
 
 	if (label === 'desktop') {
 		check('[desktop] menu links visible inline', await magLink.isVisible());
@@ -157,16 +160,16 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const p = await ctx.newPage();
-	const ALL = ['su-featured', 'su-feed', 'su-films', 'su-breeds', 'su-store-cats', 'su-products', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-partners', 'su-newsletter'];
+	const ALL = ['su-featured', 'su-feed', 'su-gsd', 'su-films', 'su-breeds', 'su-products', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-partners', 'su-newsletter'];
 	const present = async () => p.evaluate((all) => all.filter((c) => document.querySelector('.' + c)), ALL);
 
 	wp('option', 'update', 'su_design_preview', '0');
 	try {
 		await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 		const live = await present();
-		const unbuilt = ['su-films', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-newsletter'];
-		check('Preview OFF: sections for unbuilt modules are hidden', unbuilt.every((c) => !live.includes(c)), `present: ${live.join(', ')}`);
-		check('Preview OFF: magazine, breeds, shop (WooCommerce active) and partnerships still shown', ['su-featured', 'su-feed', 'su-breeds', 'su-store-cats', 'su-products', 'su-partners'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
+		const unbuilt = ['su-community', 'su-dogs', 'su-newsletter'];
+		check('Preview OFF: sections for unbuilt modules (community, dogs, newsletter) are hidden', unbuilt.every((c) => !live.includes(c)), `present: ${live.join(', ')}`);
+		check('Preview OFF: built modules (magazine, GSD, breeds, films, shop, academy, directory, partnerships) shown', ['su-featured', 'su-feed', 'su-gsd', 'su-breeds', 'su-films', 'su-products', 'su-academy', 'su-directory', 'su-partners'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
 		check('Preview OFF: no example/sample badges on the homepage', (await p.locator('.su-badge').count()) === 0, `${await p.locator('.su-badge').count()} badges`);
 		check('Preview OFF: no preview bar', (await p.locator('.su-preview-bar').count()) === 0);
 	} finally {
@@ -179,18 +182,22 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	await ctx.close();
 }
 
-// ---------- 7. Directory prototype filter ----------
+// ---------- 7. Directory search (server-side filters) ----------
 {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const p = await ctx.newPage();
-	await p.goto(BASE + '/directory/?category=groomers', { waitUntil: 'networkidle' });
-	const visible = await p.locator('.su-listing:visible').count();
-	check('Directory: ?category=groomers shows only groomer demo listings', visible === 1, `${visible} visible`);
-	await p.selectOption('#su-f-cat', '');
-	await p.selectOption('#su-f-country', 'uk');
-	await p.click('.su-finder button[type=submit]');
-	const uk = await p.locator('.su-listing:visible').count();
-	check('Directory: country filter (UK) works from the finder form', uk === 2, `${uk} visible`);
+	await p.goto(BASE + '/directory/?service=groomers', { waitUntil: 'networkidle' });
+	const groomers = await p.locator('.su-listing-card').count();
+	check('Directory: ?service=groomers shows only the groomer listing', groomers === 1, `${groomers} cards`);
+	await p.selectOption('.su-dir-search select[name=service]', '');
+	await p.selectOption('.su-dir-search select[name=country]', 'UK');
+	await Promise.all([p.waitForNavigation(), p.click('.su-dir-search button[type=submit]')]);
+	const uk = await p.locator('.su-listing-card').count();
+	check('Directory: country filter (UK) works from the search form', uk === 2, `${uk} cards`);
+	check('Directory: sample listings are labelled as not real businesses', (await p.locator('.su-listing-card .su-badge', { hasText: 'not a real business' }).count()) === uk);
+	check('Directory: no sample listing carries a Verified badge', (await p.locator('.su-badge--verified').count()) === 0);
+	await p.goto(BASE + '/directory/listing/example-dog-walkers/', { waitUntil: 'networkidle' });
+	check('Listing page: demo listing shows no outbound website link', (await p.locator('.su-listing-details a[rel~="nofollow"], .su-listing-details a[href^="http"]:not([href*="localhost"])').count()) === 0);
 	await ctx.close();
 }
 
@@ -200,9 +207,11 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const p = await ctx.newPage();
 	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-	const picks = await p.locator('.su-picks li').allTextContents();
-	check("Home: Editors' Picks shows 4 curated stories", picks.length === 4, `${picks.length}`);
-	check("Home: Editors' Picks excludes the featured (sticky) story", !picks.some((t) => /German Shepherd, Explained/.test(t)), picks.join(' | '));
+	const picks = await p.locator('.su-trend__item').allTextContents();
+	check('Home: Trending panel lists 3-5 stories', picks.length >= 3 && picks.length <= 5, `${picks.length}`);
+	check('Home: Trending panel excludes the featured (sticky) story', !picks.some((t) => /German Shepherd, Explained/.test(t)), picks.join(' | '));
+	check('Home: Trending is honestly labelled while view data is thin', /Editors.? picks/.test(await p.locator('.su-trend__label').textContent()));
+	check('Home: new hero headline', /Life With Dogs\.\s*Stories Worth Sharing\./.test(await p.locator('.su-hero h1').textContent()));
 	check('Home: filter bar present with "All stories" current', (await p.locator('.su-filterbar .su-fchip[aria-current="page"]').textContent()) === 'All stories');
 	await p.goto(BASE + '/magazine/news/', { waitUntil: 'networkidle' });
 	check('Category page: filter bar highlights the current category', (await p.locator('.su-fchip[aria-current="page"]').textContent()) === 'Dog News');
@@ -253,6 +262,74 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	await p.locator('button.su-save').click();
 	await p.waitForFunction(() => document.querySelector('button.su-save')?.getAttribute('aria-pressed') === 'false', null, { timeout: 5000 }).catch(() => {});
 	check('Clicking again unsaves', (await p.locator('button.su-save').getAttribute('aria-pressed')) === 'false');
+	await ctx.close();
+}
+
+// ---------- 10. Platform modules (0.5.0): films, breeds, shop, academy, partnerships, trending ----------
+{
+	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	const p = await ctx.newPage();
+	// Films: no fake players.
+	await p.goto(BASE + '/films/born-to-work-a-day-with-search-and-rescue-shepherds/', { waitUntil: 'networkidle' });
+	check('Film without a video shows "In production", not a player', (await p.locator('.su-player--pending').count()) === 1 && (await p.locator('.su-player iframe, .su-player__play').count()) === 0);
+	check('Film page shows related films', (await p.locator('.su-film-related .su-film-card').count()) >= 1);
+	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+	const feat = (await p.locator('.su-films .su-film-feature__title').textContent()).trim();
+	const grid = await p.locator('.su-films .su-film-card__title').allTextContents();
+	check('Home films: featured film is not repeated in the grid', grid.length === 3 && !grid.some((t) => t.trim() === feat), `${feat} | ${grid.join(' | ')}`);
+	await p.goto(BASE + '/films/category/documentaries/', { waitUntil: 'networkidle' });
+	check('Empty film category shows an honest empty state', (await p.locator('.su-empty').count()) === 1);
+	// Breeds: ten profiles, each with all sections and sources.
+	const breeds = ['german-shepherd', 'golden-retriever', 'labrador-retriever', 'french-bulldog', 'goldendoodle', 'border-collie', 'rottweiler', 'siberian-husky', 'beagle', 'dachshund'];
+	for (const b of breeds) {
+		const html = await (await p.request.get(`${BASE}/breeds/${b}/`)).text();
+		const sections = (html.match(/class="su-breed-profile__section"/g) || []).length;
+		check(`Breed profile /breeds/${b}/ has 9 sections incl. sources and a vet disclaimer`, sections === 9 && /su-breed-profile__vet/.test(html) && /id="breed-sources"/.test(html), `${sections} sections`);
+	}
+	await p.goto(BASE + '/breeds/', { waitUntil: 'networkidle' });
+	check('Breed hub lists the 10 breeds', (await p.locator('.su-breed-card').count()) === 10);
+	// Shop: compare table, pros/cons, affiliate redirect, prices.
+	await p.goto(BASE + '/shop/category/training-equipment/', { waitUntil: 'networkidle' });
+	check('Training Equipment category has a comparison table', (await p.locator('.su-compare__table tbody tr').count()) >= 2);
+	await p.goto(BASE + '/shop/product/training-treat-pouch/', { waitUntil: 'networkidle' });
+	check('Product page shows pros, cons and dog-size fit', (await p.locator('.su-proscons__col').count()) === 3);
+	check('No invented prices on demo products', (await p.locator('.su-buy .woocommerce-Price-amount, .summary .woocommerce-Price-amount').count()) === 0);
+	const pid = wp('post', 'list', '--post_type=product', '--name=training-treat-pouch', '--field=ID');
+	const go = await p.request.get(`${BASE}/go/${pid}/`, { maxRedirects: 0 });
+	check('/go/ID for a demo product redirects to the shop, not a retailer', go.status() === 302 && /\/shop\/$/.test(go.headers().location || ''), `${go.status()} ${go.headers().location}`);
+	check('/go/ responses are noindex', /noindex/.test(go.headers()['x-robots-tag'] || ''), go.headers()['x-robots-tag']);
+	// Academy: honest status.
+	await p.goto(BASE + '/academy/courses/responsible-ownership-essentials/', { waitUntil: 'networkidle' });
+	check('Course page states it is in development and cannot be bought', /not open for enrolment/i.test(await p.locator('.su-course-details').textContent()));
+	check('Course page has no add-to-cart or enrol button', (await p.locator('button:has-text("Enrol"), a:has-text("Enrol now"), .add_to_cart_button').count()) === 0);
+	// Partnership form: valid, honeypot, tampered nonce.
+	const before = Number(wp('post', 'list', '--post_type=su_enquiry', '--post_status=any', '--format=count'));
+	const fill = async () => {
+		await p.goto(BASE + '/partners/', { waitUntil: 'networkidle' });
+		await p.waitForTimeout(4500);
+		await p.fill('#su-pe-name', 'E2E Test'); await p.fill('#su-pe-company', 'E2E Example Co'); await p.fill('#su-pe-email', 'e2e@example.com');
+		await p.fill('#su-pe-msg', 'Automated test enquiry from the local test suite. Please ignore.'); await p.check('input[name=su_consent]');
+	};
+	const submit = () => Promise.all([p.waitForNavigation(), p.click('.su-partner-form button[type=submit]')]);
+	await fill(); await submit();
+	check('Partner form: valid enquiry shows the thank-you message', (await p.locator('.su-form-done').count()) === 1);
+	await fill(); await p.evaluate(() => { document.querySelector('input[name=website_url]').value = 'http://spam.example'; }); await submit();
+	await fill(); await p.evaluate(() => { document.querySelector('input[name=su_partner_nonce]').value = 'x'; }); await submit();
+	check('Partner form: tampered nonce shows an error', (await p.locator('.su-form-error').count()) === 1);
+	const ids = wp('post', 'list', '--post_type=su_enquiry', '--post_status=any', '--field=ID').split(/\s+/).filter(Boolean);
+	check('Partner form: exactly one enquiry stored (honeypot and bad nonce dropped)', ids.length === before + 1, `${before} -> ${ids.length}`);
+	check('Enquiries are private (not publicly queryable)', (await p.request.get(`${BASE}/?post_type=su_enquiry&p=${ids[0]}`)).status() !== 200 || !(await (await p.request.get(`${BASE}/?post_type=su_enquiry&p=${ids[0]}`)).text()).includes('E2E Example Co'));
+	for (const id of ids.slice(0, ids.length - before)) wp('post', 'delete', id, '--force');
+	// Trending beacon.
+	const aid = wp('post', 'list', '--post_type=post', '--posts_per_page=1', '--field=ID');
+	const clearViews = () => { try { wp('post', 'meta', 'delete', aid, '_su_views'); } catch { /* no views recorded */ } };
+	const ua = `Mozilla/5.0 E2E-${Date.now()}`; // unique per run: the 30-minute dedupe key includes the user agent
+	clearViews();
+	const v1 = await (await p.request.post(`${BASE}/wp-json/shepherd/v1/view/${aid}`, { headers: { 'User-Agent': ua } })).json();
+	const v2 = await (await p.request.post(`${BASE}/wp-json/shepherd/v1/view/${aid}`, { headers: { 'User-Agent': ua } })).json();
+	const vb = await (await p.request.post(`${BASE}/wp-json/shepherd/v1/view/${aid}`, { headers: { 'User-Agent': 'Googlebot/2.1' } })).json();
+	check('View beacon counts once per visitor window and ignores bots', v1.counted === true && v2.counted === false && vb.counted === false, JSON.stringify([v1, v2, vb]));
+	clearViews();
 	await ctx.close();
 }
 

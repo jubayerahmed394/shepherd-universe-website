@@ -170,7 +170,7 @@ final class Directory {
 			$c_opts .= sprintf( '<option value="%s"%s>%s</option>', esc_attr( $code ), selected( $country, $code, false ), esc_html( $name ) );
 		}
 		$form = sprintf(
-			'<form class="su-dir-search" method="get" action="%1$s" role="search"><label><span>%2$s</span><select name="service">%3$s</select></label><label><span>%4$s</span><select name="country">%5$s</select></label><label class="su-dir-search__q"><span>%6$s</span><input type="search" name="q" value="%7$s" placeholder="%8$s"></label><button type="submit">%9$s</button></form>',
+			'<form class="su-dir-search" method="get" action="%1$s" role="search"><label><span>%2$s</span><select name="service">%3$s</select></label><label><span>%4$s</span><select name="country">%5$s</select></label><label class="su-dir-search__q"><span>%6$s</span><input type="search" name="q" value="%7$s" placeholder="%8$s"></label><button type="submit" class="su-btn su-btn--accent">%9$s</button></form>',
 			esc_url( home_url( '/directory/' ) ),
 			esc_html__( 'Service', 'shepherd-core' ),
 			$svc_opts,
