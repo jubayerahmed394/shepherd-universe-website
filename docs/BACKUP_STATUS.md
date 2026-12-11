@@ -14,9 +14,12 @@ _Last checked: 2026-12-11 (Phase One of the "Ultimate Master Prompt")._
 - Git bundle `shepherd-universe-full-history-2026-12-11.bundle` holds every commit, branch and tag. It was sent to the owner as a download. To restore:
   `git clone shepherd-universe-full-history-2026-12-11.bundle shepherd-universe`
 
-## GitHub (`shepherd-universe-website`, private)
-- **Not pushed yet.** This session's GitHub access cannot see a repository with that name. The only Shepherd repository visible is `ShepherdContentPipeline`. Either the repository does not exist yet under the connected account, or the Claude GitHub App is not installed on it.
-- **Deployment caution:** the brief says the repository is connected to Hostinger. If Hostinger auto-deploys a branch, pushing to that branch publishes files to the live domain. This repository is **not** a deployable WordPress root: it holds docs, tests and tools, and WordPress core is not in it. Before the first push, confirm which branch Hostinger deploys and whether auto-deploy is on. See the launch plan.
+## GitHub (`jubayerahmed394/shepherd-universe-website`, private)
+- The repository was empty. On 2026-12-11 the full history was pushed and verified: remote and local commit IDs match.
+  - `claude/full-history-backup` holds all 16 commits (`main` from this repository). GitHub made it the default branch because it was the first branch pushed.
+  - `claude/deploy-wp-content` holds only the deployable code (`themes/shepherd-universe`, `plugins/shepherd-core`, `mu-plugins/su-env.php`), split out from `wp-content/`.
+- **`main` deliberately does not exist on GitHub yet.** Hostinger auto-deploys `main`, so creating it is a public launch and needs the owner's explicit approval. When approved, `main` should get the contents of `claude/deploy-wp-content`, and Hostinger's Git install path should be the WordPress site's `public_html/wp-content`, not `public_html`.
+- Claude Code cloud sessions may only push branches named `claude/...`. A push of other branch names and the tag was refused (HTTP 403). The recovery tag therefore exists only locally and in the bundle; the tagged commit itself is on `claude/full-history-backup`.
 
 ## Live domain (read-only check, 2026-12-11)
 - `shepherduniverse.com` resolves to 2.57.91.91 with Hostinger nameservers (`dns-parking.com`). It serves Hostinger's "Parked Domain" page, so there is no existing production site to overwrite.
