@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-11: Editorial Noir redesign + platform modules (shepherd-core 0.5.0, theme 0.5.0)
+Approved by the owner: the design switch, new categories, breeds, shop features, the redesigned homepage, Shepherd Universe Films and the remaining phases. The brief arrived cut off partway through Phase 9 ("Advanced Training"), so **Phase 9 onwards (Academy, Directory, Partnerships, SEO and launch readiness) was inferred** from the earlier phases and the site's existing divisions. Please confirm or correct this scope.
+### Changed
+- **Palette "Editorial Noir"**: espresso black `#141210`, charcoal `#2E2A25`, warm cream `#F3EDE2`, page `#FAF7F1`, muted gold `#C2A162` (accents only), `#7A5A26` for gold text on light backgrounds, white. The old slugs are kept, so content keeps working. Contrast pairs checked (all ≥ 4.5:1 for text).
+- **Hero**: "Life With Dogs. Stories Worth Sharing." plus the approved supporting line, German Shepherd photography, and the CTAs "Explore Stories" and "Discover Products". The division strip now has 7 items, including Films and Partnerships.
+- **Homepage order**: hero → filter bar → featured story + Trending → latest articles → German Shepherd Universe → Breed Universe → Films → featured products → community → dog profiles → Academy → Directory → Partnerships → newsletter.
+- **Header**: Magazine, Films, Breeds, Shop, Community, Academy, Directory, Partnerships, About (submenus). **Footer**: adds Films and the Breed Universe hub.
+### Added
+- **Magazine categories** (12 in the nav): German Shepherds, Training, Behaviour, Health, Nutrition, Puppies, Senior Dogs added. Existing categories and article URLs are unchanged (verified).
+- **Trending** (`src/Trending.php`): a cookieless view beacon (`POST /wp-json/shepherd/v1/view/<id>`, 30-minute salted dedupe, bots ignored). The panel shows "Most read" only once at least 3 stories have 5 or more views in 14 days. Until then it honestly shows "Editors' picks".
+- **Breed Universe** (`src/Breeds.php`): 10 breed profiles (GSD, Golden, Labrador, French Bulldog, Goldendoodle, Border Collie, Rottweiler, Husky, Beagle, Dachshund). Each covers overview, history, temperament, exercise, grooming, training, general health (with a vet disclaimer), lifestyle and sources (AKC, OFA, The Kennel Club; links checked). There is a facts strip, on-page navigation and a `/breeds/` hub. New breeds are added as terms with fields, with no code changes.
+- **Shepherd Universe Films** (`src/Films.php`): `su_film` (`/films/`), with categories (7) and playlists. Supported sources are YouTube (privacy-enhanced embeds) and Vimeo (`dnt=1`) only, using a click-to-load player with a consent line. A film without a video shows "In production"; **there are no fake players**. Also feature, grid, chips and related films.
+- **Shop features** (`src/Affiliate.php`): pros, cons and recommended dog sizes on product pages, plus comparison tables on category and problem pages. Tracked affiliate links go through `/go/<id>/` (302, noindex, bot-filtered click counts, disallowed in robots.txt); demo or invalid products go to the shop. External prices appear only with an editor's "price checked" date. New Training Equipment category.
+- **Academy** (`src/Academy.php`): `su_course` (`/academy/courses/`), with topics (7), level, length, lessons, outcomes and outline. Statuses are In development / Waitlist / Open. All 7 sample courses are "In development", with **no enrolment or payment**.
+- **Directory** (`src/Directory.php`): `su_listing`, with services (7) and countries US, UK, CA and AU. Server-side search by service, country and keyword. Sample listings are labelled "Sample listing: not a real business" and show no website link. Only staff can set "Verified", never on samples.
+- **Partnerships** (`src/Partnerships.php`): a working enquiry form stored as private `su_enquiry` posts. Protections: nonce, honeypot, signed time trap, rate limit of 5 per hour per hashed IP, and required consent. It is included in personal-data export and erase. **No email is sent.**
+- **SEO guard** (`src/Seo.php`): sample films, courses and listings are `noindex` and left out of the Rank Math sitemaps. Sitemaps are enabled for the new types.
+### Fixed
+- Film category and playlist URLs returned 404 because the post type's attachment rule shadowed them. Taxonomies are now registered first.
+- Old warm-palette colours (`rgba(242,193,78…)`, `rgba(26,20,9…)`) left in CSS have been replaced.
+- Copy that over-promised was rewritten: "Your dashboard keeps your place" (no dashboard exists) and "responsible breeders" in the directory (there is no breeder category).
+### Tests
+- **533 browser checks** (Playwright + axe-core, 3 viewports) and **189 PHP checks**, all passing on 2026-12-11.
+
 ## 2026-12-11: Magazine completion + template features in WordPress (shepherd-core 0.4.0)
 ### Added
 - **Rank Math SEO 1.0.284** (free), installed locally and configured: titles and meta descriptions, Organization / WebSite / Article / BreadcrumbList / Person schema, XML sitemap (posts, pages, products, public dog profiles, categories, breeds, product categories). Disabled for privacy and cost: Instant Indexing (external IndexNow pings), Analytics connect, Content AI, AI Visibility, unused integrations; usage tracking off.

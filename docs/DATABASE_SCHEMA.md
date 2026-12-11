@@ -75,6 +75,20 @@ Status (`new` → `contacted` → `in_discussion` → `won` / `lost`), company, 
 - Account self-deletion: BuddyPress setting "allow members to delete their account" ON, plus a confirmation step.
 - Private dogs and members-only fields are excluded from sitemaps, search, and REST for unauthorized users.
 
+## 5b. 0.5.0 content types (implemented)
+
+| Type | Public URL | Taxonomies | Meta (all `register_post_meta`, sanitised, edit-capability auth) |
+|---|---|---|---|
+| `su_film` | `/films/<slug>/` (archive `/films/`) | `su_film_cat` (`/films/category/`), `su_playlist` (`/films/playlist/`), `su_breed` | `su_video_url` (YouTube/Vimeo only), `su_duration`, `_su_demo` |
+| `su_course` | `/academy/courses/<slug>/` | `su_course_cat` (`/academy/topic/`) | `su_level`, `su_course_status` (development, waitlist, open), `su_length`, `su_lessons`, `su_outcomes`, `_su_demo` |
+| `su_listing` | `/directory/listing/<slug>/` (no archive; search on `/directory/`) | `su_service` (`/directory/service/`) | `su_country` (US/UK/CA/AU), `su_region`, `su_city`, `su_website`, `su_area`, `su_verified` (staff only), `_su_demo` |
+| `su_enquiry` | none (private, admin only, cannot be created in admin) | none | `su_name`, `su_company`, `su_email`, `su_type`, message (post content), `su_consent` (time). No IP stored; the rate limiter keeps a salted IP hash in a 1-hour transient only. |
+
+**Breed term meta** (`su_breed`): `su_breed_{overview,history,temperament,exercise,grooming,training,health,lifestyle,sources}`, `su_fact_{origin,size,energy,coat,status}`, `su_order`.
+**Product meta added**: `su_pros`, `su_cons` (one per line), `su_dog_sizes` (small, medium, large, giant), `su_price_checked` (date), `_su_clicks` and `_su_clicks_YYYYMM` (affiliate redirect counts).
+**Post meta added**: `_su_views` (day → count map, 30 days kept) for Trending.
+**Note**: the earlier plan's `su_partner_lead` pipeline (section 4) is not built yet. `su_enquiry` is the simpler, implemented intake.
+
 ## 6. Why no custom tables (yet)
 
 All `shepherd-core` data volumes in year one are small enough for posts and meta. Saved articles and reports are the candidates to migrate if they grow. Any future table will be documented here with the reason.

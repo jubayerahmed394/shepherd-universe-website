@@ -58,6 +58,14 @@ Each role will have an automated test (Phase 9) asserting both allowed and **den
 - Affiliate/sponsored disclosure on every relevant page (US FTC endorsement guidance; UK ASA/CAP).
 - Minimum age for registration stated in Terms (owner to decide).
 
+## 4b. Controls added in 0.5.0
+- **Partnership enquiry form**: WordPress nonce, hidden honeypot field, signed timestamp (HMAC with site salts; rejected under 4 seconds or over 1 day), rate limit of 5 per hour per salted IP hash (raw IPs are never stored), required consent, length limits, post/redirect/get. Bots receive a fake success so they learn nothing. Entries are private `su_enquiry` posts and are included in personal-data export and erase. No email is sent.
+- **Affiliate redirect `/go/<id>/`**: only published, non-demo external products with an editor-entered `http(s)` URL redirect; everything else goes to the shop (no open redirect). Responses are `noindex, nofollow` and no-cache; bots are not counted.
+- **Video embeds**: only YouTube (`youtube-nocookie.com`) and Vimeo (`dnt=1`) URLs are accepted. The iframe loads only after a click; `player.js` allow-lists the two hosts.
+- **Directory "Verified"**: only users with `edit_others_posts` can set it, never on demo listings.
+- **View beacon**: no cookies; the dedupe key is a salted HMAC of IP + user agent + post, kept 30 minutes; bot user agents are ignored.
+- **Demo content**: `_su_demo` films, courses and listings are `noindex` and excluded from sitemaps, so they cannot leak into search if not deleted before launch.
+
 ## 5. Known security issues
 
-None yet. No code exists. Tracked here going forward.
+None open as of 2026-12-11. Tracked here going forward.

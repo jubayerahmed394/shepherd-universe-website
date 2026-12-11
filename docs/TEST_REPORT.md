@@ -13,9 +13,17 @@ Only results from tests that were actually executed are recorded here.
 | 2026-12-11 | 3 | PHP integration checks (roles, dogs, store lock) | 129 | 129 | 0 |
 | 2026-12-11 | 3b | Browser suite (+ Editors' Picks, filter bar, problem gear, SEO, sitemap privacy, saved-article flow) | 336 | 336 | 0 |
 | 2026-12-11 | 3b | PHP checks (+ saved articles, privacy export/erase, editorial checklist, Rank Math sitemap filter) | 140 | 140 | 0 |
+| 2026-12-11 | 0.5.0 | Browser suite (35 pages × 3 viewports, axe, + films, 10 breed profiles, compare/pros-cons, /go/ redirect, academy honesty, directory search, partner form valid/honeypot/bad-nonce, view beacon) | 533 | 533 | 0 |
+| 2026-12-11 | 0.5.0 | PHP checks (+ new post types/taxonomies, film URL parsing, breed completeness, verified-flag rules, robots, sitemap guard, privacy exporters) | 189 | 189 | 0 |
 | 2026-12-11 | 3 | Static preview export check (`static-test`: 11 pages, links, console, menu drawer) | 1 run | ✅ | – |
 
 **Environment:** local cloud container, WordPress 7.2, PHP 8.3.6, MariaDB 10.11.14, PHP built-in server on `localhost:8080`, local seed applied (design preview on, except where a test switches it off).
+
+## 0.5.0: what was added and covered
+- Every new route returns 200 with no console errors, no PHP notices and no horizontal overflow at 390, 820/768 and 1440 px (separate route sweep: 72 page loads, 0 flagged).
+- axe-core WCAG A/AA: no serious or critical violations on any page in the suite. One contrast issue (the "Featured film" eyebrow) was found by the suite and fixed.
+- The first run found 8 failures: nav tests looked for the old "Dog Magazine" label, `/go/` for demo products lacked `X-Robots-Tag`, and the eyebrow contrast issue. All were fixed and re-run.
+- A manual browser check of the partner form (outside the suite) also passed: valid → stored privately, honeypot → fake success and nothing stored, tampered nonce → error.
 
 ## How to run
 

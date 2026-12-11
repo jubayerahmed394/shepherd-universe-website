@@ -20,6 +20,10 @@ Competitor research, Dodo-inspired but original design direction, all division l
 ## Phase 3b: Magazine completion ✅
 Rank Math SEO, editorial checklist and sources box, saved articles, Editors' Picks, filter bar, problem-first gear. Remaining: real editorial content, author profiles for real writers.
 
+## Improvement brief (2026-12-11): Editorial Noir + platform modules ✅ (pending owner review)
+Audit (`IMPROVEMENT_AUDIT.md`), new palette and hero, 12 magazine categories, Trending, 10 breed profiles plus hub, Shepherd Universe Films, shop pros/cons, comparisons and tracked links, Academy course catalogue (no enrolment), Directory search (sample listings), Partnerships enquiry form, SEO guard. **The brief was cut off in Phase 9; Phase 9 onwards was inferred.**
+Still open from the brief: Phase 8 community (BuddyPress install not yet approved), LMS enrolment (Tutor LMS or similar), directory submissions and reviews, newsletter provider, real films, products, affiliate accounts and editorial content, performance (Lighthouse) and launch readiness.
+
 ## Phase 3c: (previous plan for 3b, kept for reference)
 Categories, article template (TOC, reading time, sources block, related, share, save article), author pages, Rank Math Article schema, comment moderation, editorial policy page. Sample content clearly marked as placeholder.
 
