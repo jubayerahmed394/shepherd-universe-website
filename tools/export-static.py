@@ -26,8 +26,8 @@ base = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'http
 host = urllib.parse.urlparse(base).netloc
 ASSET = re.compile(r'\.(js|mjs|css|woff2?|png|jpe?g|webp|gif|svg|json|ico)$', re.I)
 SEARCH_TEXT = ('Website preview of Shepherd Universe, a dog lifestyle platform with a dog magazine, '
-               'an affiliate shop, a community with dog profiles, an academy, a pet directory and brand partnerships. '
-               'Navy, cream and gold editorial design with large dog photography. '
+               'an affiliate shop, films, breed profiles, a community with dog profiles, an academy, a pet directory and brand partnerships. '
+               'Espresso black, warm cream and muted gold editorial design with large dog photography. '
                'Includes clearly labelled demonstration content and interface prototypes.')
 
 os.makedirs(out, exist_ok=True)
