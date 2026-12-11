@@ -2587,3 +2587,434 @@ a.su-read-more {
 .su-page-intro .su-problem-chips {
 	margin: 1.5rem 0 0;
 }
+
+/* =====================================================================
+   0.5.0 — Editorial Noir platform components
+   Gold is reserved for small accents; surfaces stay espresso / cream / white.
+   ===================================================================== */
+.su-hero .su-hero__accent { color: var(--su-cream); }
+.su-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Trending (featured-story aside) ---------- */
+.su-featured__aside {
+	background: var(--su-navy);
+	color: var(--su-cream);
+	border-radius: var(--su-radius-lg);
+	padding: 1.75rem;
+}
+.su-featured__aside .wp-block-heading,
+.su-trend__heading { color: var(--wp--preset--color--white); margin: 0 0 1rem; }
+.su-trend__list { list-style: none; margin: 0; padding: 0; counter-reset: trend; }
+.su-trend__item { border-top: 1px solid rgba(243, 237, 226, 0.14); }
+.su-trend__item:first-child { border-top: 0; }
+.su-trend__item a {
+	display: grid;
+	grid-template-columns: 2.25rem minmax(0, 1fr) 64px;
+	gap: 0.85rem;
+	align-items: center;
+	padding: 0.9rem 0;
+	color: inherit;
+	text-decoration: none;
+}
+.su-trend__num {
+	font-family: var(--wp--preset--font-family--serif);
+	font-style: italic;
+	font-size: 1.6rem;
+	color: var(--su-gold);
+	line-height: 1;
+}
+.su-trend__label {
+	display: block;
+	font-family: var(--wp--preset--font-family--label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.72rem;
+	color: var(--wp--preset--color--slate);
+	margin-bottom: 0.2rem;
+}
+.su-trend__title { display: block; font-family: var(--wp--preset--font-family--heading); font-weight: 600; font-size: 0.98rem; line-height: 1.35; }
+.su-trend__item a:hover .su-trend__title,
+.su-trend__item a:focus-visible .su-trend__title { text-decoration: underline; text-underline-offset: 3px; }
+.su-trend__media img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--su-radius); display: block; }
+.su-featured__aside .su-note { color: var(--wp--preset--color--slate); margin-top: 1rem; font-size: 0.85rem; }
+
+/* ---------- Shared card grids ---------- */
+.su-film-grid,
+.su-course-grid,
+.su-listing-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+	gap: var(--wp--preset--spacing--50);
+	list-style: none;
+	margin: var(--wp--preset--spacing--40) 0 0;
+	padding: 0;
+}
+.su-film-card,
+.su-course-card,
+.su-listing-card {
+	display: flex;
+	flex-direction: column;
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--su-hairline);
+	border-radius: var(--su-radius-lg);
+	overflow: hidden;
+	transition: transform 0.35s var(--su-ease), box-shadow 0.35s var(--su-ease);
+}
+.su-film-card:hover,
+.su-course-card:hover,
+.su-listing-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(20, 18, 16, 0.45); }
+.su-film-card a,
+.su-course-card a,
+.su-listing-card a { color: inherit; text-decoration: none; }
+.su-film-card__media,
+.su-course-card__media,
+.su-listing-card__media { position: relative; margin: 0; aspect-ratio: 16 / 10; background: var(--su-navy-soft); overflow: hidden; }
+.su-film-card__media img,
+.su-course-card__media img,
+.su-listing-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s var(--su-ease); }
+.su-film-card:hover img,
+.su-course-card:hover img,
+.su-listing-card:hover img { transform: scale(1.03); }
+.su-film-card__title,
+.su-course-card__title,
+.su-listing-card__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.12rem;
+	line-height: 1.3;
+	margin: 0;
+	padding: 1rem 1.15rem 0;
+}
+.su-film-card > :last-child,
+.su-course-card > :last-child,
+.su-listing-card > :last-child { padding-bottom: 1.15rem; }
+.su-film-card .su-eyebrow,
+.su-course-card .su-eyebrow,
+.su-listing-card .su-eyebrow { padding: 1rem 1.15rem 0; margin: 0; }
+.su-film-card .su-eyebrow + .su-film-card__title,
+.su-course-card .su-eyebrow + .su-course-card__title { padding-top: 0.35rem; }
+.su-course-card__excerpt,
+.su-listing-card__excerpt { padding: 0.5rem 1.15rem 0; margin: 0; color: var(--su-slate-dark); font-size: 0.95rem; }
+.su-course-card .su-meta,
+.su-listing-card .su-meta { padding: 0.6rem 1.15rem 0; margin: 0; }
+
+/* Film card */
+.su-film-card__badge {
+	position: absolute;
+	left: 0.75rem;
+	bottom: 0.75rem;
+	background: rgba(20, 18, 16, 0.82);
+	color: var(--su-cream);
+	font-family: var(--wp--preset--font-family--label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.7rem;
+	padding: 0.3rem 0.55rem;
+	border-radius: var(--su-radius);
+}
+.su-film-card__badge--play { background: var(--su-gold); color: var(--su-navy); }
+
+/* Film feature */
+.su-film-feature {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	background: var(--su-navy);
+	color: var(--su-cream);
+	border-radius: var(--su-radius-lg);
+	overflow: hidden;
+}
+.su-film-feature a { color: inherit; text-decoration: none; }
+.su-film-feature__media { margin: 0; aspect-ratio: 16 / 9; position: relative; }
+.su-film-feature__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.su-film-feature__body { padding: clamp(1.5rem, 3vw, 2.75rem); display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+.su-film-feature__title { color: var(--wp--preset--color--white); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; margin: 0; }
+.su-film-feature__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.su-film-feature__state { font-family: var(--wp--preset--font-family--label); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: var(--su-gold); margin: 0; }
+.su-film-feature p { margin: 0; }
+@media (min-width: 900px) {
+	.su-film-feature { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+	.su-film-feature__media { aspect-ratio: auto; min-height: 380px; }
+}
+
+/* Film chips row */
+.su-film-nav { margin: var(--wp--preset--spacing--50) 0 0; }
+
+/* Player */
+.su-player {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: #000;
+	border-radius: var(--su-radius-lg);
+	overflow: hidden;
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+.su-player img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.7; }
+.su-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.su-player__play {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	transform: translate(-50%, -50%);
+	width: 84px;
+	height: 84px;
+	border-radius: 50%;
+	border: 0;
+	background: var(--su-gold);
+	color: var(--su-navy);
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	font-size: 1.6rem;
+	transition: transform 0.25s var(--su-ease);
+}
+.su-player__play:hover,
+.su-player__play:focus-visible { transform: translate(-50%, -50%) scale(1.06); }
+.su-player__play:focus-visible { outline: 3px solid var(--wp--preset--color--white); outline-offset: 4px; }
+.su-player__consent {
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	margin: 0;
+	padding: 0.7rem 1rem;
+	background: rgba(20, 18, 16, 0.85);
+	color: var(--su-cream);
+	font-size: 0.8rem;
+}
+.su-player__consent a { color: var(--su-gold); }
+.su-player--pending img { opacity: 0.35; filter: grayscale(0.4); }
+.su-player__state {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 0.5rem;
+	padding: 1.5rem;
+	color: var(--su-cream);
+}
+.su-player__state .su-eyebrow { color: var(--su-gold); margin: 0; }
+.su-player__msg { max-width: 40ch; margin: 0; font-size: 1rem; }
+.su-film-stage .su-standfirst { color: rgba(243, 237, 226, 0.85); max-width: 60ch; }
+.su-film-stage .su-eyebrow a { color: var(--su-gold); }
+
+/* Films hub hero */
+.su-films-hero { background: var(--su-navy); color: var(--su-cream); }
+.su-films-hero h1 { color: var(--wp--preset--color--white); }
+.su-films-hero__intro { color: rgba(243, 237, 226, 0.85); max-width: 62ch; }
+
+/* ---------- German Shepherd Universe band ---------- */
+.su-gsd { background: var(--su-navy); color: var(--su-cream); }
+.su-gsd__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--60); align-items: center; }
+.su-gsd__media { margin: 0; border-radius: var(--su-radius-lg); overflow: hidden; aspect-ratio: 4 / 5; max-height: 640px; }
+.su-gsd__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.su-gsd__title { color: var(--wp--preset--color--white); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; margin: 0.4rem 0 1rem; }
+.su-gsd__intro { color: rgba(243, 237, 226, 0.85); max-width: 52ch; margin: 0 0 1.75rem; }
+.su-gsd__links { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(243, 237, 226, 0.16); }
+.su-gsd__links li { border-bottom: 1px solid rgba(243, 237, 226, 0.16); }
+.su-gsd__links a {
+	display: grid;
+	grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
+	gap: 1rem;
+	align-items: baseline;
+	padding: 1rem 0;
+	color: inherit;
+	text-decoration: none;
+}
+.su-gsd__links a::after { content: "→"; color: var(--su-gold); transition: transform 0.25s var(--su-ease); }
+.su-gsd__links a:hover::after,
+.su-gsd__links a:focus-visible::after { transform: translateX(4px); }
+.su-gsd__k { font-family: var(--wp--preset--font-family--heading); font-weight: 600; color: var(--wp--preset--color--white); }
+.su-gsd__v { color: var(--wp--preset--color--slate); font-size: 0.95rem; }
+@media (min-width: 900px) {
+	.su-gsd__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+}
+@media (max-width: 599px) {
+	.su-gsd__links a { grid-template-columns: minmax(0, 1fr) auto; }
+	.su-gsd__v { grid-column: 1; grid-row: 2; }
+	.su-gsd__links a::after { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+
+/* ---------- Breed profile ---------- */
+.su-breed-profile { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--wp--preset--spacing--60); }
+.su-breed-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+	gap: 0;
+	margin: 0 0 var(--wp--preset--spacing--50);
+	border: 1px solid var(--su-hairline);
+	border-radius: var(--su-radius-lg);
+	background: var(--wp--preset--color--white);
+	overflow: hidden;
+}
+.su-breed-facts > div { padding: 1rem 1.15rem; border-right: 1px solid var(--su-hairline); border-bottom: 1px solid var(--su-hairline); margin: -1px -1px 0 0; }
+.su-breed-facts dt {
+	font-family: var(--wp--preset--font-family--label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.72rem;
+	color: var(--wp--preset--color--gold-ink);
+	margin: 0 0 0.25rem;
+}
+.su-breed-facts dd { margin: 0; font-weight: 600; line-height: 1.35; }
+.su-breed-profile__nav { align-self: start; }
+.su-breed-profile__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.su-breed-profile__nav a {
+	display: inline-block;
+	padding: 0.4rem 0.8rem;
+	border: 1px solid var(--su-hairline);
+	border-radius: 999px;
+	color: var(--wp--preset--color--charcoal);
+	text-decoration: none;
+	font-size: 0.88rem;
+	background: var(--wp--preset--color--white);
+}
+.su-breed-profile__nav a:hover,
+.su-breed-profile__nav a:focus-visible { border-color: var(--su-navy); }
+.su-breed-profile__section { scroll-margin-top: 6rem; padding: 0 0 var(--wp--preset--spacing--50); margin: 0 0 var(--wp--preset--spacing--50); border-bottom: 1px solid var(--su-hairline); max-width: 72ch; }
+.su-breed-profile__section:last-child { border-bottom: 0; }
+.su-breed-profile__section h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 0 0 0.75rem; }
+.su-breed-profile__body p { margin: 0 0 1rem; line-height: 1.7; }
+.su-breed-profile__vet { border-left: 3px solid var(--su-gold); padding-left: 1rem; }
+@media (min-width: 1000px) {
+	.su-breed-profile { grid-template-columns: 220px minmax(0, 1fr); }
+	.su-breed-profile > .su-breed-facts { grid-column: 1 / -1; }
+	.su-breed-profile__nav { position: sticky; top: 6rem; }
+	.su-breed-profile__nav ul { flex-direction: column; gap: 0.15rem; }
+	.su-breed-profile__nav a { border: 0; background: none; padding: 0.35rem 0; border-radius: 0; }
+	.su-breed-profile__nav a:hover { text-decoration: underline; }
+}
+
+/* ---------- Product pros / cons / fit ---------- */
+.su-proscons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin: var(--wp--preset--spacing--40) 0; }
+.su-proscons__col { background: var(--wp--preset--color--white); border: 1px solid var(--su-hairline); border-radius: var(--su-radius-lg); padding: 1.15rem 1.25rem; }
+.su-proscons__col h3 { font-size: 1rem; margin: 0 0 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+.su-proscons__col ul { margin: 0; padding-left: 1.1rem; }
+.su-proscons__col li { margin: 0 0 0.35rem; line-height: 1.5; }
+.su-proscons__col--pro { border-top: 3px solid var(--wp--preset--color--charcoal); }
+.su-proscons__col--con { border-top: 3px solid var(--wp--preset--color--slate); }
+.su-proscons__col--fit { border-top: 3px solid var(--su-gold); }
+.su-price-checked { display: block; font-size: 0.8rem; color: var(--su-slate-dark); font-weight: 400; margin-top: 0.25rem; }
+
+/* ---------- Comparison table ---------- */
+.su-compare { margin: var(--wp--preset--spacing--60) 0; }
+.su-compare__title { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 0 0 1rem; }
+.su-compare__scroll { overflow-x: auto; border: 1px solid var(--su-hairline); border-radius: var(--su-radius-lg); background: var(--wp--preset--color--white); }
+.su-compare__table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.su-compare__table th,
+.su-compare__table td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--su-hairline); vertical-align: top; }
+.su-compare__table thead th {
+	background: var(--su-navy);
+	color: var(--su-cream);
+	font-family: var(--wp--preset--font-family--label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.74rem;
+	font-weight: 500;
+}
+.su-compare__table tbody tr:last-child td,
+.su-compare__table tbody tr:last-child th { border-bottom: 0; }
+.su-compare__table a { color: var(--wp--preset--color--charcoal); font-weight: 600; }
+.su-compare .su-note { margin-top: 0.75rem; }
+@media (max-width: 699px) {
+	.su-compare__scroll { overflow: visible; border: 0; background: none; }
+	.su-compare__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.su-compare__table, .su-compare__table tbody, .su-compare__table tr, .su-compare__table td, .su-compare__table th { display: block; width: 100%; }
+	.su-compare__table tr { background: var(--wp--preset--color--white); border: 1px solid var(--su-hairline); border-radius: var(--su-radius-lg); margin-bottom: 0.75rem; overflow: hidden; }
+	.su-compare__table td[data-l]::before {
+		content: attr(data-l);
+		display: block;
+		font-family: var(--wp--preset--font-family--label);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.7rem;
+		color: var(--wp--preset--color--gold-ink);
+		margin-bottom: 0.15rem;
+	}
+}
+
+/* ---------- Page hero (cream) ---------- */
+.su-page-hero { background: var(--su-cream); }
+.su-page-hero h1 { margin: 0.3rem 0 0.75rem; }
+.su-page-hero__intro { max-width: 62ch; }
+
+/* ---------- Academy ---------- */
+.su-course-card__status {
+	position: absolute;
+	left: 0.75rem;
+	top: 0.75rem;
+	background: var(--su-navy);
+	color: var(--su-cream);
+	font-family: var(--wp--preset--font-family--label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.7rem;
+	padding: 0.3rem 0.55rem;
+	border-radius: var(--su-radius);
+}
+.su-course-details { max-width: 820px; }
+.su-course-details h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin: var(--wp--preset--spacing--50) 0 0.75rem; }
+.su-course-details ol,
+.su-course-details ul { padding-left: 1.25rem; line-height: 1.7; }
+.su-course-details ol li { padding: 0.35rem 0; border-bottom: 1px solid var(--su-hairline); }
+
+/* ---------- Directory ---------- */
+.su-dir-search {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+	gap: 0.75rem;
+	align-items: end;
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--su-hairline);
+	border-radius: var(--su-radius-lg);
+	padding: 1.15rem;
+}
+.su-dir-search label,
+.su-form label {
+	display: block;
+	font-family: var(--wp--preset--font-family--label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.72rem;
+	color: var(--wp--preset--color--charcoal);
+	margin-bottom: 0.35rem;
+}
+.su-dir-search input,
+.su-dir-search select,
+.su-form input:not([type="checkbox"]),
+.su-form select,
+.su-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 1rem;
+	padding: 0.7rem 0.8rem;
+	border: 1px solid #CFC5B4;
+	border-radius: var(--su-radius);
+	background: var(--wp--preset--color--white);
+	color: var(--su-navy);
+}
+.su-dir-search :focus-visible,
+.su-form :focus-visible { outline: 2px solid var(--su-navy); outline-offset: 2px; }
+.su-dir-search .su-btn { width: 100%; justify-content: center; }
+.su-dir-count { margin: 1.25rem 0 0; color: var(--su-slate-dark); }
+.su-listing-card__place { padding: 0.35rem 1.15rem 0; margin: 0; font-size: 0.9rem; color: var(--su-slate-dark); }
+.su-listing-card .su-badge { position: absolute; left: 0.75rem; top: 0.75rem; }
+.su-listing-details { max-width: 820px; }
+.su-listing-details .su-breed-facts { margin-top: var(--wp--preset--spacing--40); }
+
+/* ---------- Partner form ---------- */
+.su-form { position: relative; }
+.su-form__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem 1.25rem; }
+.su-field { margin: 0 0 1rem; }
+.su-field--full,
+.su-form__grid .su-field:has(textarea) { grid-column: 1 / -1; }
+.su-field--check { display: flex; gap: 0.6rem; align-items: flex-start; }
+.su-field--check label { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 0.92rem; margin: 0; }
+.su-field--check input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--su-navy); }
+.su-form-done,
+.su-form-error { border-radius: var(--su-radius-lg); padding: 1rem 1.25rem; margin: 0 0 1.25rem; }
+.su-form-done { background: var(--wp--preset--color--white); border: 1px solid var(--su-hairline); border-left: 4px solid var(--su-gold); }
+.su-form-error { background: #FBEDEA; border: 1px solid #E8C3BB; color: #6B2418; }
+
+/* ---------- Split hero on course / listing singles ---------- */
+.su-course-single .su-split-hero__media img,
+.su-listing-single .su-split-hero__media img { aspect-ratio: 4 / 3; object-fit: cover; }

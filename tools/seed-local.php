@@ -25,7 +25,7 @@ $credit = json_decode( (string) file_get_contents( "$media/credits.json" ), true
 if ( 'remove' === $mode ) {
 	$ids = get_posts(
 		array(
-			'post_type'   => array( 'post', 'product', 'su_dog', 'attachment' ),
+			'post_type'   => array( 'post', 'product', 'su_dog', 'su_film', 'su_course', 'su_listing', 'attachment' ),
 			'post_status' => 'any',
 			'numberposts' => -1,
 			'fields'      => 'ids',
@@ -586,6 +586,8 @@ foreach ( $dogs as list( $name, $breed, $image, $dob, $age, $gender, $loc, $trai
 	wp_set_object_terms( $id, $traits, 'su_temperament' );
 	set_post_thumbnail( $id, $img( $image ) );
 }
+
+require __DIR__ . '/seed-platform.php';
 
 wp_delete_post( 1, true );
 update_option( 'su_design_preview', 1 );

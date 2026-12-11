@@ -592,5 +592,69 @@
    960,
    640
   ]
+ },
+ "rottweiler-stand": {
+  "title": "Free rottweiler dog image",
+  "creator": null,
+  "creator_url": null,
+  "foreign_landing_url": "https://www.rawpixel.com/image/5919643/photo-image-background-public-domain-dog",
+  "source": "rawpixel",
+  "provider": "rawpixel",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "alt": "Rottweiler standing in autumn leaves, looking at the camera",
+  "size": [
+   754,
+   1024
+  ]
+ },
+ "rottweiler-face": {
+  "title": "Rottweiler face",
+  "creator": null,
+  "creator_url": null,
+  "foreign_landing_url": "https://www.rawpixel.com/image/6040709/rottweiler-face-free-public-domain-cc0-photo",
+  "source": "rawpixel",
+  "provider": "rawpixel",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "alt": "Close portrait of a Rottweiler with a soft green background",
+  "size": [
+   1024,
+   683
+  ]
+ },
+ "goldendoodle-field": {
+  "title": "Goldendoodle dog",
+  "creator": null,
+  "creator_url": null,
+  "foreign_landing_url": "https://www.rawpixel.com/image/6064551/free-public-domain-cc0-photo",
+  "source": "rawpixel",
+  "provider": "rawpixel",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "alt": "Cream Goldendoodle standing in dry grass at golden hour",
+  "size": [
+   1024,
+   681
+  ]
+ },
+ "goldendoodle-puppy": {
+  "title": "Goldendoodle dog",
+  "creator": null,
+  "creator_url": null,
+  "foreign_landing_url": "https://www.rawpixel.com/image/5963654/free-public-domain-cc0-photo",
+  "source": "rawpixel",
+  "provider": "rawpixel",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "alt": "Apricot Goldendoodle puppy sitting on a bench wearing a bow tie",
+  "size": [
+   1024,
+   681
+  ]
  }
 }

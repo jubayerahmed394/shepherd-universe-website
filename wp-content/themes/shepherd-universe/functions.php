@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SU_THEME_VERSION', '0.4.0' );
+define( 'SU_THEME_VERSION', '0.5.0' );
 
 add_action(
 	'after_setup_theme',
@@ -31,8 +31,8 @@ add_action(
 			array(),
 			SU_THEME_VERSION
 		);
-		if ( is_page( 'directory' ) ) {
-			wp_enqueue_script( 'su-directory', get_theme_file_uri( 'assets/js/directory.js' ), array(), SU_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		if ( is_singular( 'su_film' ) ) {
+			wp_enqueue_script( 'su-player', get_theme_file_uri( 'assets/js/player.js' ), array(), SU_THEME_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		}
 	}
 );

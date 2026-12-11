@@ -21,15 +21,14 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/directory/">Open the directory <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:pattern {"slug":"shepherd-universe/directory-finder"} /-->
 <!-- wp:html -->
 <div class="su-services">
-<a class="su-service" href="/directory/?category=trainers"><img src="<?php echo $su_img( 'dir-trainer' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Trainers</span></a>
-<a class="su-service" href="/directory/?category=groomers"><img src="<?php echo $su_img( 'dir-groomer' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Groomers</span></a>
-<a class="su-service" href="/directory/?category=vets"><img src="<?php echo $su_img( 'dir-vet' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Veterinary Clinics</span></a>
-<a class="su-service" href="/directory/?category=boarding"><img src="<?php echo $su_img( 'dir-boarding' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Boarding</span></a>
-<a class="su-service" href="/directory/?category=walking"><img src="<?php echo $su_img( 'dir-walker' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Dog Walking</span></a>
-<a class="su-service" href="/directory/?category=breeders"><img src="<?php echo $su_img( 'dir-breeder' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Breeders</span></a>
+<a class="su-service" href="/directory/service/trainers/"><img src="<?php echo $su_img( 'dir-trainer' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Trainers</span></a>
+<a class="su-service" href="/directory/service/groomers/"><img src="<?php echo $su_img( 'dir-groomer' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Groomers</span></a>
+<a class="su-service" href="/directory/service/veterinarians/"><img src="<?php echo $su_img( 'dir-vet' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Veterinary Clinics</span></a>
+<a class="su-service" href="/directory/service/boarding/"><img src="<?php echo $su_img( 'dir-boarding' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Boarding</span></a>
+<a class="su-service" href="/directory/service/walkers/"><img src="<?php echo $su_img( 'dir-walker' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Walkers &amp; Sitters</span></a>
+<a class="su-service" href="/directory/service/rescues/"><img src="<?php echo $su_img( 'dir-breeder' ); ?>" alt="" loading="lazy" decoding="async" width="720" height="480"><span>Rescues &amp; Shelters</span></a>
 </div>
 <!-- /wp:html -->
 <!-- wp:paragraph {"className":"su-note","fontSize":"sm"} --><p class="su-note has-sm-font-size">A business is marked <strong>Verified</strong> only after our team has checked its details, never automatically.</p><!-- /wp:paragraph -->

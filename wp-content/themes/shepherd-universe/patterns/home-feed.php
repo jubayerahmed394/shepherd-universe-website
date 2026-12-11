@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Home: The Universe Feed
+ * Title: Home: Latest articles
  * Slug: shepherd-universe/home-feed
  * Categories: shepherd-home
  * Description: Latest stories across the magazine, with category shortcuts.
@@ -13,9 +13,9 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:group {"className":"su-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group su-section__head">
 <!-- wp:group {"className":"su-section__titles","layout":{"type":"flow"},"style":{"spacing":{"blockGap":"0.75rem"}}} -->
-<div class="wp-block-group su-section__titles"><!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">The Universe Feed</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Stories, facts and everyday joy</h2><!-- /wp:heading -->
-<!-- wp:paragraph {"className":"su-section__intro"} --><p class="su-section__intro">Breed guides, practical advice and the moments that make life with dogs so good.</p><!-- /wp:paragraph -->
+<div class="wp-block-group su-section__titles"><!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Latest articles</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Fresh from the magazine</h2><!-- /wp:heading -->
+<!-- wp:paragraph {"className":"su-section__intro"} --><p class="su-section__intro">New stories, guides and news from across the Shepherd Universe magazine.</p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/magazine/">All stories <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->

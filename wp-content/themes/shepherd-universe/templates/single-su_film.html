@@ -1,0 +1,29 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"su-main su-film-single","layout":{"type":"default"}} -->
+<main class="wp-block-group su-main su-film-single">
+<!-- wp:group {"tagName":"section","className":"su-film-stage","backgroundColor":"navy","textColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"1100px"}} -->
+<section class="wp-block-group su-film-stage has-cream-color has-navy-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:shepherd/film-player /-->
+<!-- wp:post-terms {"term":"su_film_cat","className":"su-eyebrow"} /-->
+<!-- wp:post-title {"level":1,"textColor":"white","fontSize":"xxxl"} /-->
+<!-- wp:post-excerpt {"className":"su-standfirst"} /-->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"className":"su-film-about","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"760px"}} -->
+<div class="wp-block-group su-film-about" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:shepherd/demo-notice /-->
+<!-- wp:post-content /-->
+<!-- wp:post-terms {"term":"su_playlist","prefix":"Playlist: ","className":"su-meta"} /-->
+<!-- wp:shepherd/share-save /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"su-film-related","backgroundColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
+<div class="wp-block-group su-film-related has-cream-background-color has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--80)">
+<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">More films</h2><!-- /wp:heading -->
+<!-- wp:shepherd/film-grid {"count":3,"related":true} /-->
+<!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/films/">All films <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

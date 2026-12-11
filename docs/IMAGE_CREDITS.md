@@ -49,3 +49,7 @@ Source files: `tools/sample-media/licensed/` (originals, max 2400 px) with machi
 | `puppy-arms` | Puppy asleep in a person's arms | Freestocks.org | Stocksnap | [source](https://stocksnap.io/photo/dog-sleeping-77E2U7381M) | CC0 1.0 |
 | `senior-lab` | Senior Labrador resting its head on the floor, black and white | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5907030/photo-image-background-public-domain-dog) | CC0 1.0 |
 | `westie-coat` | West Highland Terrier in a red tartan coat on a beach | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/6082337/the-dog-the-beach) | CC0 1.0 |
+| `goldendoodle-field` | Cream Goldendoodle in dry grass | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/6064551/free-public-domain-cc0-photo) | CC0 1.0 |
+| `goldendoodle-puppy` | Goldendoodle puppy on a bench | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5963654/free-public-domain-cc0-photo) | CC0 1.0 |
+| `rottweiler-face` | Rottweiler portrait | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/6040709/rottweiler-face-free-public-domain-cc0-photo) | CC0 1.0 |
+| `rottweiler-stand` | Rottweiler standing in autumn leaves | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5919643/photo-image-background-public-domain-dog) | CC0 1.0 |

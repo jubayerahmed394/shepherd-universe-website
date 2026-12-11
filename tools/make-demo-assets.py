@@ -41,6 +41,7 @@ JOBS = {
     'avatar-3': ('beagle-grass', 160, 160, 0.4, 0.45),
     'avatar-4': ('husky-blue', 160, 160, 0.5, 0.4),
     'group-gsd': ('gsd-dandelions', 640, 400, 0.6, 0.4),
+    'gsd-feature': ('gsd-running', 900, 1100, 0.5, 0.45),
     'group-puppy': ('frenchie-blanket', 640, 400, 0.5, 0.5),
     'group-outdoor': ('husky-snow', 640, 400, 0.5, 0.5),
     # Academy (3:2)

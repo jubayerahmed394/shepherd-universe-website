@@ -42,19 +42,8 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:html -->
 <div class="su-mediakit"><div><p class="is-style-eyebrow">Media kit</p><h2>Audience figures, published when verified.</h2><p>We are a new platform. Rather than quote estimates, we will publish audience and engagement figures in our media kit once they are independently measured. Ask us for the latest numbers when you get in touch.</p></div></div>
 <!-- /wp:html -->
-<!-- wp:html -->
-<form class="su-form" id="inquire" aria-labelledby="su-inq-title" onsubmit="return false">
-	<h2 id="su-inq-title">Start a conversation</h2>
-	<p class="su-prototype-note"><strong>Form preview.</strong> This form is not connected yet. It will be built with Fluent Forms in Phase 8, with spam protection and lead management.</p>
-	<div class="su-form__grid">
-		<label>Company<input type="text" name="company" autocomplete="organization" disabled></label>
-		<label>Your name<input type="text" name="name" autocomplete="name" disabled></label>
-		<label>Work email<input type="email" name="email" autocomplete="email" disabled></label>
-		<label>Interested in<select name="interest" disabled><option>Sponsored content</option><option>Affiliate partnership</option><option>Product campaign</option><option>UGC campaign</option><option>Advertising</option><option>Something else</option></select></label>
-		<label class="su-form__full">Tell us about your brand and goals<textarea name="message" rows="5" disabled></textarea></label>
-	</div>
-	<button type="submit" class="su-btn su-btn--accent" disabled>Send inquiry</button>
-</form>
-<!-- /wp:html -->
+<!-- wp:group {"className":"su-form-wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group su-form-wrap" id="partner-form"><!-- wp:heading {"level":2} --><h2 class="wp-block-heading" id="inquire">Start a conversation</h2><!-- /wp:heading --><!-- wp:shepherd/partner-form /--></div>
+<!-- /wp:group -->
 </section>
 <!-- /wp:group -->
