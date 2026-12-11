@@ -1,6 +1,6 @@
 /*
  * Shepherd Universe: component styles that theme.json cannot express.
- * Palette: "Kennel & Hearth" (espresso, cocoa, terracotta, ribbon gold, cream).
+ * Palette: "Editorial Noir" (espresso black, charcoal, muted gold, warm cream, white).
  * Tokens (colours, type scale, spacing) come from theme.json custom properties.
  * Contrast rule: gold is never used for text on light backgrounds (2.32:1).
  */
@@ -297,8 +297,8 @@ img {
 }
 .wp-block-button.is-style-accent .wp-block-button__link:hover,
 .su-btn--accent:hover {
-	background: #F7D98A;
-	border-color: #F7D98A;
+	background: #D4B87F;
+	border-color: #D4B87F;
 	color: var(--su-navy);
 }
 .wp-block-button.is-style-ghost .wp-block-button__link,
@@ -415,7 +415,7 @@ textarea[disabled] {
 	border: 1px dashed var(--su-slate-dark);
 	border-radius: var(--su-radius);
 	font-size: var(--wp--preset--font-size--sm);
-	color: var(--su-charcoal, #412A21);
+	color: var(--su-charcoal, #2E2A25);
 }
 
 /* ---------- Hero ---------- */
@@ -1377,7 +1377,7 @@ a.su-read-more {
 	color: var(--su-navy);
 }
 .su-finder button:hover {
-	background: #F7D98A;
+	background: #D4B87F;
 }
 @media (max-width: 860px) {
 	.su-finder {

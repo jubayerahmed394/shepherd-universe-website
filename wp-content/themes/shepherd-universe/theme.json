@@ -14,38 +14,38 @@
 			"palette": [
 				{
 					"slug": "navy",
-					"name": "Espresso",
-					"color": "#1A1409"
+					"name": "Espresso Black (primary dark)",
+					"color": "#141210"
 				},
 				{
 					"slug": "charcoal",
-					"name": "Cocoa",
-					"color": "#412A21"
+					"name": "Charcoal",
+					"color": "#2E2A25"
 				},
 				{
 					"slug": "gold",
-					"name": "Ribbon Gold",
-					"color": "#F2C14E"
+					"name": "Muted Gold (accents, buttons on dark, 7.6:1 on espresso)",
+					"color": "#C2A162"
 				},
 				{
 					"slug": "gold-ink",
-					"name": "Terracotta Deep (accent text, 5.7:1 on warm white)",
-					"color": "#A8432A"
+					"name": "Antique Gold Ink (accent text on light, 5.4:1 on cream)",
+					"color": "#7A5A26"
 				},
 				{
 					"slug": "terracotta",
-					"name": "Terracotta (panels, large text)",
-					"color": "#C25133"
+					"name": "Bronze (legacy slug, large text only)",
+					"color": "#8C6A34"
 				},
 				{
 					"slug": "cream",
-					"name": "Cream",
-					"color": "#F0E6DA"
+					"name": "Warm Cream",
+					"color": "#F3EDE2"
 				},
 				{
 					"slug": "warm",
-					"name": "Warm White (page background)",
-					"color": "#FBF8F3"
+					"name": "Ivory (page background)",
+					"color": "#FAF7F1"
 				},
 				{
 					"slug": "white",
@@ -55,22 +55,22 @@
 				{
 					"slug": "slate",
 					"name": "Stone Light (large text only)",
-					"color": "#8A7D72"
+					"color": "#8A8178"
 				},
 				{
 					"slug": "slate-dark",
 					"name": "Stone (small text)",
-					"color": "#6B5D52"
+					"color": "#645C53"
 				},
 				{
 					"slug": "hairline",
 					"name": "Hairline",
-					"color": "#E5D9CB"
+					"color": "#E4DCCD"
 				},
 				{
 					"slug": "navy-soft",
 					"name": "Espresso Soft",
-					"color": "#2B2117"
+					"color": "#221F1B"
 				}
 			]
 		},
