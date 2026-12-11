@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shepherd Core
  * Description:       Platform logic for SHEPHERD UNIVERSE: roles, shared taxonomies, module flags, moderation and privacy. Presentation lives in the shepherd-universe theme.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            Shepherd Universe
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SU_CORE_VERSION', '0.2.0' );
+define( 'SU_CORE_VERSION', '0.3.0' );
 define( 'SU_CORE_FILE', __FILE__ );
 define( 'SU_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -28,11 +28,19 @@ require_once SU_CORE_DIR . 'src/Roles.php';
 require_once SU_CORE_DIR . 'src/Taxonomies.php';
 require_once SU_CORE_DIR . 'src/SectionVisibility.php';
 require_once SU_CORE_DIR . 'src/MagazineRoutes.php';
+require_once SU_CORE_DIR . 'src/Store.php';
+require_once SU_CORE_DIR . 'src/Dogs.php';
+require_once SU_CORE_DIR . 'src/Blocks.php';
+require_once SU_CORE_DIR . 'src/Preview.php';
 
 ShepherdCore\Roles::init();
 ShepherdCore\Taxonomies::init();
 ShepherdCore\SectionVisibility::init();
 ShepherdCore\MagazineRoutes::init();
+ShepherdCore\Dogs::init();
+ShepherdCore\Blocks::init();
+ShepherdCore\Preview::init();
+add_action( 'plugins_loaded', static fn() => class_exists( 'WooCommerce' ) && ShepherdCore\Store::init() );
 
 register_activation_hook(
 	__FILE__,

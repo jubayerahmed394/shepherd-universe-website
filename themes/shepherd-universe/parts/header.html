@@ -1,4 +1,4 @@
-<!-- wp:group {"tagName":"div","className":"su-header","backgroundColor":"navy","textColor":"white","layout":{"type":"constrained","contentSize":"1240px"}} -->
+<!-- wp:group {"tagName":"div","className":"su-header","backgroundColor":"navy","textColor":"white","layout":{"type":"constrained","contentSize":"1320px"}} -->
 <div class="wp-block-group su-header has-white-color has-navy-background-color has-text-color has-background">
 	<!-- wp:group {"className":"su-header__bar","layout":{"type":"default"}} -->
 	<div class="wp-block-group su-header__bar">
@@ -11,22 +11,63 @@
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:group {"className":"su-header__utils","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"},"style":{"spacing":{"blockGap":"1rem"}}} -->
+		<!-- wp:group {"className":"su-header__utils","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"},"style":{"spacing":{"blockGap":"1.25rem"}}} -->
 		<div class="wp-block-group su-header__utils">
 			<!-- wp:search {"label":"Search Shepherd Universe","showLabel":false,"placeholder":"Search stories, breeds, products…","buttonText":"Search","buttonPosition":"button-only","buttonUseIcon":true,"isSearchFieldHidden":true,"className":"su-header__search"} /-->
 			<!-- wp:loginout {"className":"su-header__account"} /-->
+			<!-- wp:buttons {"className":"su-header__join"} -->
+			<div class="wp-block-buttons su-header__join"><!-- wp:button {"className":"is-style-accent"} --><div class="wp-block-button is-style-accent"><a class="wp-block-button__link wp-element-button" href="/community/join/">Join</a></div><!-- /wp:button --></div>
+			<!-- /wp:buttons -->
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"navy","overlayTextColor":"white","className":"su-primary-nav","layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"1.75rem"}}} -->
-			<!-- wp:navigation-link {"label":"Home","url":"/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"Dog Magazine","url":"/magazine/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"Online Store","url":"/shop/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"Dog Community","url":"/community/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"Dog Academy","url":"/academy/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"Pet Directory","url":"/directory/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"Brand Partnerships","url":"/partners/","kind":"custom","isTopLevelLink":true} /-->
-			<!-- wp:navigation-link {"label":"About","url":"/about/","kind":"custom","isTopLevelLink":true} /-->
+		<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"navy","overlayTextColor":"white","openSubmenusOnClick":false,"showSubmenuIcon":true,"className":"su-primary-nav","layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"1.75rem"}}} -->
+<!-- wp:navigation-link {"label":"Home","url":"/","kind":"custom"} /-->
+<!-- wp:navigation-submenu {"label":"Dog Magazine","url":"/magazine/","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"All stories","url":"/magazine/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Latest Stories","url":"/magazine/latest/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Dog News","url":"/magazine/news/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Breed Guides","url":"/magazine/breed-guides/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Dog Facts","url":"/magazine/dog-facts/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Dog Lifestyle","url":"/magazine/lifestyle/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Product Reviews","url":"/magazine/product-reviews/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Rescue &amp; Adoption","url":"/magazine/rescue-adoption/","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Shop","url":"/shop/","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"All products","url":"/shop/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Walking Gear","url":"/shop/category/walking-gear/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Harnesses","url":"/shop/category/harnesses/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Collars &amp; Leashes","url":"/shop/category/collars-leashes/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Toys &amp; Play","url":"/shop/category/toys-play/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Travel &amp; Outdoor","url":"/shop/category/travel-outdoor/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Home &amp; Comfort","url":"/shop/category/home-comfort/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Apparel","url":"/shop/category/apparel/","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Community","url":"/community/","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"Community Feed","url":"/community/#feed","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Dog Profiles","url":"/community/dogs/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Member Stories","url":"/community/#stories","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Groups","url":"/community/#groups","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Discussions","url":"/community/#discussions","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Dog Academy","url":"/academy/","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"All courses","url":"/academy/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Training","url":"/academy/#training","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Behaviour","url":"/academy/#behaviour","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Puppy Guides","url":"/academy/#puppy","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Care &amp; Education","url":"/academy/#care","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-submenu {"label":"Pet Directory","url":"/directory/","kind":"custom"} -->
+<!-- wp:navigation-link {"label":"Search the directory","url":"/directory/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Breeders","url":"/directory/#breeders","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Trainers","url":"/directory/#trainers","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Groomers","url":"/directory/#groomers","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Veterinary Clinics","url":"/directory/#vets","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Boarding","url":"/directory/#boarding","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Dog Walking","url":"/directory/#walking","kind":"custom"} /-->
+<!-- /wp:navigation-submenu -->
+<!-- wp:navigation-link {"label":"Brand Partnerships","url":"/partners/","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"About","url":"/about/","kind":"custom"} /-->
 		<!-- /wp:navigation -->
 	</div>
 	<!-- /wp:group -->

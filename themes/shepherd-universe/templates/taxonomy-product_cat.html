@@ -1,0 +1,44 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"su-main su-shop","layout":{"type":"default"}} -->
+<main class="wp-block-group su-main su-shop">
+<!-- wp:group {"className":"su-shop-hero","backgroundColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
+<div class="wp-block-group su-shop-hero has-cream-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)">
+<!-- wp:group {"className":"su-page-intro","layout":{"type":"constrained","contentSize":"860px","justifyContent":"left"}} -->
+<div class="wp-block-group su-page-intro">
+<!-- wp:woocommerce/breadcrumbs /-->
+<!-- wp:query-title {"type":"archive","showPrefix":false,"fontSize":"display"} /-->
+<!-- wp:term-description {"className":"is-style-standfirst"} /-->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"su-shop-grid","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
+<div class="wp-block-group su-shop-grid" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--80)">
+<!-- wp:group {"className":"su-shop-toolbar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group su-shop-toolbar"><!-- wp:woocommerce/product-results-count /--><!-- wp:woocommerce/catalog-sorting /--></div>
+<!-- /wp:group -->
+<!-- wp:woocommerce/product-collection {"queryId":52,"query":{"woocommerceAttributes":[],"woocommerceStockStatus":["instock","outofstock","onbackorder"],"taxQuery":{},"isProductCollectionBlock":true,"perPage":12,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","author":"","search":"","exclude":[],"sticky":"","inherit":true},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"align":"wide"} -->
+<div class="wp-block-woocommerce-product-collection alignwide">
+<!-- wp:woocommerce/product-template {"className":"su-product-grid"} -->
+<!-- wp:group {"className":"su-card su-card--product","layout":{"type":"default"}} -->
+<div class="wp-block-group su-card su-card--product">
+<!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"className":"su-card__media"} /-->
+<!-- wp:shepherd/product-retailer /-->
+<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"md","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+<!-- wp:post-excerpt {"excerptLength":14,"className":"su-card__excerpt","__woocommerceNamespace":"woocommerce/product-collection/product-summary"} /-->
+<!-- wp:woocommerce/product-button {"isDescendentOfQueryLoop":true} /-->
+</div>
+<!-- /wp:group -->
+<!-- /wp:woocommerce/product-template -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+<!-- wp:woocommerce/product-collection-no-results --><!-- wp:paragraph {"className":"su-empty"} --><p class="su-empty">No products here yet.</p><!-- /wp:paragraph --><!-- /wp:woocommerce/product-collection-no-results -->
+</div>
+<!-- /wp:woocommerce/product-collection -->
+<!-- wp:paragraph {"className":"su-disclosure"} --><p class="su-disclosure"><strong>How our shop works:</strong> we recommend products and link to trusted retailers. Some links are affiliate links, so Shepherd Universe may earn a commission at no extra cost to you. <a href="/about/affiliate-disclosure/">Affiliate disclosure</a>. Products in this preview are demos.</p><!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

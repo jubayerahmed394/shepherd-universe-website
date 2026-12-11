@@ -12,8 +12,8 @@
 <!-- wp:group {"layout":{"type":"constrained","contentSize":"640px"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"align":"center","className":"is-style-eyebrow"} --><p class="has-text-align-center is-style-eyebrow">Newsletter</p><!-- /wp:paragraph -->
-<!-- wp:heading {"textAlign":"center","level":2} --><h2 class="wp-block-heading has-text-align-center">The best of Shepherd Universe, in your inbox.</h2><!-- /wp:heading -->
-<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">New stories, useful guides and community highlights. No spam, and you can unsubscribe at any time.</p><!-- /wp:paragraph -->
+<!-- wp:heading {"textAlign":"center","level":2} --><h2 class="wp-block-heading has-text-align-center">Stories worth waking up for.</h2><!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">A weekly letter with our best stories, practical guides and dogs worth meeting. No spam, and you can unsubscribe at any time.</p><!-- /wp:paragraph -->
 <!-- wp:html -->
 <div class="su-newsletter-preview" role="group" aria-label="Newsletter signup (preview)">
 	<label class="screen-reader-text" for="su-nl-email">Email address</label>
