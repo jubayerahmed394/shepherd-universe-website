@@ -21,12 +21,6 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/academy/">Browse the Academy <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:html -->
-<div class="su-course-grid">
-<article class="su-card su-card--course"><img class="su-card__img" src="<?php echo $su_img( 'course-puppy' ); ?>" alt="" loading="lazy" decoding="async" width="900" height="600"><p class="su-eyebrow">Puppy Guides</p><h3 class="su-card__title">Puppy Foundations</h3><p class="su-card__meta">6 lessons · <span class="su-badge">Sample course</span></p></article>
-<article class="su-card su-card--course"><img class="su-card__img" src="<?php echo $su_img( 'course-walking' ); ?>" alt="" loading="lazy" decoding="async" width="900" height="600"><p class="su-eyebrow">Training</p><h3 class="su-card__title">Calm, Loose-Lead Walking</h3><p class="su-card__meta">5 lessons · <span class="su-badge">Sample course</span></p></article>
-<article class="su-card su-card--course"><img class="su-card__img" src="<?php echo $su_img( 'course-body' ); ?>" alt="" loading="lazy" decoding="async" width="900" height="600"><p class="su-eyebrow">Behaviour</p><h3 class="su-card__title">Reading Your Dog’s Body Language</h3><p class="su-card__meta">4 lessons · <span class="su-badge">Sample course</span></p></article>
-</div>
-<!-- /wp:html -->
+<!-- wp:shepherd/course-grid {"count":3} /-->
 </section>
 <!-- /wp:group -->

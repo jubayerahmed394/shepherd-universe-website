@@ -60,7 +60,6 @@ final class Films {
 				'has_archive'   => 'films',
 				'rewrite'       => array( 'slug' => 'films', 'with_front' => false ),
 				'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'author', 'revisions', 'custom-fields' ),
-				'taxonomies'    => array( Taxonomies::class ? 'su_breed' : '' ),
 			)
 		);
 		register_taxonomy(

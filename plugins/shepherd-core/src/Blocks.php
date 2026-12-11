@@ -62,7 +62,7 @@ final class Blocks {
 
 	public static function register(): void {
 		$blocks = array(
-			'breed-grid'       => array( 'render_breed_grid', array( 'count' => array( 'type' => 'number', 'default' => 8 ) ) ),
+			'breed-grid'       => array( 'render_breed_grid', array( 'count' => array( 'type' => 'number', 'default' => 10 ) ) ),
 			'breed-hero'       => array( 'render_breed_hero', array() ),
 			'dog-facts'        => array( 'render_dog_facts', array() ),
 			'dog-grid'         => array( 'render_dog_grid', array( 'count' => array( 'type' => 'number', 'default' => 4 ) ) ),
@@ -83,6 +83,21 @@ final class Blocks {
 			'product-problem'  => array( 'render_product_problem', array( 'part' => array( 'type' => 'string', 'default' => 'eyebrow' ) ) ),
 			'problem-chips'    => array( 'render_problem_chips', array() ),
 			'product-retailer' => array( 'render_product_retailer', array( 'part' => array( 'type' => 'string', 'default' => 'eyebrow' ) ) ),
+			// Modules (callbacks live in their own classes).
+			'breed-profile'    => array( Breeds::class . '::render_profile', array() ),
+			'product-proscons' => array( Affiliate::class . '::render_proscons', array() ),
+			'product-compare'  => array( Affiliate::class . '::render_compare', array( 'category' => array( 'type' => 'string', 'default' => '' ), 'count' => array( 'type' => 'number', 'default' => 6 ), 'title' => array( 'type' => 'string', 'default' => 'Compare at a glance' ) ) ),
+			'trending'         => array( Trending::class . '::render', array( 'count' => array( 'type' => 'number', 'default' => 5 ) ) ),
+			'film-grid'        => array( Films::class . '::render_grid', array( 'count' => array( 'type' => 'number', 'default' => 6 ), 'category' => array( 'type' => 'string', 'default' => '' ), 'playlist' => array( 'type' => 'string', 'default' => '' ), 'related' => array( 'type' => 'boolean', 'default' => false ) ) ),
+			'film-feature'     => array( Films::class . '::render_feature', array( 'id' => array( 'type' => 'number', 'default' => 0 ) ) ),
+			'film-player'      => array( Films::class . '::render_player', array() ),
+			'film-nav'         => array( Films::class . '::render_nav', array() ),
+			'course-grid'      => array( Academy::class . '::render_grid', array( 'count' => array( 'type' => 'number', 'default' => 6 ), 'category' => array( 'type' => 'string', 'default' => '' ) ) ),
+			'course-topics'    => array( Academy::class . '::render_topics', array() ),
+			'course-details'   => array( Academy::class . '::render_details', array() ),
+			'directory-search' => array( Directory::class . '::render_search', array( 'count' => array( 'type' => 'number', 'default' => 12 ) ) ),
+			'listing-details'  => array( Directory::class . '::render_details', array() ),
+			'partner-form'     => array( Partnerships::class . '::render_form', array() ),
 		);
 		foreach ( $blocks as $name => list( $cb, $attrs ) ) {
 			register_block_type(
@@ -93,7 +108,7 @@ final class Blocks {
 					'category'        => 'theme',
 					'attributes'      => $attrs,
 					'uses_context'    => array( 'postId', 'postType' ),
-					'render_callback' => array( __CLASS__, $cb ),
+					'render_callback' => str_contains( $cb, '::' ) ? $cb : array( __CLASS__, $cb ),
 				)
 			);
 		}
@@ -148,7 +163,7 @@ final class Blocks {
 				'taxonomy'   => 'su_breed',
 				'hide_empty' => false,
 				'number'     => (int) $attrs['count'],
-				'meta_key'   => 'su_image', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_key'   => 'su_order', // phpcs:ignore WordPress.DB.SlowDBQuery -- set in the breed profile; flagship first.
 				'orderby'    => 'meta_value_num',
 				'order'      => 'ASC',
 			)
@@ -529,6 +544,8 @@ final class Blocks {
 			'post'         => __( 'This article is demonstration content written for the website preview. It will be replaced or reviewed before launch.', 'shepherd-core' ),
 			'product'      => __( 'Demo product for the website preview. Name, copy and photo are illustrative; it is not an actual product for sale.', 'shepherd-core' ),
 			Dogs::POST_TYPE => __( 'Demo dog profile for the website preview. Real profiles will be created by members.', 'shepherd-core' ),
+			Films::POST_TYPE   => __( 'Planned film for the website preview. It is not available to watch yet.', 'shepherd-core' ),
+			Academy::POST_TYPE => __( 'Sample course outline for the website preview. It is not open for enrolment.', 'shepherd-core' ),
 		);
 		return '<p class="su-demo-notice" role="note"><span class="su-badge">' . esc_html__( 'Demo', 'shepherd-core' ) . '</span> ' . esc_html( $what[ get_post_type( $id ) ] ?? __( 'Demonstration content.', 'shepherd-core' ) ) . '</p>';
 	}

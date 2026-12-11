@@ -30,6 +30,7 @@ final class Breeds {
 		'training'    => 'Training',
 		'health'      => 'General health',
 		'lifestyle'   => 'Suitable lifestyle',
+		'sources'     => 'Sources',
 	);
 
 	/** Quick fact key => label. Stored as term meta "su_fact_{key}". */

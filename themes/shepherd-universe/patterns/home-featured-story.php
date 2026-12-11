@@ -34,7 +34,9 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- /wp:post-template -->
 </div>
 <!-- /wp:query -->
-<!-- wp:shepherd/editors-picks {"count":4} /-->
+<!-- wp:group {"tagName":"aside","className":"su-featured__aside","layout":{"type":"default"}} -->
+<aside class="wp-block-group su-featured__aside"><!-- wp:heading {"level":2,"className":"su-trend__heading"} --><h2 class="wp-block-heading su-trend__heading">Trending stories</h2><!-- /wp:heading --><!-- wp:shepherd/trending {"count":5} /--></aside>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </section>

@@ -24,6 +24,13 @@ final class Taxonomies {
 		'product-reviews'  => 'Product Reviews',
 		'rescue-adoption'  => 'Rescue & Adoption',
 		'owner-stories'    => 'Dog Owner Stories',
+		'german-shepherds' => 'German Shepherds',
+		'training'         => 'Dog Training',
+		'behaviour'        => 'Dog Behaviour',
+		'health'           => 'Dog Health',
+		'nutrition'        => 'Nutrition',
+		'puppies'          => 'Puppies',
+		'senior-dogs'      => 'Senior Dogs',
 	);
 
 	public static function init(): void {
@@ -86,6 +93,13 @@ final class Taxonomies {
 		// Editors tag articles "trending" to feature them in the homepage Trending section.
 		if ( ! term_exists( 'trending', 'post_tag' ) ) {
 			wp_insert_term( 'Trending', 'post_tag', array( 'slug' => 'trending' ) );
+		}
+
+		Films::seed_terms();
+		Academy::seed_terms();
+		Directory::seed_terms();
+		if ( taxonomy_exists( 'product_cat' ) && ! term_exists( 'training-equipment', 'product_cat' ) ) {
+			wp_insert_term( 'Training Equipment', 'product_cat', array( 'slug' => 'training-equipment' ) );
 		}
 
 		$breeds = array(

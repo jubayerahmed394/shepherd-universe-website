@@ -20,6 +20,7 @@ final class Modules {
 	 */
 	public const LABELS = array(
 		'magazine'   => 'Dog Magazine',
+		'films'      => 'Shepherd Universe Films',
 		'store'      => 'Online Store',
 		'community'  => 'Dog Community',
 		'academy'    => 'Dog Academy',
@@ -39,11 +40,15 @@ final class Modules {
 			case 'community':
 				$active = function_exists( 'buddypress' );
 				break;
+			case 'films':
+				$active = post_type_exists( Films::POST_TYPE );
+				break;
 			case 'academy':
-				$active = function_exists( 'tutor' );
+				// Course catalogue (enrolment arrives with an LMS later).
+				$active = post_type_exists( Academy::POST_TYPE ) || function_exists( 'tutor' );
 				break;
 			case 'directory':
-				$active = defined( 'GEODIRECTORY_VERSION' );
+				$active = post_type_exists( Directory::POST_TYPE ) || defined( 'GEODIRECTORY_VERSION' );
 				break;
 			case 'partners':
 				$active = true; // Landing pages are plain WordPress pages.
