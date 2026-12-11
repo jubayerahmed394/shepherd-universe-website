@@ -17,7 +17,10 @@ Done 2026-12-11. See `CHANGELOG.md` and `TEST_REPORT.md`. Approval D2 was given;
 ## Phase 3: Website design & live preview ✅ (owner brief of 2026-12-11, pending owner review)
 Competitor research, Dodo-inspired but original design direction, all division landing pages, article and product templates, WooCommerce catalogue (affiliate, checkout locked), real dog profiles and breed hubs, licensed (CC0) photography, demo content, static preview export. See `CHANGELOG.md`, `PREVIEW_INSTRUCTIONS.md`.
 
-## Phase 3b: Magazine completion (next)
+## Phase 3b: Magazine completion ✅
+Rank Math SEO, editorial checklist and sources box, saved articles, Editors' Picks, filter bar, problem-first gear. Remaining: real editorial content, author profiles for real writers.
+
+## Phase 3c: (previous plan for 3b, kept for reference)
 Categories, article template (TOC, reading time, sources block, related, share, save article), author pages, Rank Math Article schema, comment moderation, editorial policy page. Sample content clearly marked as placeholder.
 
 ## Phase 4: Store (checkout disabled)

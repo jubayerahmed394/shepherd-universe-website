@@ -11,6 +11,8 @@ Only results from tests that were actually executed are recorded here.
 | 2026-12-11 | 2 | PHP integration checks `tests/php/run-checks.php` (inside WordPress 7.2 via WP-CLI) | 106 | 106 | 0 |
 | 2026-12-11 | 3 | Browser suite (17 pages × 3 viewports + flows) | 289 | 289 | 0 |
 | 2026-12-11 | 3 | PHP integration checks (roles, dogs, store lock) | 129 | 129 | 0 |
+| 2026-12-11 | 3b | Browser suite (+ Editors' Picks, filter bar, problem gear, SEO, sitemap privacy, saved-article flow) | 336 | 336 | 0 |
+| 2026-12-11 | 3b | PHP checks (+ saved articles, privacy export/erase, editorial checklist, Rank Math sitemap filter) | 140 | 140 | 0 |
 | 2026-12-11 | 3 | Static preview export check (`static-test`: 11 pages, links, console, menu drawer) | 1 run | ✅ | – |
 
 **Environment:** local cloud container, WordPress 7.2, PHP 8.3.6, MariaDB 10.11.14, PHP built-in server on `localhost:8080`, local seed applied (design preview on, except where a test switches it off).

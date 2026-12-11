@@ -51,3 +51,9 @@ Every item marked *verify* will be confirmed against official docs **before** re
 | Licensed photography | Phase 2+ | Your own photos are best |
 | Off-site backup storage | Before launch | Free tiers of common cloud storage usually suffice |
 | Affiliate program accounts (e.g. Amazon Associates) | Phase 4 content | Your account, your approval; program eligibility for Bangladesh-based owners must be checked by you |
+
+## 5. Installed locally (status 2026-12-11)
+| Plugin | Version | Notes |
+|---|---|---|
+| WooCommerce | 11.3.2 | Affiliate catalogue only; no payment gateways; reviews and order attribution off |
+| Rank Math SEO | 1.0.284 | Modules on: sitemap, rich snippets, WooCommerce, SEO analysis, link counter. Off: Instant Indexing, Analytics, Content AI, AI Visibility, ACF/BuddyPress/bbPress/Web Stories. No Rank Math account connected |

@@ -180,6 +180,7 @@ $page( 'community/join', 'Join Shepherd Universe', '', $community );
 $page( 'academy', 'Dog Academy' );
 $page( 'directory', 'Pet Directory' );
 $page( 'partners', 'Brand Partnerships' );
+$page( 'saved-articles', 'Saved articles' );
 $shop = get_page_by_path( 'shop' );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
@@ -430,6 +431,17 @@ foreach ( $articles as $a ) {
 	}
 }
 
+// Editors' Picks: a curated, numbered list on the homepage (tag "editors-pick").
+if ( ! term_exists( 'editors-pick', 'post_tag' ) ) {
+	wp_insert_term( 'Editors’ Pick', 'post_tag', array( 'slug' => 'editors-pick' ) );
+}
+foreach ( array( 'Bringing Home a Rescue Dog: A Gentle Guide to the First Two Weeks', 'Heat Safety Reminder: Keeping Dogs Comfortable as Temperatures Rise', 'Your Puppy\'s First Month at Home: A Calm-Start Checklist', 'How to Choose a Walking Harness: What to Look For' ) as $pick_title ) {
+	$pick = $find( $pick_title, 'post' );
+	if ( $pick ) {
+		wp_set_post_tags( $pick, array( 'editors-pick' ), true );
+	}
+}
+
 /* ------------------------------------------------------------------ Products */
 if ( class_exists( 'WooCommerce' ) ) {
 	WP_CLI::log( 'Products:' );
@@ -502,6 +514,32 @@ if ( class_exists( 'WooCommerce' ) ) {
 		if ( ! $existing ) {
 			WP_CLI::log( "  $name" );
 		}
+	}
+
+	// Problem-first gear: what each product helps with, plus an honest caveat.
+	$problems = array(
+		'Everyday Padded Harness'      => array( 'Walks & Pulling', 'Re-check the fit every few weeks while your puppy grows.' ),
+		'Trail Long Line'              => array( 'Walks & Pulling', 'Wear gloves, keep it off tangles, and never clip it to a collar for running.' ),
+		'Classic Leather Collar'       => array( 'Walks & Pulling', 'For ID tags; many owners walk on a harness instead.' ),
+		'Rubber Fetch Toy'             => array( 'Biting & Chewing', 'Choose a size your dog can’t swallow and replace it when it cracks.' ),
+		'Rope Tug Toy'                 => array( 'Biting & Chewing', 'Supervise play and bin it once strands start to come loose.' ),
+		'Canine Life Vest'             => array( 'Travel & Adventure', 'Fit it snugly and let your dog try it in shallow water first.' ),
+		'Back-Seat Travel Hammock'     => array( 'Travel & Adventure', 'Use it with a crash-tested harness or a secured crate.' ),
+		'Weather-Ready Tartan Coat'    => array( 'Cold & Wet Weather', 'Measure back length and chest; take it off indoors.' ),
+		'Cable-Knit Dog Sweater'       => array( 'Cold & Wet Weather', 'Best for small or short-coated dogs; shepherds rarely need one.' ),
+		'Orthopaedic Rest Bed'         => array( 'Sleep & Settling', 'Pick a size that lets your dog stretch out fully.' ),
+		'Double-Coat Deshedding Brush' => array( 'Shedding', 'Short, gentle sessions. Never shave a double coat.' ),
+	);
+	foreach ( $problems as $name => list( $problem, $good ) ) {
+		$pid = $find( $name, 'product' );
+		if ( ! $pid ) {
+			continue;
+		}
+		if ( ! term_exists( $problem, 'su_problem' ) ) {
+			wp_insert_term( $problem, 'su_problem' );
+		}
+		wp_set_object_terms( $pid, array( $problem ), 'su_problem' );
+		update_post_meta( $pid, 'su_good_to_know', $good );
 	}
 }
 

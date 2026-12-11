@@ -155,6 +155,47 @@ if ( class_exists( 'WC_Product_Simple' ) ) {
 	}
 }
 
+// ---------- Saved articles ----------
+$reader = wp_insert_user( array( 'user_login' => 'su_test_reader_' . wp_rand(), 'user_pass' => wp_generate_password( 24 ), 'user_email' => 'reader' . wp_rand() . '@example.test', 'role' => 'su_member' ) );
+$created[] = $reader;
+$some_post = get_posts( array( 'numberposts' => 2 ) );
+if ( count( $some_post ) === 2 ) {
+	ShepherdCore\Saved::set( $reader, $some_post[0]->ID, true );
+	ShepherdCore\Saved::set( $reader, $some_post[1]->ID, true );
+	$check( 'saved articles: newest first', ShepherdCore\Saved::get( $reader ) === array( $some_post[1]->ID, $some_post[0]->ID ) );
+	ShepherdCore\Saved::set( $reader, $some_post[1]->ID, false );
+	$check( 'saved articles: unsave removes it', ShepherdCore\Saved::get( $reader ) === array( $some_post[0]->ID ) );
+	$exp = apply_filters( 'wp_privacy_personal_data_exporters', array() );
+	$out = call_user_func( $exp['shepherd-saved']['callback'], get_userdata( $reader )->user_email );
+	$check( 'privacy export includes saved articles', 1 === count( $out['data'] ) );
+	$era = apply_filters( 'wp_privacy_personal_data_erasers', array() );
+	$res = call_user_func( $era['shepherd-saved']['callback'], get_userdata( $reader )->user_email );
+	$check( 'privacy erase clears saved articles', $res['items_removed'] && array() === ShepherdCore\Saved::get( $reader ) );
+}
+for ( $i = 1; $i <= 505; $i++ ) {
+	$ids_cap = ShepherdCore\Saved::set( $reader, $i, true );
+}
+$check( 'saved articles are capped at 500', 500 === count( $ids_cap ) );
+delete_user_meta( $reader, ShepherdCore\Saved::META );
+$check( 'saved REST route registered', array_key_exists( '/shepherd/v1/saved/(?P<id>\\d+)', rest_get_server()->get_routes() ) );
+
+// ---------- Editorial checklist ----------
+$draft = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'draft', 'post_title' => 'Checklist test', 'post_content' => 'See /shop/ gear.' ) );
+$c     = ShepherdCore\Editorial::checks( get_post( $draft ) );
+$check( 'checklist flags missing featured image, standfirst and sources', ! $c['Featured image set'] && ! $c['Standfirst written (Excerpt)'] && ! $c['Sources & references added'] );
+$check( 'checklist adds the affiliate reminder when an article links to the shop', count( $c ) === 6 );
+wp_delete_post( $draft, true );
+
+// ---------- Rank Math sitemap privacy ----------
+$row  = (object) array( 'ID' => 0, 'post_type' => 'su_dog' );
+$priv = get_posts( array( 'post_type' => 'su_dog', 'numberposts' => 1, 'meta_key' => 'su_visibility', 'meta_value' => 'private' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+$pub  = get_posts( array( 'post_type' => 'su_dog', 'numberposts' => 1, 'meta_key' => 'su_visibility', 'meta_value' => 'public' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+if ( $priv && $pub ) {
+	$check( 'Rank Math sitemap: private dog row is excluded', false === ShepherdCore\Dogs::rank_math_sitemap_entry( array( 'loc' => 'x' ), 'post', (object) array( 'ID' => $priv[0]->ID, 'post_type' => 'su_dog' ) ) );
+	$check( 'Rank Math sitemap: public dog row is kept', is_array( ShepherdCore\Dogs::rank_math_sitemap_entry( array( 'loc' => 'x' ), 'post', (object) array( 'ID' => $pub[0]->ID, 'post_type' => 'su_dog' ) ) ) );
+}
+$check( 'Rank Math: Instant Indexing (external pings) disabled', ! in_array( 'instant-indexing', (array) get_option( 'rank_math_modules' ), true ) );
+
 // ---------- Environment guard ----------
 $sent = wp_mail( 'someone@example.test', 'Test', 'Body' );
 $check( 'local environment suppresses outgoing email (wp_mail short-circuited)', $sent && has_filter( 'pre_wp_mail' ) );

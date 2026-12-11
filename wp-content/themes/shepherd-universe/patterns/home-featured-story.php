@@ -10,6 +10,8 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 ?>
 <!-- wp:group {"tagName":"section","className":"su-section su-featured su-auto-hide","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
 <section class="wp-block-group su-section su-featured su-auto-hide" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:group {"className":"su-featured-wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group su-featured-wrap">
 <!-- wp:query {"queryId":31,"query":{"perPage":1,"pages":1,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"only"},"align":"wide"} -->
 <div class="wp-block-query alignwide">
 <!-- wp:post-template {"className":"su-featured__list","layout":{"type":"default"}} -->
@@ -32,5 +34,8 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- /wp:post-template -->
 </div>
 <!-- /wp:query -->
+<!-- wp:shepherd/editors-picks {"count":4} /-->
+</div>
+<!-- /wp:group -->
 </section>
 <!-- /wp:group -->

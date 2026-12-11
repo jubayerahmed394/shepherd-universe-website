@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-11: Magazine completion + template features in WordPress (shepherd-core 0.4.0)
+### Added
+- **Rank Math SEO 1.0.284** (free), installed locally and configured: titles and meta descriptions, Organization / WebSite / Article / BreadcrumbList / Person schema, XML sitemap (posts, pages, products, public dog profiles, categories, breeds, product categories). Disabled for privacy and cost: Instant Indexing (external IndexNow pings), Analytics connect, Content AI, AI Visibility, unused integrations; usage tracking off.
+- **Editorial workflow** (`src/Editorial.php`): "Sources & references" box in the post editor; "Editorial checklist" sidebar (featured image + alt text, standfirst, category, sources, affiliate reminder when linking to the shop).
+- **Saved articles** (`src/Saved.php`, `assets/saved.js`): save/unsave via authenticated REST (`/wp-json/shepherd/v1/saved/<id>`, nonce-protected), "Saved articles" page, capped at 500, included in WordPress personal-data export/erase.
+- **Editors' Picks** numbered panel beside the featured story (tag `editors-pick`).
+- **Magazine filter bar**: category chips (current highlighted) + search, on home, magazine hub, archives and search.
+- **Problem-first gear**: `su_problem` taxonomy (`/shop/problem/<problem>/`), "Solves: …" eyebrow and "Good to know" caveat (`su_good_to_know`) on every product card and product page; "Shop by problem" chips.
+### Fixed
+- **Privacy:** the private demo dog appeared in Rank Math's sitemap (its direct queries bypass WordPress query filters). Now excluded via `rank_math/sitemap/entry`, with regression tests.
+- The dog-visibility filter applied to WP-CLI, so the seed could not see the private dog and created a duplicate. It is now front-end only; duplicate removed.
+### Tests
+- 336 browser checks and 140 PHP checks passing.
+
 ## 2026-12-11: Kennel & Hearth re-skin (WordPress theme 0.4.0)
 ### Changed
 - WordPress theme re-skinned to the US German Shepherd blueprint (`US_GSD_WEB_TEMPLATE_BLUEPRINT.md`): espresso / cocoa / terracotta / ribbon gold / cream palette (existing color slugs kept, values changed; new `warm` and `terracotta` tokens), warm white page background.

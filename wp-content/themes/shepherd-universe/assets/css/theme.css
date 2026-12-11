@@ -2401,3 +2401,189 @@ a.su-read-more {
 .su-about-hero h1 {
 	overflow-wrap: break-word;
 }
+
+/* ---------- Featured story + Editors' Picks ---------- */
+.su-featured-wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--50);
+	align-items: stretch;
+}
+@media (min-width: 1000px) {
+	.su-featured-wrap {
+		grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+	}
+	.su-featured-wrap .su-featured__card {
+		grid-template-columns: minmax(0, 1fr); /* photo on top, story below, beside the picks panel */
+		gap: var(--wp--preset--spacing--40);
+		align-items: start;
+	}
+	.su-featured-wrap .su-featured__media,
+	.su-featured-wrap .su-featured__media img {
+		aspect-ratio: 16 / 9 !important;
+	}
+}
+.su-picks {
+	background: var(--su-navy);
+	color: var(--su-cream);
+	border-radius: var(--su-radius-lg);
+	padding: 1.75rem;
+}
+.su-picks__heading {
+	margin: 0 0 1rem;
+	color: #fff;
+	font-size: var(--wp--preset--font-size--xl);
+}
+.su-picks ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	counter-reset: pick;
+}
+.su-picks li {
+	counter-increment: pick;
+	border-top: 1px solid rgba(240, 230, 218, 0.15);
+}
+.su-picks a {
+	display: grid;
+	grid-template-columns: 2.25rem minmax(0, 1fr);
+	column-gap: 0.5rem;
+	padding: 0.9rem 0;
+	color: #fff;
+	text-decoration: none;
+}
+.su-picks a::before {
+	content: counter(pick);
+	grid-row: span 2;
+	font: 800 1.875rem/1 var(--wp--preset--font-family--heading);
+	color: var(--su-gold);
+}
+.su-picks__cat {
+	font: 600 0.75rem/1.3 var(--wp--preset--font-family--label);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--su-cream);
+}
+.su-picks__title {
+	font: 600 1rem/1.35 var(--wp--preset--font-family--heading);
+}
+.su-picks a:hover .su-picks__title {
+	color: var(--su-gold);
+}
+
+/* ---------- Magazine filter bar ---------- */
+.su-filterbar-band {
+	padding-block: 1rem;
+	border-bottom: 1px solid var(--su-hairline);
+	background: var(--wp--preset--color--warm);
+}
+.su-filterbar {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin-top: 1.25rem;
+}
+.su-filterbar-band .su-filterbar {
+	margin: 0;
+}
+.su-fchips {
+	display: flex;
+	gap: 0.5rem;
+	overflow-x: auto;
+	list-style: none;
+	margin: 0;
+	padding: 0.125rem 0 0.25rem;
+	scrollbar-width: thin;
+}
+.su-fchips li {
+	flex: none;
+	margin: 0;
+}
+.su-fchip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0.375rem 1rem;
+	border: 1.5px solid var(--su-hairline);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--wp--preset--color--charcoal);
+	font: 600 0.875rem/1.2 var(--wp--preset--font-family--heading);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.su-fchip:hover {
+	border-color: var(--su-navy);
+}
+.su-fchip[aria-current="page"] {
+	background: var(--su-navy);
+	border-color: var(--su-navy);
+	color: #fff;
+}
+.su-fsearch {
+	display: flex;
+	gap: 0.5rem;
+}
+.su-fsearch input {
+	box-sizing: border-box;
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0 1rem;
+	border: 1.5px solid var(--su-hairline);
+	border-radius: 999px;
+	background: #fff;
+	font: 400 1rem var(--wp--preset--font-family--body);
+}
+.su-fsearch button {
+	min-height: 44px;
+	padding: 0 1.125rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--su-navy);
+	color: #fff;
+	font: 600 0.875rem var(--wp--preset--font-family--heading);
+	cursor: pointer;
+}
+@media (min-width: 900px) {
+	.su-filterbar {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+	.su-fsearch {
+		flex: 0 0 320px;
+	}
+}
+
+/* ---------- Problem-first gear ---------- */
+.su-solves {
+	color: var(--wp--preset--color--gold-ink);
+}
+.su-solves a {
+	color: inherit;
+	text-decoration: none;
+}
+.su-solves a:hover {
+	text-decoration: underline;
+}
+.su-good {
+	margin: 0;
+	padding-top: 0.5rem;
+	border-top: 1px dashed var(--su-hairline);
+	font-size: var(--wp--preset--font-size--sm);
+	color: var(--su-slate-dark);
+}
+.su-product__summary .su-good {
+	font-size: var(--wp--preset--font-size--base);
+}
+.su-problem-chips {
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+.su-problem-chips .su-eyebrow {
+	margin-bottom: 0.625rem;
+}
+.su-page-intro .su-problem-chips {
+	margin: 1.5rem 0 0;
+}

@@ -28,7 +28,7 @@ const check = (name, ok, detail = '') => {
 };
 
 const articleUrl = wp('post', 'list', '--post_type=post', '--field=url', '--posts_per_page=1').replace(BASE, '');
-const PAGES = ['/', '/magazine/', '/magazine/news/', articleUrl, '/shop/', '/shop/category/apparel/', '/shop/product/rope-tug-toy/', '/community/', '/community/dogs/', '/community/dogs/nova/', '/academy/', '/directory/', '/partners/', '/about/', '/community/join/', '/breeds/german-shepherd/', '/?s=dog'];
+const PAGES = ['/', '/magazine/', '/magazine/news/', articleUrl, '/shop/', '/shop/category/apparel/', '/shop/product/rope-tug-toy/', '/community/', '/community/dogs/', '/community/dogs/nova/', '/academy/', '/directory/', '/partners/', '/about/', '/community/join/', '/breeds/german-shepherd/', '/?s=dog', '/shop/problem/walks-pulling/', '/saved-articles/'];
 
 const browser = await chromium.launch();
 
@@ -191,6 +191,68 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	await p.click('.su-finder button[type=submit]');
 	const uk = await p.locator('.su-listing:visible').count();
 	check('Directory: country filter (UK) works from the finder form', uk === 2, `${uk} visible`);
+	await ctx.close();
+}
+
+
+// ---------- 8. Magazine & gear features (Editors' Picks, filter bar, problem-first gear, SEO) ----------
+{
+	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	const p = await ctx.newPage();
+	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+	const picks = await p.locator('.su-picks li').allTextContents();
+	check("Home: Editors' Picks shows 4 curated stories", picks.length === 4, `${picks.length}`);
+	check("Home: Editors' Picks excludes the featured (sticky) story", !picks.some((t) => /German Shepherd, Explained/.test(t)), picks.join(' | '));
+	check('Home: filter bar present with "All stories" current', (await p.locator('.su-filterbar .su-fchip[aria-current="page"]').textContent()) === 'All stories');
+	await p.goto(BASE + '/magazine/news/', { waitUntil: 'networkidle' });
+	check('Category page: filter bar highlights the current category', (await p.locator('.su-fchip[aria-current="page"]').textContent()) === 'Dog News');
+	await p.fill('#su-fsearch-q', 'crate');
+	await Promise.all([p.waitForNavigation(), p.click('.su-fsearch button')]);
+	check('Filter bar search goes to WordPress search', new URL(p.url()).searchParams.get('s') === 'crate', p.url());
+	await p.goto(BASE + '/shop/', { waitUntil: 'networkidle' });
+	check('Shop: product cards lead with the problem solved', (await p.locator('.su-card--product .su-solves').count()) >= 8);
+	check('Shop: product cards show a "Good to know" caveat', (await p.locator('.su-card--product .su-good').count()) >= 8);
+	await p.goto(BASE + '/shop/problem/shedding/', { waitUntil: 'networkidle' });
+	const shed = await p.locator('.su-card--product').count();
+	check('Problem page lists only matching gear (Shedding = 1)', shed === 1, `${shed}`);
+	const art = await p.request.get(BASE + articleUrl);
+	const html = await art.text();
+	check('Article: meta description present (Rank Math)', /<meta name="description" content="[^"]{40,}/.test(html));
+	check('Article: Article + BreadcrumbList structured data', /"@type":"Article"/.test(html) && /"BreadcrumbList"/.test(html));
+	const sm = await (await p.request.get(BASE + '/sitemap_index.xml')).status();
+	check('XML sitemap index resolves', sm === 200, `${sm}`);
+	const dogs = await (await p.request.get(BASE + '/su_dog-sitemap.xml')).text();
+	check('Dog sitemap excludes the private profile', /community\/dogs\/nova/.test(dogs) && !/community\/dogs\/shadow/.test(dogs));
+	await ctx.close();
+}
+
+// ---------- 9. Saved articles (logged-in flow) ----------
+{
+	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	const p = await ctx.newPage();
+	await p.goto(BASE + articleUrl, { waitUntil: 'networkidle' });
+	check('Logged out: article offers "Log in to save"', (await p.locator('a.su-save', { hasText: 'Log in to save' }).count()) === 1);
+	const anon = await p.request.post(BASE + '/wp-json/shepherd/v1/saved/1');
+	check('Saved API rejects logged-out requests', [401, 403].includes(anon.status()), `${anon.status()}`);
+	const pass = require('fs').readFileSync(path.join(ROOT, '.local-credentials'), 'utf8').match(/password: (\S+)/)[1];
+	await p.goto(BASE + '/wp-login.php');
+	await p.fill('#user_login', 'su_admin');
+	await p.fill('#user_pass', pass);
+	await Promise.all([p.waitForNavigation(), p.click('#wp-submit')]);
+	await p.goto(BASE + articleUrl, { waitUntil: 'networkidle' });
+	const btn = p.locator('button.su-save');
+	await btn.waitFor();
+	const before = await btn.getAttribute('aria-pressed');
+	if (before === 'true') { await btn.click(); await p.waitForTimeout(600); }
+	await btn.click();
+	await p.waitForFunction(() => document.querySelector('button.su-save')?.getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => {});
+	check('Logged in: "Save article" saves (aria-pressed=true, label "Saved")', (await btn.getAttribute('aria-pressed')) === 'true' && (await btn.textContent()).trim() === 'Saved');
+	await p.goto(BASE + '/saved-articles/', { waitUntil: 'networkidle' });
+	check('Saved articles page lists the saved story', (await p.locator('.su-saved-grid .su-card__title').allTextContents()).some((t) => /German Shepherd, Explained/.test(t)));
+	await p.goto(BASE + articleUrl, { waitUntil: 'networkidle' });
+	await p.locator('button.su-save').click();
+	await p.waitForFunction(() => document.querySelector('button.su-save')?.getAttribute('aria-pressed') === 'false', null, { timeout: 5000 }).catch(() => {});
+	check('Clicking again unsaves', (await p.locator('button.su-save').getAttribute('aria-pressed')) === 'false');
 	await ctx.close();
 }
 
