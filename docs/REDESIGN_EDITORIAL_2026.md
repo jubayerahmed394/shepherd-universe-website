@@ -71,8 +71,14 @@ Desktop 1440, laptop 1280, tablet 834 and 1024, mobile 390 and 360. The navigati
 - Rank Math output is untouched: JSON-LD (Organization, WebSite, Article) is still present. The local site is non-public, so Rank Math correctly prints `noindex` and omits the canonical here.
 - Test suites: see `docs/TEST_REPORT.md`.
 
-## 8. Out of scope (needs owner decisions)
-- **Gravatar on articles**: the author box (since Phase 3) loads avatars from gravatar.com, which sends each reader's IP address to a third party. Option: replace it with a local author photo or remove the avatar.
+## 8. Author photos (Gravatar removed)
+Decided by the owner: replace Gravatar with a local author photo.
+- `shepherd-core/src/Avatars.php` answers every avatar request on the site (author box, comments, admin, Rank Math's Person schema) from this site. **No request is made to gravatar.com**, so readers' IP addresses are not shared.
+- Each author picks a photo from the Media Library under **Users → Profile → Author photo** (user meta `su_author_photo`). Only users who can upload files can set one; the save is nonce-checked and only accepts images.
+- Without a photo (the current "Shepherd Universe Editors" account, and all commenters), the Shepherd Universe monogram (`assets/avatar-default.svg`) is shown. No stand-in face is used for an account with no real person behind it.
+- **Found while testing:** Rank Math's SEO box on user profiles stopped *every* profile from saving (its script cancels the submit and never completes it). That box is now off (`rank-math-options-titles` → `author_add_meta_box = off`). Author pages remain `noindex`. This is a database setting: apply it on production at deploy time (it is in `tools/seed-platform.php`).
+
+## 9. Out of scope (needs owner decisions)
 - Real photography (see IMAGE_CREDITS.md). Preview images stay CC0.
 - An email service for the newsletter.
 - Launch.

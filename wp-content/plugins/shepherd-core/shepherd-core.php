@@ -43,6 +43,7 @@ require_once SU_CORE_DIR . 'src/Directory.php';
 require_once SU_CORE_DIR . 'src/Partnerships.php';
 require_once SU_CORE_DIR . 'src/Newsletter.php';
 require_once SU_CORE_DIR . 'src/Seo.php';
+require_once SU_CORE_DIR . 'src/Avatars.php';
 
 ShepherdCore\Roles::init();
 ShepherdCore\Taxonomies::init();
@@ -61,6 +62,7 @@ ShepherdCore\Directory::init();
 ShepherdCore\Partnerships::init();
 ShepherdCore\Newsletter::init();
 ShepherdCore\Seo::init();
+ShepherdCore\Avatars::init();
 add_action(
 	'plugins_loaded',
 	static function () {

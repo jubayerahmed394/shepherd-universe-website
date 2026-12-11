@@ -412,3 +412,14 @@ if ( is_array( $su_rm ) ) {
 	delete_transient( 'rank_math_sitemap_cache' );
 	WP_CLI::log( '  Rank Math sitemaps enabled for films, courses, listings and their taxonomies' );
 }
+
+/* ------------------------------------------------------------------ Rank Math: no SEO box on user profiles */
+// Rank Math 1.0.284's profile-screen script cancels the profile form submit and never
+// completes it, so profiles (and author photos) could not be saved. Author archives are
+// already noindex (author_robots), so the box has nothing useful to set.
+$su_rt = get_option( 'rank-math-options-titles' );
+if ( is_array( $su_rt ) && 'off' !== ( $su_rt['author_add_meta_box'] ?? '' ) ) {
+	$su_rt['author_add_meta_box'] = 'off';
+	update_option( 'rank-math-options-titles', $su_rt );
+	WP_CLI::log( '  Rank Math profile SEO box turned off (it blocked saving profiles)' );
+}

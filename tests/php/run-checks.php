@@ -268,6 +268,52 @@ $check( 'editorial homepage renders exactly one h1', 1 === substr_count( $home, 
 $check( 'editorial homepage does not repeat a story link in two lead slots', 1 === substr_count( $home, 'class="su-longread"' ) );
 $check( 'empty editorial band renders nothing', '' === Shepherd_Universe_Editorial::drop_empty_band( '<section class="wp-block-group su-band"><div></div></section>', array( 'attrs' => array( 'className' => 'su-band' ) ) ) );
 
+// ---------- Local author photos (no Gravatar) ----------
+$editor_id = (int) get_post_field( 'post_author', get_posts( array( 'numberposts' => 1 ) )[0] );
+$default   = ShepherdCore\Avatars::default_url();
+$check( 'avatar: no author photo falls back to the local monogram', get_avatar_url( $editor_id ) === $default );
+$check( 'avatar: a guest email never produces a Gravatar URL', ! str_contains( get_avatar_url( 'reader@example.test' ), 'gravatar' ) );
+$guest = new WP_Comment( (object) array( 'comment_ID' => 0, 'user_id' => 0, 'comment_author_email' => 'reader@example.test' ) );
+$check( 'avatar: a guest comment uses the local monogram', get_avatar_url( $guest ) === $default );
+$img_id = (int) ( get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'numberposts' => 1, 'fields' => 'ids' ) )[0] ?? 0 );
+$had    = get_user_meta( $editor_id, ShepherdCore\Avatars::META, true );
+if ( $img_id ) {
+	update_user_meta( $editor_id, ShepherdCore\Avatars::META, $img_id );
+	$check( 'avatar: an author photo from the Media Library is used', get_avatar_url( $editor_id ) === wp_get_attachment_image_url( $img_id, 'thumbnail' ) );
+	$check( 'avatar: large sizes use the medium image', get_avatar_url( $editor_id, array( 'size' => 300 ) ) === wp_get_attachment_image_url( $img_id, 'medium' ) );
+	$check( 'avatar: author photo also used for the post object (author box)', get_avatar_url( get_posts( array( 'numberposts' => 1, 'author' => $editor_id ) )[0] ) === wp_get_attachment_image_url( $img_id, 'thumbnail' ) );
+}
+update_user_meta( $editor_id, ShepherdCore\Avatars::META, PHP_INT_MAX );
+$check( 'avatar: a deleted or non-image attachment falls back to the monogram', get_avatar_url( $editor_id ) === $default );
+// Profile save: nonce and capabilities are enforced.
+$prev_user = get_current_user_id();
+$admins    = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ids' ) );
+if ( $img_id && $admins ) {
+	wp_set_current_user( (int) $admins[0] );
+	$_POST = array( 'su_author_photo' => (string) $img_id, 'su_author_photo_nonce' => 'bad' );
+	delete_user_meta( $editor_id, ShepherdCore\Avatars::META );
+	ShepherdCore\Avatars::save( $editor_id );
+	$check( 'avatar save: rejected without a valid nonce', '' === get_user_meta( $editor_id, ShepherdCore\Avatars::META, true ) );
+	$_POST['su_author_photo_nonce'] = wp_create_nonce( 'su_author_photo' );
+	ShepherdCore\Avatars::save( $editor_id );
+	$check( 'avatar save: an image is stored with a valid nonce', (int) get_user_meta( $editor_id, ShepherdCore\Avatars::META, true ) === $img_id );
+	$_POST['su_author_photo'] = (string) get_posts( array( 'numberposts' => 1, 'fields' => 'ids' ) )[0];
+	ShepherdCore\Avatars::save( $editor_id );
+	$check( 'avatar save: a non-image ID clears the photo', '' === get_user_meta( $editor_id, ShepherdCore\Avatars::META, true ) );
+	$subs = get_users( array( 'role__in' => array( 'su_member', 'subscriber' ), 'number' => 1, 'fields' => 'ids' ) );
+	if ( $subs ) {
+		wp_set_current_user( (int) $subs[0] );
+		$_POST = array( 'su_author_photo' => (string) $img_id, 'su_author_photo_nonce' => wp_create_nonce( 'su_author_photo' ) );
+		ShepherdCore\Avatars::save( $editor_id );
+		$check( "avatar save: a member cannot set another user's photo", '' === get_user_meta( $editor_id, ShepherdCore\Avatars::META, true ) );
+	}
+	$_POST = array();
+	wp_set_current_user( $prev_user );
+}
+$check( 'Rank Math profile SEO box is off (its script blocks saving profiles)', 'off' === ( get_option( 'rank-math-options-titles' )['author_add_meta_box'] ?? '' ) );
+// Restore the author's real setting.
+$had ? update_user_meta( $editor_id, ShepherdCore\Avatars::META, $had ) : delete_user_meta( $editor_id, ShepherdCore\Avatars::META );
+
 // ---------- Environment guard ----------
 $sent = wp_mail( 'someone@example.test', 'Test', 'Body' );
 $check( 'local environment suppresses outgoing email (wp_mail short-circuited)', $sent && has_filter( 'pre_wp_mail' ) );

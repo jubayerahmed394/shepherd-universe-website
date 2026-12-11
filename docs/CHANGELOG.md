@@ -15,7 +15,11 @@ Not deployed. Production is unchanged: maintenance mode and WooCommerce "coming 
 - The cover band overflowed by 40px at desktop widths.
 - The Long Read could repeat the cover story or be used up by The Latest; it is now reserved first.
 - Focus outlines on dark bands now use gold, so they stay visible.
+### Author photos (no Gravatar)
+- Every avatar is now served from the site (`src/Avatars.php`): an author photo chosen from the Media Library on the profile screen, else the Shepherd Universe monogram. No request goes to gravatar.com.
+- Turned off Rank Math's SEO box on user profiles. Its script blocked every profile from being saved. Author pages stay `noindex`.
 ### Deploy note
+- On production, set Rank Math `author_add_meta_box` to off (in Rank Math's Titles & Meta settings, Authors section: the option that adds SEO controls to user profiles), or profiles cannot be saved.
 - Clear WordPress's theme pattern cache after deploying (see `REDESIGN_EDITORIAL_2026.md` §5).
 
 ## 2026-12-11: Editorial Noir redesign + platform modules (shepherd-core 0.5.0, theme 0.5.0)
