@@ -1,0 +1,27 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+wp-config.php
+*.sql
+*.sql.gz
+
+# Local WordPress runtime (only our own code is tracked)
+/wordpress/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+/wp-content/backup*/
+/wp-content/updraft/
+/wp-content/plugins/*
+!/wp-content/plugins/shepherd-core/
+/wp-content/themes/*
+!/wp-content/themes/shepherd-universe/
+
+# Tooling
+node_modules/
+vendor/
+*.log
+.DS_Store
+/test-results/
+/playwright-report/
