@@ -1,0 +1,37 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:group {"tagName":"main","className":"su-main","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<main class="wp-block-group su-main" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--80)">
+<!-- wp:group {"className":"su-page-intro","layout":{"type":"constrained","contentSize":"820px","justifyContent":"left"},"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|60"}}}} -->
+<div class="wp-block-group su-page-intro">
+<!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Shepherd Universe</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"fontSize":"display"} --><h1 class="wp-block-heading has-display-font-size">Dog Magazine</h1><!-- /wp:heading -->
+<!-- wp:paragraph {"className":"is-style-standfirst","fontSize":"lg"} --><p class="is-style-standfirst has-lg-font-size">Original, carefully sourced stories about dogs and the lives we share with them — from breed guides and news to rescue stories and everyday dog life.</p><!-- /wp:paragraph -->
+<!-- wp:categories {"showPostCounts":false,"showEmpty":false,"className":"su-chips"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:query {"queryId":1,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide"} -->
+<div class="wp-block-query alignwide">
+<!-- wp:post-template {"className":"su-grid su-grid--3","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"18rem"}} -->
+<!-- wp:group {"className":"su-card su-card--article","layout":{"type":"default"}} -->
+<div class="wp-block-group su-card su-card--article">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","sizeSlug":"su-card","className":"su-card__media"} /-->
+<!-- wp:post-terms {"term":"category","className":"su-eyebrow"} /-->
+<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"lg"} /-->
+<!-- wp:post-excerpt {"excerptLength":24} /-->
+<!-- wp:group {"className":"su-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group su-meta"><!-- wp:post-author-name /--><!-- wp:post-date /--><!-- wp:post-time-to-read /--></div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
+<!-- wp:query-pagination-previous /--><!-- wp:query-pagination-numbers /--><!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"su-empty"} --><p class="su-empty">New stories are on their way. Please check back soon.</p><!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->
