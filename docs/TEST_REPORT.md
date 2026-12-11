@@ -9,6 +9,9 @@ Only results from tests that were actually executed are recorded here.
 | 2026-12-11 | 0–1 | n/a (planning only) | 0 | 0 | 0 |
 | 2026-12-11 | 2 | Browser suite `tests/e2e/run.mjs` (Playwright 1.63 + axe-core 4.14.1, Chromium) | 127 | 127 | 0 |
 | 2026-12-11 | 2 | PHP integration checks `tests/php/run-checks.php` (inside WordPress 7.2 via WP-CLI) | 106 | 106 | 0 |
+| 2026-12-11 | 3 | Browser suite (17 pages × 3 viewports + flows) | 289 | 289 | 0 |
+| 2026-12-11 | 3 | PHP integration checks (roles, dogs, store lock) | 129 | 129 | 0 |
+| 2026-12-11 | 3 | Static preview export check (`static-test`: 11 pages, links, console, menu drawer) | 1 run | ✅ | – |
 
 **Environment:** local cloud container, WordPress 7.2, PHP 8.3.6, MariaDB 10.11.14, PHP built-in server on `localhost:8080`, local seed applied (design preview on, except where a test switches it off).
 
@@ -19,6 +22,21 @@ tools/setup-local.sh serve                    # in one terminal
 node tests/e2e/run.mjs                        # browser suite
 tools/wp eval-file tests/php/run-checks.php   # PHP checks
 ```
+
+## Phase 3: what was added and covered
+
+**First run: 7 failures. All were fixed and re-run green; none were waived.**
+- Accessibility (real bug): gold italic accent on cream split heroes failed WCAG contrast (about 2:1) on Community, Academy and Partnerships. Fixed with the new Gold Ink token `#856629` (4.74:1).
+- Accessibility (real bug): phone swipe rows (Films, member stories) were not keyboard-focusable (axe `scrollable-region-focusable`). Replaced with "show fewer items" on phones; the breed carousel keeps swiping because its items are links.
+- One PHP check assumed WooCommerce was inactive; updated now that it is installed.
+
+**New browser checks:** all 17 preview pages return 200 with one `<h1>`, alt text, no console errors and no horizontal overflow at 390/768/1440 px; axe finds no serious or critical violations at desktop and phone widths; `/magazine/latest/` resolves; `/cart/` and `/checkout/` redirect to the shop; a private dog profile returns 404 and is absent from the dog archive; demo products show the demo notice and have **no** outbound retailer link; no cart or account icon is injected into the header; with preview off, unbuilt sections and all Example/Sample badges are hidden and the preview bar is gone; with preview on, all 12 homepage sections render; the directory filters work (`?category=groomers` gives 1 listing, country UK gives 2).
+
+**New PHP checks:** member dog capabilities (own only); another member cannot edit or delete someone else's dog; platform manager can; private / members-only visibility rules; visibility value sanitised; future birth dates rejected; gallery capped at 12; regular (non-affiliate) products are not purchasable while checkout is locked; no payment gateway enabled; product reviews disabled.
+
+**Static preview export:** 65 pages, 300 files, 0 remaining localhost references, 0 console errors, 0 failed requests, all internal links resolve, menu drawer opens at phone width. All third-party scripts removed; CSS reduced to a reviewed 437-rule subset.
+
+**Not measured:** Lighthouse and Core Web Vitals. Observed: pages serve locally in about 0.1–0.17 s; the homepage HTML is about 208 KB; only the hero image loads eagerly.
 
 ## Phase 2: what was covered
 

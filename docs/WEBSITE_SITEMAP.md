@@ -1,12 +1,24 @@
-# Sitemap & URL Architecture
+# Website Sitemap & URL Architecture
 
 All URLs are lowercase and hyphenated, and use the base prefixes below. "Implemented by" names the component that owns each route.
 
-## Main navigation
+## Main navigation (implemented in `parts/header.html`)
 
-Home · Dog Magazine · Online Store · Dog Community · Dog Academy · Pet Directory · Brand Partnerships · About
+| Menu | Submenu |
+|---|---|
+| Home | – |
+| Dog Magazine | All stories · Latest Stories · Dog News · Breed Guides · Dog Facts · Dog Lifestyle · Product Reviews · Rescue & Adoption |
+| Shop | All products · Walking Gear · Harnesses · Collars & Leashes · Toys & Play · Travel & Outdoor · Home & Comfort · Apparel |
+| Community | Community Feed · Dog Profiles · Member Stories · Groups · Discussions |
+| Dog Academy | All courses · Training · Behaviour · Puppy Guides · Care & Education |
+| Pet Directory | Search the directory · Breeders · Trainers · Groomers · Veterinary Clinics · Boarding · Dog Walking |
+| Brand Partnerships | – |
+| About | – |
 
-Utility bar: Search · Log in / Join · My Account (Profile, My Dogs, Saved Articles, My Courses, My Listings) · *(Cart is hidden while checkout is disabled)*
+Utilities: Search · Log in · **Join** (gold button) · Account (Phase 5). The cart icon stays hidden while checkout is disabled (WooCommerce's auto-inserted mini-cart and account icons are removed by `shepherd-core`).
+Desktop shows dropdowns; below 1100 px the menu becomes an accessible drawer.
+
+Community, Academy and Directory submenu items currently point to sections of their landing pages (`/community/#groups`, `/academy/#training`, `/directory/?category=trainers`), which become real archive URLs when those plugins are connected.
 
 ## Tree
 

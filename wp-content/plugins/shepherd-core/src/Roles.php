@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 final class Roles {
 
 	/** Bump when role definitions change so existing sites re-sync. */
-	public const SCHEMA_VERSION = 1;
+	public const SCHEMA_VERSION = 2;
 
 	/** Custom capabilities used by shepherd-core features. */
 	public const CAPS = array(
@@ -25,6 +25,13 @@ final class Roles {
 		'su_submit_listings',     // Submit/edit own directory listings (always reviewed).
 		'su_manage_listings',     // Approve/verify any directory listing.
 		'su_manage_leads',        // View and update partnership leads.
+	);
+
+	/** Every primitive capability of the su_dog post type (administrators get all). */
+	public const DOG_CAPS = array(
+		'edit_su_dogs', 'edit_others_su_dogs', 'publish_su_dogs', 'read_private_su_dogs',
+		'delete_su_dogs', 'delete_private_su_dogs', 'delete_published_su_dogs', 'delete_others_su_dogs',
+		'edit_private_su_dogs', 'edit_published_su_dogs',
 	);
 
 	public static function init(): void {
@@ -79,6 +86,25 @@ final class Roles {
 			'delete_private_pages'   => true,
 		);
 
+		// Dog profiles: members manage only their own (map_meta_cap checks ownership).
+		$own_dogs = array(
+			'edit_su_dogs'             => true,
+			'publish_su_dogs'          => true,
+			'edit_published_su_dogs'   => true,
+			'delete_su_dogs'           => true,
+			'delete_published_su_dogs' => true,
+		);
+		$all_dogs = array_merge(
+			$own_dogs,
+			array(
+				'edit_others_su_dogs'    => true,
+				'delete_others_su_dogs'  => true,
+				'read_private_su_dogs'   => true,
+				'edit_private_su_dogs'   => true,
+				'delete_private_su_dogs' => true,
+			)
+		);
+
 		return array(
 			'su_platform_manager'    => array(
 				'Platform Manager',
@@ -90,7 +116,8 @@ final class Roles {
 						'su_moderate_community' => true,
 						'su_manage_listings'    => true,
 						'su_manage_leads'       => true,
-					)
+					),
+					$all_dogs
 				),
 			),
 			'su_magazine_editor'     => array( 'Magazine Editor', $post_editing ),
@@ -103,17 +130,23 @@ final class Roles {
 			),
 			'su_member'              => array(
 				'Member',
-				array(
-					'read'               => true,
-					'su_manage_own_dogs' => true,
+				array_merge(
+					array(
+						'read'               => true,
+						'su_manage_own_dogs' => true,
+					),
+					$own_dogs
 				),
 			),
 			'su_directory_pro'       => array(
 				'Directory Professional',
-				array(
-					'read'               => true,
-					'su_manage_own_dogs' => true,
-					'su_submit_listings' => true,
+				array_merge(
+					array(
+						'read'               => true,
+						'su_manage_own_dogs' => true,
+						'su_submit_listings' => true,
+					),
+					$own_dogs
 				),
 			),
 			'su_partnership_manager' => array(
@@ -135,7 +168,7 @@ final class Roles {
 
 		$admin = get_role( 'administrator' );
 		if ( $admin ) {
-			foreach ( self::CAPS as $cap ) {
+			foreach ( array_merge( self::CAPS, self::DOG_CAPS ) as $cap ) {
 				$admin->add_cap( $cap );
 			}
 		}
@@ -150,7 +183,7 @@ final class Roles {
 		}
 		$admin = get_role( 'administrator' );
 		if ( $admin ) {
-			foreach ( self::CAPS as $cap ) {
+			foreach ( array_merge( self::CAPS, self::DOG_CAPS ) as $cap ) {
 				$admin->remove_cap( $cap );
 			}
 		}

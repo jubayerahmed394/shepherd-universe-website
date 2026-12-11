@@ -28,7 +28,7 @@ const check = (name, ok, detail = '') => {
 };
 
 const articleUrl = wp('post', 'list', '--post_type=post', '--field=url', '--posts_per_page=1').replace(BASE, '');
-const PAGES = ['/', '/magazine/', '/magazine/news/', articleUrl, '/about/', '/breeds/german-shepherd/', '/?s=sample'];
+const PAGES = ['/', '/magazine/', '/magazine/news/', articleUrl, '/shop/', '/shop/category/apparel/', '/shop/product/rope-tug-toy/', '/community/', '/community/dogs/', '/community/dogs/nova/', '/academy/', '/directory/', '/partners/', '/about/', '/community/join/', '/breeds/german-shepherd/', '/?s=dog'];
 
 const browser = await chromium.launch();
 
@@ -44,6 +44,20 @@ const browser = await chromium.launch();
 	check('HTTP 404 for unknown URL', r404.status() === 404, `got ${r404.status()}`);
 	const feed = await p.goto(BASE + '/magazine/news/feed/');
 	check('Category feed resolves (/magazine/news/feed/)', feed.status() === 200, `got ${feed.status()}`);
+	const latest = await p.goto(BASE + '/magazine/latest/');
+	check('Latest Stories (/magazine/latest/) resolves', latest.status() === 200, `got ${latest.status()}`);
+	for (const locked of ['/cart/', '/checkout/']) {
+		await p.goto(BASE + locked);
+		check(`Checkout lock: ${locked} redirects to the shop`, new URL(p.url()).pathname === '/shop/', p.url());
+	}
+	const priv = await p.goto(BASE + '/community/dogs/shadow/');
+	check('Private dog profile returns 404 to visitors', priv.status() === 404, `got ${priv.status()}`);
+	await p.goto(BASE + '/community/dogs/');
+	check('Dog archive does not list the private profile', !(await p.locator('text=Shadow').count()));
+	await p.goto(BASE + '/shop/product/everyday-padded-harness/');
+	check('Demo product shows the demo notice instead of a buy link', (await p.locator('.su-buy__demo').count()) > 0);
+	check('Demo product has no outbound retailer link', (await p.locator('a[href^="https://example.com"]').count()) === 0);
+	check('No cart or account icon injected in the header', (await p.locator('header .wp-block-woocommerce-mini-cart, header .wp-block-woocommerce-customer-account').count()) === 0);
 	await ctx.close();
 }
 
@@ -143,24 +157,40 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const p = await ctx.newPage();
-	const sectionsPresent = async () =>
-		p.evaluate(() => ['su-store-cats', 'su-products', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-newsletter', 'su-partners', 'su-mag-featured', 'su-trending'].filter((c) => document.querySelector('.' + c)));
+	const ALL = ['su-featured', 'su-feed', 'su-films', 'su-breeds', 'su-store-cats', 'su-products', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-partners', 'su-newsletter'];
+	const present = async () => p.evaluate((all) => all.filter((c) => document.querySelector('.' + c)), ALL);
 
 	wp('option', 'update', 'su_design_preview', '0');
 	try {
 		await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-		const live = await sectionsPresent();
-		const shouldHide = ['su-store-cats', 'su-products', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-newsletter'];
-		check('Preview OFF: sections for unbuilt modules are hidden', shouldHide.every((c) => !live.includes(c)), `present: ${live.join(', ')}`);
-		check('Preview OFF: magazine + partnerships sections still shown', ['su-mag-featured', 'su-trending', 'su-partners'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
-		const sampleBadges = await p.locator('.su-badge').count();
-		check('Preview OFF: no "Sample" placeholder cards rendered', sampleBadges === 0, `${sampleBadges} sample badges`);
+		const live = await present();
+		const unbuilt = ['su-films', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-newsletter'];
+		check('Preview OFF: sections for unbuilt modules are hidden', unbuilt.every((c) => !live.includes(c)), `present: ${live.join(', ')}`);
+		check('Preview OFF: magazine, breeds, shop (WooCommerce active) and partnerships still shown', ['su-featured', 'su-feed', 'su-breeds', 'su-store-cats', 'su-products', 'su-partners'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
+		check('Preview OFF: no example/sample badges on the homepage', (await p.locator('.su-badge').count()) === 0, `${await p.locator('.su-badge').count()} badges`);
+		check('Preview OFF: no preview bar', (await p.locator('.su-preview-bar').count()) === 0);
 	} finally {
 		wp('option', 'update', 'su_design_preview', '1');
 	}
 	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-	const preview = await sectionsPresent();
-	check('Preview ON (local): all 10 content sections render', preview.length === 10, `present: ${preview.join(', ')}`);
+	const preview = await present();
+	check(`Preview ON (local): all ${ALL.length} homepage sections render`, preview.length === ALL.length, `present: ${preview.join(', ')}`);
+	check('Preview ON: preview bar explains demo content', (await p.locator('.su-preview-bar').count()) === 1);
+	await ctx.close();
+}
+
+// ---------- 7. Directory prototype filter ----------
+{
+	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+	const p = await ctx.newPage();
+	await p.goto(BASE + '/directory/?category=groomers', { waitUntil: 'networkidle' });
+	const visible = await p.locator('.su-listing:visible').count();
+	check('Directory: ?category=groomers shows only groomer demo listings', visible === 1, `${visible} visible`);
+	await p.selectOption('#su-f-cat', '');
+	await p.selectOption('#su-f-country', 'uk');
+	await p.click('.su-finder button[type=submit]');
+	const uk = await p.locator('.su-listing:visible').count();
+	check('Directory: country filter (UK) works from the finder form', uk === 2, `${uk} visible`);
 	await ctx.close();
 }
 

@@ -33,8 +33,8 @@ $matrix = array(
 		'deny'  => array( 'edit_posts', 'publish_posts', 'moderate_comments', 'upload_files', 'list_users', 'manage_options', 'su_manage_leads', 'su_manage_listings' ),
 	),
 	'su_member'              => array(
-		'allow' => array( 'read', 'su_manage_own_dogs' ),
-		'deny'  => array( 'edit_posts', 'upload_files', 'moderate_comments', 'list_users', 'manage_options', 'su_moderate_community', 'su_submit_listings', 'su_manage_leads' ),
+		'allow' => array( 'read', 'su_manage_own_dogs', 'edit_su_dogs', 'publish_su_dogs', 'delete_su_dogs' ),
+		'deny'  => array( 'edit_posts', 'upload_files', 'moderate_comments', 'list_users', 'manage_options', 'su_moderate_community', 'su_submit_listings', 'su_manage_leads', 'edit_others_su_dogs', 'delete_others_su_dogs', 'read_private_su_dogs' ),
 	),
 	'su_directory_pro'       => array(
 		'allow' => array( 'read', 'su_submit_listings', 'su_manage_own_dogs' ),
@@ -105,7 +105,8 @@ $check( 'su-auto-hide keeps a section whose query found posts', '' !== $sv( 'su-
 
 $preview = get_option( 'su_design_preview' );
 update_option( 'su_design_preview', 0 );
-$check( 'su-requires-store hidden while WooCommerce inactive (preview off)', '' === $sv( 'su-requires-store', '<section>x</section>' ) );
+$check( 'su-requires-store shown now that WooCommerce is active', class_exists( 'WooCommerce' ) === ( '' !== $sv( 'su-requires-store', '<section>x</section>' ) ) );
+$check( 'su-requires-community hidden while BuddyPress inactive (preview off)', '' === $sv( 'su-requires-community', '<section>x</section>' ) );
 $check( 'su-requires-partners shown (always active)', '' !== $sv( 'su-requires-partners', '<section>x</section>' ) );
 $check( 'su-preview-only hidden when preview off', '' === $sv( 'su-preview-only', '<section>x</section>' ) );
 $check( 'unknown module is treated as inactive', '' === $sv( 'su-requires-nonsense', '<section>x</section>' ) );
@@ -114,6 +115,45 @@ $check( 'su-preview-only shown when preview on (local)', '' !== $sv( 'su-preview
 update_option( 'su_design_preview', $preview );
 
 $check( 'checkout is disabled', false === ShepherdCore\Modules::checkout_enabled() );
+
+// ---------- Dog profiles: ownership and visibility ----------
+$owner_a = wp_insert_user( array( 'user_login' => 'su_test_owner_a_' . wp_rand(), 'user_pass' => wp_generate_password( 24 ), 'user_email' => wp_rand() . 'a@example.test', 'role' => 'su_member' ) );
+$owner_b = wp_insert_user( array( 'user_login' => 'su_test_owner_b_' . wp_rand(), 'user_pass' => wp_generate_password( 24 ), 'user_email' => wp_rand() . 'b@example.test', 'role' => 'su_member' ) );
+$staff   = wp_insert_user( array( 'user_login' => 'su_test_staff_' . wp_rand(), 'user_pass' => wp_generate_password( 24 ), 'user_email' => wp_rand() . 's@example.test', 'role' => 'su_platform_manager' ) );
+$created = array_merge( $created, array( $owner_a, $owner_b, $staff ) );
+$dog     = wp_insert_post( array( 'post_type' => 'su_dog', 'post_status' => 'publish', 'post_title' => 'Test Dog', 'post_author' => $owner_a ) );
+update_post_meta( $dog, 'su_visibility', 'private' );
+$check( 'owner can edit their own dog', user_can( $owner_a, 'edit_post', $dog ) );
+$check( 'owner can delete their own dog', user_can( $owner_a, 'delete_post', $dog ) );
+$check( 'another member CANNOT edit someone else\'s dog', ! user_can( $owner_b, 'edit_post', $dog ) );
+$check( 'another member CANNOT delete someone else\'s dog', ! user_can( $owner_b, 'delete_post', $dog ) );
+$check( 'platform manager can edit any dog', user_can( $staff, 'edit_post', $dog ) );
+$check( 'private dog: visible to owner', ShepherdCore\Dogs::can_view( $dog, $owner_a ) );
+$check( 'private dog: hidden from other members', ! ShepherdCore\Dogs::can_view( $dog, $owner_b ) );
+$check( 'private dog: hidden from visitors', ! ShepherdCore\Dogs::can_view( $dog, 0 ) || is_user_logged_in() );
+update_post_meta( $dog, 'su_visibility', 'members' );
+$check( 'members-only dog: visible to other members', ShepherdCore\Dogs::can_view( $dog, $owner_b ) );
+$check( 'invalid visibility value is sanitised to "members"', 'members' === sanitize_meta( 'su_visibility', 'everyone!', 'post', 'su_dog' ) );
+$check( 'future date of birth is rejected', '' === ShepherdCore\Dogs::sanitize_date( gmdate( 'Y-m-d', time() + 30 * DAY_IN_SECONDS ) ) );
+$check( 'gallery is capped at 12 images', 12 === count( sanitize_meta( 'su_gallery', range( 1, 20 ), 'post', 'su_dog' ) ) );
+wp_delete_post( $dog, true );
+
+// ---------- Store: checkout lock ----------
+if ( class_exists( 'WC_Product_Simple' ) ) {
+	$simple = new WC_Product_Simple();
+	$simple->set_name( 'Lock test' );
+	$simple->set_regular_price( '10' );
+	$simple->set_status( 'publish' );
+	$simple->save();
+	$check( 'regular (non-affiliate) products are NOT purchasable while checkout is locked', ! $simple->is_purchasable() );
+	$simple->delete( true );
+	$check( 'no payment gateway is enabled', 0 === count( array_filter( WC()->payment_gateways()->payment_gateways(), static fn( $g ) => 'yes' === $g->enabled ) ) );
+	$demo = get_posts( array( 'post_type' => 'product', 'numberposts' => 1, 'meta_key' => '_su_demo' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	if ( $demo ) {
+		$check( 'demo products carry the _su_demo flag', ShepherdCore\Store::is_demo( $demo[0]->ID ) );
+		$check( 'product reviews are disabled', 'no' === get_option( 'woocommerce_enable_reviews' ) );
+	}
+}
 
 // ---------- Environment guard ----------
 $sent = wp_mail( 'someone@example.test', 'Test', 'Body' );

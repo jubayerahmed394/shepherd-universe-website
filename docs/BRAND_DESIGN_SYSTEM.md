@@ -1,6 +1,15 @@
-# Design System
+# Brand Design System
 
 Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshipping storefront.
+
+> **Phase 3 update (website preview).** Research basis: `COMPETITOR_DESIGN_RESEARCH.md`. Additions below take precedence over older notes in this file.
+>
+> - **Hero headline:** "Every Dog Has a Story." (chosen over "Welcome to a Universe Built Around Dogs." and "Where Every Dog Belongs."). It is emotional and editorial, and it ties directly to dog profiles and member stories. The other two lines are reused: "Welcome to a universe built around dogs" opens the hero standfirst, and "Where every dog belongs." heads the Community page.
+> - **Gold Ink `#856629`:** a new token for gold-toned *text* on light backgrounds (4.74:1 on cream, 5.34:1 on white). Bright gold `#C6A66B` stays for dark surfaces, rules and accents only.
+> - **Photography:** CC0 dog photography (see `IMAGE_CREDITS.md`), photo-led layouts with 4:5 portrait cards (breeds, dogs, shop tiles), 3:2 editorial cards, and full-bleed heroes with a navy scrim for legible text.
+> - **New components:** cinematic hero with division strip, featured-story split, Universe Feed grid, Films poster cards (planned series, no fake play buttons), Breed Universe carousel (swipe and keyboard reachable), photo tiles (shop categories, services), story cards, dog cards and dog-facts list, course cards, directory finder and listing cards, split heroes for division pages, prototype note, demo/example/sample badges, preview bar, "Why we picked it" panel, size-guide table.
+> - **Interaction:** hover zoom on imagery (disabled with reduced motion), dropdown submenus on desktop, drawer below 1100 px.
+> - **Differentiation from The Dodo:** calm navy/cream/gold instead of saturated blue; Manrope + Source Serif instead of Lexend; dogs only; no display ads; trust-forward commerce, breed hubs, dog profiles, services.
 
 ## 1. Color tokens (`theme.json` palette)
 

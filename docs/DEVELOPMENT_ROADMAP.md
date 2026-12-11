@@ -14,7 +14,10 @@ Done 2026-12-11. See `CHANGELOG.md` and `TEST_REPORT.md`. Approval D2 was given;
 5. `shepherd-core` skeleton: feature flags, `su_breed` taxonomy, roles registered.
 6. Tests: Playwright at 390 / 768 / 1440 widths, keyboard nav of header/drawer, axe accessibility scan.
 
-## Phase 3: Magazine (next)
+## Phase 3: Website design & live preview ✅ (owner brief of 2026-12-11, pending owner review)
+Competitor research, Dodo-inspired but original design direction, all division landing pages, article and product templates, WooCommerce catalogue (affiliate, checkout locked), real dog profiles and breed hubs, licensed (CC0) photography, demo content, static preview export. See `CHANGELOG.md`, `PREVIEW_INSTRUCTIONS.md`.
+
+## Phase 3b: Magazine completion (next)
 Categories, article template (TOC, reading time, sources block, related, share, save article), author pages, Rank Math Article schema, comment moderation, editorial policy page. Sample content clearly marked as placeholder.
 
 ## Phase 4: Store (checkout disabled)

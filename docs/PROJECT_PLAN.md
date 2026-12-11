@@ -33,7 +33,8 @@ German Shepherds are the flagship breed, but every breed is supported. A shared 
 | 0 Audit | `AUDIT_REPORT.md` | ✅ Done |
 | 1 Architecture & planning | The docs in `/docs` | ✅ Initial drafts done, need owner review |
 | 2 Core design | Block theme, design tokens, header/footer/home, cards | ✅ Done, pending owner review |
-| 3 Magazine | Article template, TOC, sources, reading time, save | ⏳ Next |
+| 3 Website design & live preview (owner brief) | All division pages, shop, dog profiles, breed hubs, preview | ✅ Done, pending owner review |
+| 3b Magazine completion | Rank Math SEO, editorial workflow, save article | ⏳ Next |
 | 4 Store | WooCommerce catalogue + affiliate, checkout disabled | — |
 | 5 Community | BuddyPress + My Dogs + moderation | — |
 | 6 Academy | Tutor LMS structure and templates | — |

@@ -12,7 +12,7 @@ Native WordPress structures are used wherever possible. Plugin-owned custom tabl
 | **Dog Profiles** | CPT `su_dog` | `post_author` = owner user ID | One user → many dogs |
 | Breeds | Taxonomy `su_breed` | Shared by `post`, `product`, `su_dog`, `courses`, `gd_place` | Cross-module glue |
 | Magazine Articles | `post` | `post_author` | Native dates = published/updated |
-| Magazine Categories | `category` | — | 8 categories (see SITEMAP) |
+| Magazine Categories | `category` | — | 8 categories (see WEBSITE_SITEMAP.md) |
 | Products | WooCommerce `product` (+ `wc_product_meta_lookup`) | — | |
 | Product Categories | `product_cat` | — | 8 categories |
 | Affiliate Products | `product` of type `external` | meta below | Same entity, no separate table |

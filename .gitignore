@@ -29,3 +29,6 @@ vendor/
 # Local-only
 /tools/bin/
 .local-credentials
+
+# Static preview export (generated)
+/preview-export/

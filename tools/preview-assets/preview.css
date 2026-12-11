@@ -1,0 +1,28 @@
+/* Static-preview adjustments (export only). */
+
+/* Search needs the WordPress server; hide it in the static preview. */
+.su-header__search {
+	display: none !important;
+}
+
+/* WooCommerce hides the gallery until its script runs; show it as a simple grid. */
+.woocommerce-product-gallery {
+	opacity: 1 !important;
+}
+.woocommerce-product-gallery__wrapper {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.75rem;
+	margin: 0;
+}
+.woocommerce-product-gallery__image:first-child {
+	grid-column: 1 / -1;
+}
+.woocommerce-product-gallery__image img {
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+}
+.woocommerce-product-gallery__trigger {
+	display: none;
+}

@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-11: Phase 3 (Website design & live preview)
+### Added
+- `docs/COMPETITOR_DESIGN_RESEARCH.md`: The Dodo homepage and article inspected by direct fetch and headless render. What to learn, what must differ, opportunities.
+- Homepage rebuilt to the 16-part brief: cinematic hero "Every Dog Has a Story." with division strip, featured story, Universe Feed, Films concept (preview-only, planned series), Breed Universe, photo shop tiles, WooCommerce featured products, community stories, My Dog profiles, Academy, Directory finder, partnerships, newsletter.
+- Header with full dropdown navigation per brief plus Join button; footer links updated.
+- Division pages: Magazine hub, article (TOC, sources, share, related), Shop + category + product (gallery, "Why we picked it", size guide, related), Community, Dog profiles archive + profile, Breed hubs, Academy, Directory (working demo filters), Partnerships (inquiry preview), About, Join, Privacy stub.
+- `shepherd-core` 0.3.0: `Store` (checkout lock, affiliate link attributes, demo buy notice, size-guide tab, mini-cart removal), `Dogs` (`su_dog` post type, typed meta, ownership, visibility, personality taxonomy), `Blocks` (breed grid/hero/items, dog facts/grid, related posts, share/save, demo notice, product retailer, TOC + sources), `Preview` (local preview bar), `/magazine/latest/` route. Roles v2 with dog capabilities.
+- WooCommerce 11.3.2 installed locally (free); no payment gateway; reviews off; order attribution off.
+- 37 CC0 photos via Openverse with credits (`docs/IMAGE_CREDITS.md`); 47 WebP crops (`tools/make-demo-assets.py`).
+- Demo content (`tools/seed-local.php`): 8 sourced articles, 11 demo affiliate products, 8 breeds, 8 dog profiles (1 private), demo users, privacy stub.
+- Static preview export tooling (`tools/export-static.py`, `tools/preview-assets/`).
+- Docs: `BRAND_DESIGN_SYSTEM.md` (renamed and extended), `WEBSITE_SITEMAP.md` (renamed and updated), `PREVIEW_INSTRUCTIONS.md`, `IMAGE_CREDITS.md`; architecture, roadmap and test report updated.
+### Fixed
+- Cover block forced the hero content to half width; WordPress grid columns broke with custom gaps; inherited query ignored "exclude sticky"; two WCAG contrast and keyboard issues (see `TEST_REPORT.md`).
+- Local WordPress could not reach WordPress.org (proxy, CA, and the 434 User-Agent rejection): handled in the local-only mu-plugin.
+### Not done (needs owner approval)
+- Private claude.ai preview link (publishing was blocked pending approval). A downloadable zip was provided instead.
+
 ## 2026-12-11: Phase 2 (Core design + local environment)
 ### Added
 - Local environment (owner-approved): MariaDB 10.11 from Ubuntu packages, WP-CLI, WordPress 7.2 in `./wordpress/` (git-ignored).
