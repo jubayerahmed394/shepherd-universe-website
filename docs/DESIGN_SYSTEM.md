@@ -13,16 +13,16 @@ Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshippin
 | `white` | #FFFFFF | Base background |
 | `slate` | #777D87 | Metadata, captions, **large text only** on white |
 
-### Contrast (WCAG 2.2), calculated, to be re-verified with tooling in Phase 2
+### Contrast (WCAG 2.x formula, calculated 2026-12-11)
 
 | Pair | Approx. ratio | Allowed |
 |---|---|---|
-| Charcoal on White | ~15.9 : 1 | All text |
-| Navy on Cream | ~15.3 : 1 | All text |
-| Gold on Navy | ~7.5 : 1 | All text |
-| Slate on White | ~4.1 : 1 | **Large/bold text only (≥ 18.66px bold or 24px)**, so small metadata uses a darker slate variant `#5F656E` |
-| Gold on White | ~2.3 : 1 | ❌ Never for text. Decorative only |
-| White on Gold | ~2.3 : 1 | ❌ Gold buttons use **navy** text (~7.5:1) |
+| Charcoal on White | 15.74 : 1 | All text |
+| Navy on Cream | 15.09 : 1 | All text |
+| Gold on Navy | 7.34 : 1 | All text |
+| Slate on White | 4.14 : 1 | **Large text only** (≥ 24px, or ≥ 18.66px bold). Slate on Cream is 3.68 : 1, also large text only. Small metadata uses darker slate `#5F656E` (5.88 : 1 on white, 5.22 : 1 on cream) |
+| Gold on White | 2.32 : 1 | ❌ Never for text. Decorative only |
+| White on Gold | 2.32 : 1 | ❌ Gold buttons use **navy** text (7.34 : 1) |
 
 ## 2. Typography
 
