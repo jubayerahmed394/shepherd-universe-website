@@ -77,6 +77,11 @@ final class Blocks {
 					'title' => array( 'type' => 'string', 'default' => '' ),
 				),
 			),
+			'saved-list'       => array( 'render_saved_list', array() ),
+			'editors-picks'    => array( 'render_editors_picks', array( 'count' => array( 'type' => 'number', 'default' => 4 ), 'title' => array( 'type' => 'string', 'default' => "Editors' Picks" ) ) ),
+			'filter-bar'       => array( 'render_filter_bar', array() ),
+			'product-problem'  => array( 'render_product_problem', array( 'part' => array( 'type' => 'string', 'default' => 'eyebrow' ) ) ),
+			'problem-chips'    => array( 'render_problem_chips', array() ),
 			'product-retailer' => array( 'render_product_retailer', array( 'part' => array( 'type' => 'string', 'default' => 'eyebrow' ) ) ),
 		);
 		foreach ( $blocks as $name => list( $cb, $attrs ) ) {
@@ -345,9 +350,18 @@ final class Blocks {
 				esc_html__( '(share this article)', 'shepherd-core' )
 			);
 		}
-		$save = is_user_logged_in()
-			? '<button type="button" class="su-save" disabled aria-disabled="true" title="' . esc_attr__( 'Saving articles arrives with member accounts', 'shepherd-core' ) . '">' . esc_html__( 'Save article', 'shepherd-core' ) . '</button>'
-			: '<a class="su-save" href="' . esc_url( wp_login_url( get_permalink( $id ) ) ) . '">' . esc_html__( 'Log in to save', 'shepherd-core' ) . '</a>';
+		if ( is_user_logged_in() ) {
+			$saved = Saved::is_saved( get_current_user_id(), $id );
+			// Disabled until saved.js loads, so it never looks clickable without working.
+			$save = sprintf(
+				'<button type="button" class="su-save" data-post="%d" aria-pressed="%s" disabled aria-disabled="true">%s</button>',
+				$id,
+				$saved ? 'true' : 'false',
+				$saved ? esc_html__( 'Saved', 'shepherd-core' ) : esc_html__( 'Save article', 'shepherd-core' )
+			);
+		} else {
+			$save = '<a class="su-save" href="' . esc_url( wp_login_url( get_permalink( $id ) ) ) . '">' . esc_html__( 'Log in to save', 'shepherd-core' ) . '</a>';
+		}
 		return '<div class="su-share"><span class="su-share__label">' . esc_html__( 'Share', 'shepherd-core' ) . '</span><ul>' . $out . '</ul>' . $save . '</div>';
 	}
 
@@ -398,6 +412,110 @@ final class Blocks {
 		}
 
 		return $toc . $html . $sources;
+	}
+
+	/* ---------------------------------------------------------------- Saved, picks, filter bar */
+
+	public static function render_saved_list(): string {
+		if ( ! is_user_logged_in() ) {
+			return '<div class="su-empty"><p>' . esc_html__( 'Log in to see the articles you have saved.', 'shepherd-core' ) . '</p><p><a class="su-save" href="' . esc_url( wp_login_url( get_permalink() ) ) . '">' . esc_html__( 'Log in', 'shepherd-core' ) . '</a></p></div>';
+		}
+		$ids = Saved::get( get_current_user_id() );
+		$posts = $ids ? get_posts( array( 'post__in' => $ids, 'orderby' => 'post__in', 'numberposts' => count( $ids ) ) ) : array();
+		if ( ! $posts ) {
+			return '<div class="su-empty"><p>' . esc_html__( 'No saved articles yet. Tap "Save article" on any story to keep it here.', 'shepherd-core' ) . '</p></div>';
+		}
+		return '<div class="su-related__grid su-saved-grid">' . implode( '', array_map( static fn( $p ) => self::article_card( $p, 2 ), $posts ) ) . '</div>';
+	}
+
+	/** Numbered, editor-curated list: articles tagged "editors-pick" (newest first). */
+	public static function render_editors_picks( array $attrs ): string {
+		$posts = get_posts(
+			array(
+				'numberposts'         => (int) $attrs['count'],
+				'tag'                 => 'editors-pick',
+				'ignore_sticky_posts' => true,
+				'post__not_in'        => get_option( 'sticky_posts' ) ?: array(),
+			)
+		);
+		if ( ! $posts ) {
+			return '';
+		}
+		$items = '';
+		foreach ( $posts as $p ) {
+			$cats   = get_the_category( $p->ID );
+			$items .= sprintf(
+				'<li><a href="%s"><span class="su-picks__cat">%s</span><span class="su-picks__title">%s</span></a></li>',
+				esc_url( get_permalink( $p ) ),
+				esc_html( $cats ? $cats[0]->name : '' ),
+				esc_html( get_the_title( $p ) )
+			);
+		}
+		return '<aside class="su-picks" aria-labelledby="su-picks-title"><h2 id="su-picks-title" class="su-picks__heading">' . esc_html( $attrs['title'] ) . '</h2><ol>' . $items . '</ol></aside>';
+	}
+
+	/** Category chips + search, for the magazine. Highlights the current category. */
+	public static function render_filter_bar(): string {
+		$current = is_category() ? get_queried_object_id() : 0;
+		$hub     = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
+		$terms   = get_categories(
+			array(
+				'hide_empty' => true,
+				'exclude'    => array_filter( array( (int) get_option( 'default_category' ) ) ),
+			)
+		);
+		$chip  = static fn( $url, $label, $active ) => sprintf( '<li><a class="su-fchip" href="%s"%s>%s</a></li>', esc_url( $url ), $active ? ' aria-current="page"' : '', esc_html( $label ) );
+		$chips = $chip( $hub, __( 'All stories', 'shepherd-core' ), ! $current && ( is_home() || is_front_page() ) );
+		foreach ( $terms as $t ) {
+			if ( 'latest' === $t->slug ) {
+				continue;
+			}
+			$chips .= $chip( get_category_link( $t ), $t->name, $current === $t->term_id );
+		}
+		$form = sprintf(
+			'<form class="su-fsearch" role="search" method="get" action="%1$s"><label class="screen-reader-text" for="su-fsearch-q">%2$s</label><input id="su-fsearch-q" type="search" name="s" value="%3$s" placeholder="%4$s"><button type="submit">%5$s</button></form>',
+			esc_url( home_url( '/' ) ),
+			esc_html__( 'Search stories and guides', 'shepherd-core' ),
+			esc_attr( get_search_query() ),
+			esc_attr__( 'Search "crate", "biting", "shedding"…', 'shepherd-core' ),
+			esc_html__( 'Search', 'shepherd-core' )
+		);
+		return '<nav class="su-filterbar" aria-label="' . esc_attr__( 'Magazine categories', 'shepherd-core' ) . '"><ul class="su-fchips">' . $chips . '</ul>' . $form . '</nav>';
+	}
+
+	/** part="eyebrow": "Solves: …" link. part="good": "Good to know" line. */
+	public static function render_product_problem( array $attrs, string $content, $block ): string {
+		$id = self::context_post_id( $block );
+		if ( 'product' !== get_post_type( $id ) ) {
+			return '';
+		}
+		if ( 'good' === ( $attrs['part'] ?? '' ) ) {
+			$good = (string) get_post_meta( $id, Store::META_GOOD, true );
+			return $good ? '<p class="su-good"><strong>' . esc_html__( 'Good to know:', 'shepherd-core' ) . '</strong> ' . esc_html( $good ) . '</p>' : '';
+		}
+		$terms = get_the_terms( $id, Store::TAX_PROBLEM );
+		if ( ! $terms || is_wp_error( $terms ) ) {
+			return '';
+		}
+		return '<p class="su-eyebrow su-solves">' . esc_html__( 'Solves:', 'shepherd-core' ) . ' <a href="' . esc_url( get_term_link( $terms[0] ) ) . '">' . esc_html( $terms[0]->name ) . '</a></p>';
+	}
+
+	/** Shop: chips to browse gear by the problem it solves. */
+	public static function render_problem_chips(): string {
+		if ( ! taxonomy_exists( Store::TAX_PROBLEM ) ) {
+			return '';
+		}
+		$terms = get_terms( array( 'taxonomy' => Store::TAX_PROBLEM, 'hide_empty' => true ) );
+		if ( is_wp_error( $terms ) || ! $terms ) {
+			return '';
+		}
+		$current = is_tax( Store::TAX_PROBLEM ) ? get_queried_object_id() : 0;
+		$shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+		$out     = sprintf( '<li><a class="su-fchip" href="%s"%s>%s</a></li>', esc_url( $shop ), $current ? '' : ' aria-current="page"', esc_html__( 'All gear', 'shepherd-core' ) );
+		foreach ( $terms as $t ) {
+			$out .= sprintf( '<li><a class="su-fchip" href="%s"%s>%s</a></li>', esc_url( get_term_link( $t ) ), $current === $t->term_id ? ' aria-current="page"' : '', esc_html( $t->name ) );
+		}
+		return '<nav class="su-problem-chips" aria-label="' . esc_attr__( 'Shop by problem', 'shepherd-core' ) . '"><p class="su-eyebrow">' . esc_html__( 'Shop by problem', 'shepherd-core' ) . '</p><ul class="su-fchips">' . $out . '</ul></nav>';
 	}
 
 	/* ---------------------------------------------------------------- Demo & products */

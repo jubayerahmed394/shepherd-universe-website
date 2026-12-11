@@ -26,6 +26,8 @@ final class Dogs {
 		add_action( 'pre_get_posts', array( __CLASS__, 'limit_queries' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'guard_single' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( __CLASS__, 'sitemap_public_only' ), 10, 2 );
+		// Rank Math builds its sitemap with direct queries: exclude non-public dogs there too.
+		add_filter( 'rank_math/sitemap/entry', array( __CLASS__, 'rank_math_sitemap_entry' ), 10, 3 );
 	}
 
 	public static function register(): void {
@@ -137,6 +139,10 @@ final class Dogs {
 
 	/** Archives, search and feeds only list dogs the visitor may see. */
 	public static function limit_queries( \WP_Query $q ): void {
+		// Visitor-facing rule only: admin screens and WP-CLI tools (seeding, tests) see every dog.
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			return;
+		}
 		if ( is_admin() || ! ( $q->is_post_type_archive( self::POST_TYPE ) || $q->is_search() || $q->is_tax( 'su_temperament' ) || $q->is_tax( 'su_breed' ) || self::POST_TYPE === $q->get( 'post_type' ) ) ) {
 			return;
 		}
@@ -170,6 +176,21 @@ final class Dogs {
 			status_header( 404 );
 			nocache_headers();
 		}
+	}
+
+	/**
+	 * @param array|false $url    Sitemap entry.
+	 * @param string      $type   Entry type ("post", "term", "user").
+	 * @param mixed       $object The post/term object.
+	 */
+	public static function rank_math_sitemap_entry( $url, $type, $object ) {
+		// Rank Math passes a database row (stdClass), not always a WP_Post.
+		if ( 'post' === $type && is_object( $object ) && isset( $object->ID, $object->post_type )
+			&& self::POST_TYPE === $object->post_type
+			&& 'public' !== get_post_meta( (int) $object->ID, 'su_visibility', true ) ) {
+			return false;
+		}
+		return $url;
 	}
 
 	public static function sitemap_public_only( array $args, string $post_type ): array {

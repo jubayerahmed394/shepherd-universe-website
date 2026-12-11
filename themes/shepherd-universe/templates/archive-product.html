@@ -20,6 +20,7 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"su-shop-grid","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
 <div class="wp-block-group su-shop-grid" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--80)">
+<!-- wp:shepherd/problem-chips /-->
 <!-- wp:heading {"level":2,"align":"wide","className":"su-band-title"} --><h2 class="wp-block-heading alignwide su-band-title">All products</h2><!-- /wp:heading -->
 <!-- wp:group {"className":"su-shop-toolbar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group su-shop-toolbar"><!-- wp:woocommerce/product-results-count /--><!-- wp:woocommerce/catalog-sorting /--></div>
@@ -30,9 +31,10 @@
 <!-- wp:group {"className":"su-card su-card--product","layout":{"type":"default"}} -->
 <div class="wp-block-group su-card su-card--product">
 <!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","isDescendentOfQueryLoop":true,"className":"su-card__media"} /-->
-<!-- wp:shepherd/product-retailer /-->
+<!-- wp:shepherd/product-problem /-->
 <!-- wp:post-title {"level":3,"isLink":true,"fontSize":"md","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
 <!-- wp:post-excerpt {"excerptLength":14,"className":"su-card__excerpt","__woocommerceNamespace":"woocommerce/product-collection/product-summary"} /-->
+<!-- wp:shepherd/product-problem {"part":"good"} /-->
 <!-- wp:woocommerce/product-button {"isDescendentOfQueryLoop":true} /-->
 </div>
 <!-- /wp:group -->

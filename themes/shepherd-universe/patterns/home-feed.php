@@ -21,7 +21,6 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/magazine/">All stories <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:categories {"showPostCounts":false,"showEmpty":false,"className":"su-chips su-feed__chips"} /-->
 <!-- wp:query {"queryId":32,"query":{"perPage":6,"pages":1,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"exclude"},"align":"wide"} -->
 <div class="wp-block-query alignwide">
 <!-- wp:post-template {"className":"su-grid su-feed__grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->

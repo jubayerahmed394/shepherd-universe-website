@@ -23,9 +23,12 @@ final class Store {
 	public const META_WHY      = 'su_why_we_picked';
 	public const META_SIZES    = 'su_size_guide';
 	public const META_DEMO     = '_su_demo';
+	public const META_GOOD     = 'su_good_to_know';
+	public const TAX_PROBLEM   = 'su_problem';
 
 	public static function init(): void {
 		add_action( 'init', array( __CLASS__, 'register_meta' ) );
+		add_action( 'init', array( __CLASS__, 'register_problem_taxonomy' ) );
 
 		if ( ! Modules::checkout_enabled() ) {
 			add_filter( 'woocommerce_is_purchasable', array( __CLASS__, 'purchasable' ), 99, 2 );
@@ -48,7 +51,7 @@ final class Store {
 	}
 
 	public static function register_meta(): void {
-		foreach ( array( self::META_RETAILER, self::META_WHY, self::META_SIZES ) as $key ) {
+		foreach ( array( self::META_RETAILER, self::META_WHY, self::META_SIZES, self::META_GOOD ) as $key ) {
 			register_post_meta(
 				'product',
 				$key,
@@ -56,11 +59,30 @@ final class Store {
 					'type'              => 'string',
 					'single'            => true,
 					'show_in_rest'      => true,
-					'sanitize_callback' => self::META_RETAILER === $key ? 'sanitize_text_field' : 'wp_kses_post',
+					'sanitize_callback' => in_array( $key, array( self::META_RETAILER, self::META_GOOD ), true ) ? 'sanitize_text_field' : 'wp_kses_post',
 					'auth_callback'     => static fn( $allowed, $meta_key, $post_id ) => current_user_can( 'edit_post', $post_id ),
 				)
 			);
 		}
+	}
+
+	/** Gear organised by the real-life problem it solves (e.g. "Walks & Pulling"). */
+	public static function register_problem_taxonomy(): void {
+		register_taxonomy(
+			self::TAX_PROBLEM,
+			'product',
+			array(
+				'labels'            => array(
+					'name'          => __( 'Problems solved', 'shepherd-core' ),
+					'singular_name' => __( 'Problem solved', 'shepherd-core' ),
+				),
+				'public'            => true,
+				'hierarchical'      => true,
+				'show_in_rest'      => true,
+				'show_admin_column' => true,
+				'rewrite'           => array( 'slug' => 'shop/problem', 'with_front' => false ),
+			)
+		);
 	}
 
 	/** External (affiliate) products stay "purchasable" so Woo renders their outbound button. */
