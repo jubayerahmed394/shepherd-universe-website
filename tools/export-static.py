@@ -27,7 +27,7 @@ host = urllib.parse.urlparse(base).netloc
 ASSET = re.compile(r'\.(js|mjs|css|woff2?|png|jpe?g|webp|gif|svg|json|ico)$', re.I)
 SEARCH_TEXT = ('Website preview of Shepherd Universe, a dog lifestyle platform with a dog magazine, '
                'an affiliate shop, films, breed profiles, a community with dog profiles, an academy, a pet directory and brand partnerships. '
-               'Espresso black, warm cream and muted gold editorial design with large dog photography. '
+               'Premium editorial magazine design in charcoal, ivory and muted gold, with serif headlines and large dog photography. '
                'Includes clearly labelled demonstration content and interface prototypes.')
 
 os.makedirs(out, exist_ok=True)
@@ -122,7 +122,9 @@ for path in html_files:
     html = re.sub(r'<style\b[^>]*>.*?</style>\s*', '', html, flags=re.S)
     html = re.sub(r'<script\b(?![^>]*' + own_js.pattern + r')[^>]*>.*?</script>\s*', '', html, flags=re.S)
     html = re.sub(r'<link\b[^>]*rel="modulepreload"[^>]*>\s*', '', html)
-    html = re.sub(r'<link\b(?=[^>]*rel=[\'"]stylesheet[\'"])(?![^>]*shepherd-universe/assets/css/theme\.css)[^>]*>\s*', '', html)
+    html = re.sub(r'<link\b(?=[^>]*rel=[\'"]stylesheet[\'"])(?![^>]*shepherd-universe/assets/css/(?:theme|editorial)\.css)[^>]*>\s*', '', html)
+    # Font preloads cannot be used from file:// (CORS); the @font-face rules still load the files.
+    html = re.sub(r'<link\b[^>]*rel="preload"[^>]*as="font"[^>]*>\s*', '', html)
     html = re.sub(r'(<link\b[^>]*shepherd-universe/assets/css/theme\.css[^>]*>)',
                   f'<link rel="stylesheet" href="{rel_prev}vendor.css">\n\\1\n<link rel="stylesheet" href="{rel_prev}preview.css">', html, count=1)
     html = html.replace('</body>', f'<script src="{rel_prev}preview.js"></script>\n</body>', 1)

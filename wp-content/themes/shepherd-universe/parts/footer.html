@@ -1,13 +1,33 @@
-<!-- wp:group {"tagName":"footer","className":"su-footer","backgroundColor":"navy","textColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
+<!-- wp:group {"tagName":"footer","className":"su-footer","backgroundColor":"navy","textColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
 <footer class="wp-block-group su-footer has-cream-color has-navy-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--50)">
+	<!-- wp:group {"className":"su-footer__masthead","layout":{"type":"default"}} -->
+	<div class="wp-block-group su-footer__masthead">
+		<!-- wp:paragraph {"className":"su-footer__wordmark"} -->
+		<p class="su-footer__wordmark"><a href="/">Shepherd Universe</a></p>
+		<!-- /wp:paragraph -->
+		<!-- wp:paragraph {"className":"su-footer__statement"} -->
+		<p class="su-footer__statement">A magazine about dogs and the people who love them. Written for American readers first, and for dog lovers everywhere.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
 	<!-- wp:columns {"className":"su-footer__cols","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
 	<div class="wp-block-columns su-footer__cols">
-		<!-- wp:column {"width":"34%"} -->
-		<div class="wp-block-column" style="flex-basis:34%">
-			<!-- wp:site-title {"level":0,"textColor":"white"} /-->
-			<!-- wp:paragraph {"className":"is-style-standfirst","fontSize":"md"} -->
-			<p class="is-style-standfirst has-md-font-size">Every dog has a story. A universe built around dogs: stories, products, learning and the people who love them.</p>
-			<!-- /wp:paragraph -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:heading {"level":2,"className":"su-footer__heading","textColor":"gold"} -->
+			<h2 class="wp-block-heading su-footer__heading has-gold-color has-text-color">Read</h2>
+			<!-- /wp:heading -->
+			<!-- wp:list {"className":"su-footer__list"} -->
+			<ul class="wp-block-list su-footer__list">
+				<!-- wp:list-item --><li><a href="/magazine/">The Magazine</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/magazine/german-shepherds/">German Shepherds</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/magazine/lifestyle/">Lifestyle</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/magazine/health/">Care &amp; Health</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/magazine/behaviour/">Training &amp; Behaviour</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/magazine/rescue-adoption/">Rescue &amp; Adoption</a></li><!-- /wp:list-item -->
+			</ul>
+			<!-- /wp:list -->
 		</div>
 		<!-- /wp:column -->
 
@@ -18,13 +38,12 @@
 			<!-- /wp:heading -->
 			<!-- wp:list {"className":"su-footer__list"} -->
 			<ul class="wp-block-list su-footer__list">
-				<!-- wp:list-item --><li><a href="/magazine/">Dog Magazine</a></li><li><a href="/films/">Films</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/films/">Films</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/breeds/">Breed Universe</a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/shop/">Shop</a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="/community/">Dog Community</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/community/">Community</a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/academy/">Dog Academy</a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/directory/">Pet Directory</a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="/breeds/">Breed Universe</a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="/community/dogs/">Dog Profiles</a></li><!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
 		</div>
@@ -38,11 +57,11 @@
 			<!-- wp:list {"className":"su-footer__list"} -->
 			<ul class="wp-block-list su-footer__list">
 				<!-- wp:list-item --><li><a href="/about/">About</a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="/partners/">Brand Partnerships</a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/about/editorial-policy/">Editorial Policy</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/partners/">Brand Partnerships</a></li><!-- /wp:list-item -->
+				<!-- wp:list-item --><li><a href="/about/contact/">Contact</a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/community/join/">Join</a></li><!-- /wp:list-item -->
 				<!-- wp:list-item --><li><a href="/saved-articles/">Saved articles</a></li><!-- /wp:list-item -->
-				<!-- wp:list-item --><li><a href="/about/contact/">Contact</a></li><!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->
 		</div>
@@ -66,17 +85,13 @@
 	</div>
 	<!-- /wp:columns -->
 
-	<!-- wp:separator {"className":"su-footer__rule","backgroundColor":"navy-soft"} -->
-	<hr class="wp-block-separator has-text-color has-navy-soft-color has-alpha-channel-opacity has-navy-soft-background-color has-background su-footer__rule"/>
-	<!-- /wp:separator -->
-
-	<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
-	<div class="wp-block-group">
+	<!-- wp:group {"className":"su-footer__base","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap","verticalAlignment":"top"}} -->
+	<div class="wp-block-group su-footer__base">
 		<!-- wp:paragraph {"className":"su-footer__small"} -->
-		<p class="su-footer__small">© Shepherd Universe. All rights reserved.</p>
+		<p class="su-footer__small">© Shepherd Universe · ShepherdUniverse.com</p>
 		<!-- /wp:paragraph -->
-		<!-- wp:paragraph {"className":"su-footer__tagline","textColor":"gold"} -->
-		<p class="su-footer__tagline has-gold-color has-text-color">Dogs • Lifestyle • Community • Products</p>
+		<!-- wp:paragraph {"className":"su-footer__small su-footer__disclosure"} -->
+		<p class="su-footer__small su-footer__disclosure">Some product links may earn us a commission at no extra cost to you. <a href="/about/affiliate-disclosure/">How we choose products</a>.</p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

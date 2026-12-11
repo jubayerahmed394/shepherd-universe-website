@@ -54,7 +54,8 @@ final class Modules {
 				$active = true; // Landing pages are plain WordPress pages.
 				break;
 			case 'newsletter':
-				$active = defined( 'FLUENTFORM' );
+				// Built-in consent-based signup (Newsletter); Fluent Forms can replace it later.
+				$active = defined( 'FLUENTFORM' ) || class_exists( Newsletter::class );
 				break;
 			default:
 				$active = false;

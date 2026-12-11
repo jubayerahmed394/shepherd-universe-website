@@ -98,6 +98,7 @@ final class Blocks {
 			'directory-search' => array( Directory::class . '::render_search', array( 'count' => array( 'type' => 'number', 'default' => 12 ) ) ),
 			'listing-details'  => array( Directory::class . '::render_details', array() ),
 			'partner-form'     => array( Partnerships::class . '::render_form', array() ),
+			'newsletter-form'  => array( Newsletter::class . '::render_form', array() ),
 		);
 		foreach ( $blocks as $name => list( $cb, $attrs ) ) {
 			register_block_type(

@@ -33,7 +33,7 @@ const pages = [];
 		for ( const rel of pages ) {
 			await page.goto( baseUrl + rel, { waitUntil: 'load' } );
 			const rules = await page.evaluate( () => {
-				const own = ( href ) => href && /shepherd-universe\/assets\/css\/theme\.css|preview\.css/.test( href );
+				const own = ( href ) => href && /shepherd-universe\/assets\/css\/(theme|editorial)\.css|preview\.css/.test( href );
 				const absUrls = ( text, base ) =>
 					text.replace( /url\(\s*(['"]?)([^'")]+)\1\s*\)/g, ( m, q, u ) =>
 						/^(data:|#)/.test( u ) ? m : `url("${ new URL( u, base ).href }")` );

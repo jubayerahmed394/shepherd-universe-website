@@ -156,21 +156,22 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	await ctx.close();
 }
 
-// ---------- 6. Honest homepage: unbuilt sections hidden outside design preview ----------
+// ---------- 6. Honest homepage: unbuilt sections hidden outside design preview (editorial homepage, theme 0.6.0) ----------
 {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const p = await ctx.newPage();
-	const ALL = ['su-featured', 'su-feed', 'su-gsd', 'su-films', 'su-breeds', 'su-products', 'su-community', 'su-dogs', 'su-academy', 'su-directory', 'su-partners', 'su-newsletter'];
+	// Cover, The Latest, The Long Read, Films, Breed Universe, Living With Dogs, Community, Newsletter.
+	const ALL = ['su-cover', 'su-latest', 'su-longread', 'su-cinema', 'su-breeds', 'su-living', 'su-community', 'su-letter'];
 	const present = async () => p.evaluate((all) => all.filter((c) => document.querySelector('.' + c)), ALL);
 
 	wp('option', 'update', 'su_design_preview', '0');
 	try {
 		await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 		const live = await present();
-		const unbuilt = ['su-community', 'su-dogs', 'su-newsletter'];
-		check('Preview OFF: sections for unbuilt modules (community, dogs, newsletter) are hidden', unbuilt.every((c) => !live.includes(c)), `present: ${live.join(', ')}`);
-		check('Preview OFF: built modules (magazine, GSD, breeds, films, shop, academy, directory, partnerships) shown', ['su-featured', 'su-feed', 'su-gsd', 'su-breeds', 'su-films', 'su-products', 'su-academy', 'su-directory', 'su-partners'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
-		check('Preview OFF: no example/sample badges on the homepage', (await p.locator('.su-badge').count()) === 0, `${await p.locator('.su-badge').count()} badges`);
+		check('Preview OFF: the unbuilt community section is hidden', !live.includes('su-community'), `present: ${live.join(', ')}`);
+		check('Preview OFF: built sections (cover, latest, long read, films, breeds, living, newsletter) shown', ['su-cover', 'su-latest', 'su-longread', 'su-cinema', 'su-breeds', 'su-living', 'su-letter'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
+		const badges = await p.locator('.su-badge, .su-ed-demo').count();
+		check('Preview OFF: no example/sample badges on the homepage', badges === 0, `${badges} badges`);
 		check('Preview OFF: no preview bar', (await p.locator('.su-preview-bar').count()) === 0);
 	} finally {
 		wp('option', 'update', 'su_design_preview', '1');
@@ -179,6 +180,10 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	const preview = await present();
 	check(`Preview ON (local): all ${ALL.length} homepage sections render`, preview.length === ALL.length, `present: ${preview.join(', ')}`);
 	check('Preview ON: preview bar explains demo content', (await p.locator('.su-preview-bar').count()) === 1);
+	const links = await p.locator('main a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+	check('Home: every link in main has a real destination', links.length > 20 && links.every((h) => h && h !== '#'), `${links.length} links`);
+	const titles = await p.locator('.su-cover__title, .su-latest h3 a, .su-latest__list-title, .su-longread__title').allTextContents();
+	check('Home: no story appears twice', new Set(titles.map((t) => t.trim())).size === titles.length, titles.join(' | '));
 	await ctx.close();
 }
 
@@ -207,12 +212,13 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const p = await ctx.newPage();
 	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+	check('Home: the cover story is the single <h1>', (await p.locator('h1').count()) === 1 && (await p.locator('.su-cover h1').count()) === 1);
+	await p.goto(BASE + '/magazine/', { waitUntil: 'networkidle' });
 	const picks = await p.locator('.su-trend__item').allTextContents();
-	check('Home: Trending panel lists 3-5 stories', picks.length >= 3 && picks.length <= 5, `${picks.length}`);
-	check('Home: Trending panel excludes the featured (sticky) story', !picks.some((t) => /German Shepherd, Explained/.test(t)), picks.join(' | '));
-	check('Home: Trending is honestly labelled while view data is thin', /Editors.? picks/.test(await p.locator('.su-trend__label').textContent()));
-	check('Home: new hero headline', /Life With Dogs\.\s*Stories Worth Sharing\./.test(await p.locator('.su-hero h1').textContent()));
-	check('Home: filter bar present with "All stories" current', (await p.locator('.su-filterbar .su-fchip[aria-current="page"]').textContent()) === 'All stories');
+	check('Magazine: Trending panel lists 3-5 stories', picks.length >= 3 && picks.length <= 5, `${picks.length}`);
+	check('Magazine: Trending panel excludes the featured (sticky) story', !picks.some((t) => /German Shepherd, Explained/.test(t)), picks.join(' | '));
+	check('Magazine: Trending is honestly labelled while view data is thin', /Editors.? picks/.test(await p.locator('.su-trend__label').textContent()));
+	check('Magazine: filter bar present with "All stories" current', (await p.locator('.su-filterbar .su-fchip[aria-current="page"]').textContent()) === 'All stories');
 	await p.goto(BASE + '/magazine/news/', { waitUntil: 'networkidle' });
 	check('Category page: filter bar highlights the current category', (await p.locator('.su-fchip[aria-current="page"]').textContent()) === 'Dog News');
 	await p.fill('#su-fsearch-q', 'crate');
@@ -274,8 +280,8 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	check('Film without a video shows "In production", not a player', (await p.locator('.su-player--pending').count()) === 1 && (await p.locator('.su-player iframe, .su-player__play').count()) === 0);
 	check('Film page shows related films', (await p.locator('.su-film-related .su-film-card').count()) >= 1);
 	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-	const feat = (await p.locator('.su-films .su-film-feature__title').textContent()).trim();
-	const grid = await p.locator('.su-films .su-film-card__title').allTextContents();
+	const feat = (await p.locator('.su-cinema .su-film-feature__title').textContent()).trim();
+	const grid = await p.locator('.su-cinema .su-film-card__title').allTextContents();
 	check('Home films: featured film is not repeated in the grid', grid.length === 3 && !grid.some((t) => t.trim() === feat), `${feat} | ${grid.join(' | ')}`);
 	await p.goto(BASE + '/films/category/documentaries/', { waitUntil: 'networkidle' });
 	check('Empty film category shows an honest empty state', (await p.locator('.su-empty').count()) === 1);

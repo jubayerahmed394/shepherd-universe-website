@@ -250,6 +250,24 @@ $check( 'partner form handler registered for visitors', has_action( 'admin_post_
 $check( 'enquiry privacy exporter registered', array_key_exists( 'shepherd-enquiries', apply_filters( 'wp_privacy_personal_data_exporters', array() ) ) );
 $check( 'enquiry privacy eraser registered', array_key_exists( 'shepherd-enquiries', apply_filters( 'wp_privacy_personal_data_erasers', array() ) ) );
 
+// ---------- Editorial redesign (0.6.0) ----------
+$reg = WP_Block_Type_Registry::get_instance();
+foreach ( array( 'cover-story', 'latest-stories', 'long-read', 'breed-index', 'living-with-dogs', 'community-stories' ) as $b ) {
+	$check( "editorial block registered: $b", $reg->is_registered( "shepherd-universe/$b" ) );
+}
+$check( 'newsletter form block registered', $reg->is_registered( 'shepherd/newsletter-form' ) );
+$check( 'newsletter module active without Fluent Forms', ShepherdCore\Modules::is_active( 'newsletter' ) );
+$check( 'newsletter handler registered for visitors', has_action( 'admin_post_nopriv_su_newsletter' ) && has_action( 'admin_post_su_newsletter' ) );
+$check( 'newsletter privacy exporter registered', array_key_exists( 'shepherd-newsletter', apply_filters( 'wp_privacy_personal_data_exporters', array() ) ) );
+$check( 'newsletter privacy eraser registered', array_key_exists( 'shepherd-newsletter', apply_filters( 'wp_privacy_personal_data_erasers', array() ) ) );
+$nl = do_blocks( '<!-- wp:shepherd/newsletter-form /-->' );
+$check( 'newsletter form has nonce, honeypot and required consent', str_contains( $nl, 'su_newsletter_nonce' ) && str_contains( $nl, 'website_url' ) && (bool) preg_match( '/type="checkbox"[^>]*required/', $nl ) );
+$check( 'subscriber post type is not public', ! get_post_type_object( 'su_subscriber' )->public );
+$home = do_blocks( file_get_contents( get_theme_file_path( 'templates/front-page.html' ) ) );
+$check( 'editorial homepage renders exactly one h1', 1 === substr_count( $home, '<h1' ) );
+$check( 'editorial homepage does not repeat a story link in two lead slots', 1 === substr_count( $home, 'class="su-longread"' ) );
+$check( 'empty editorial band renders nothing', '' === Shepherd_Universe_Editorial::drop_empty_band( '<section class="wp-block-group su-band"><div></div></section>', array( 'attrs' => array( 'className' => 'su-band' ) ) ) );
+
 // ---------- Environment guard ----------
 $sent = wp_mail( 'someone@example.test', 'Test', 'Body' );
 $check( 'local environment suppresses outgoing email (wp_mail short-circuited)', $sent && has_filter( 'pre_wp_mail' ) );

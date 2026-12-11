@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-11: Premium Editorial Magazine redesign (theme 0.6.0, shepherd-core 0.6.0), awaiting owner review
+Not deployed. Production is unchanged: maintenance mode and WooCommerce "coming soon" stay on, and auto-deploy stays off.
+### Changed
+- **Design system**: charcoal `#171918`, ivory `#F3EFE6`, muted gold `#B8A47A` (dark surfaces only) with gold-ink `#6B5B33` for gold text on light, and white. Cormorant Garamond headlines and DM Sans body, both self-hosted under OFL. Square buttons, hairline rules, mixed light and dark bands. Existing palette slugs are kept, so content is unaffected.
+- **Header**: ivory masthead with a centred serif wordmark and the line "The magazine for life with dogs", search, Log in / Join, and an uppercase section row. The mobile drawer is ivory with a serif section hierarchy. Partnerships moved from the main nav to the footer.
+- **Footer**: serif wordmark masthead plus four columns (Read, Explore, Company, Legal) and the affiliate note.
+- **Homepage**: rebuilt as ten editorial sections (`templates/front-page.html`), each a reusable pattern (`patterns/home-*.php`) backed by a server-rendered theme block (`inc/editorial.php`). No story repeats on the page, and empty sections are not rendered.
+- **Archives and articles** inherit the new type and colour. Archives open with a full-width lead story; articles use a centred serif header, a 680px measure, a drop cap and editorial pull quotes.
+### Added
+- **Newsletter** (`src/Newsletter.php`): working signup stored as private `su_subscriber` posts (unconfirmed). Protections: nonce, honeypot, signed time trap, hashed rate limit, required consent. Included in privacy export and erase. No email is sent; choosing a provider is an owner decision.
+- `shepherd/newsletter-form` block. The newsletter module is now active without Fluent Forms.
+### Fixed during the redesign
+- The cover band overflowed by 40px at desktop widths.
+- The Long Read could repeat the cover story or be used up by The Latest; it is now reserved first.
+- Focus outlines on dark bands now use gold, so they stay visible.
+### Deploy note
+- Clear WordPress's theme pattern cache after deploying (see `REDESIGN_EDITORIAL_2026.md` §5).
+
 ## 2026-12-11: Editorial Noir redesign + platform modules (shepherd-core 0.5.0, theme 0.5.0)
 Approved by the owner: the design switch, new categories, breeds, shop features, the redesigned homepage, Shepherd Universe Films and the remaining phases. The brief arrived cut off partway through Phase 9 ("Advanced Training"), so **Phase 9 onwards (Academy, Directory, Partnerships, SEO and launch readiness) was inferred** from the earlier phases and the site's existing divisions. Please confirm or correct this scope.
 ### Changed

@@ -15,9 +15,19 @@ Only results from tests that were actually executed are recorded here.
 | 2026-12-11 | 3b | PHP checks (+ saved articles, privacy export/erase, editorial checklist, Rank Math sitemap filter) | 140 | 140 | 0 |
 | 2026-12-11 | 0.5.0 | Browser suite (35 pages × 3 viewports, axe, + films, 10 breed profiles, compare/pros-cons, /go/ redirect, academy honesty, directory search, partner form valid/honeypot/bad-nonce, view beacon) | 533 | 533 | 0 |
 | 2026-12-11 | 0.5.0 | PHP checks (+ new post types/taxonomies, film URL parsing, breed completeness, verified-flag rules, robots, sitemap guard, privacy exporters) | 189 | 189 | 0 |
+| 2026-12-11 | 0.6.0 | Browser suite (editorial homepage: 8 sections, module gating with preview off/on, no story repeated, every link has a destination, single h1; trending/filter bar now checked on /magazine/) | 535 | 532 | 3 ¹ |
+| 2026-12-11 | 0.6.0 | PHP checks (+ 6 editorial blocks registered, newsletter block/module/handler/exporter/eraser, form protections, private subscriber type, one h1, empty-band removal) | 205 | 205 | 0 |
 | 2026-12-11 | 3 | Static preview export check (`static-test`: 11 pages, links, console, menu drawer) | 1 run | ✅ | – |
 
 **Environment:** local cloud container, WordPress 7.2, PHP 8.3.6, MariaDB 10.11.14, PHP built-in server on `localhost:8080`, local seed applied (design preview on, except where a test switches it off).
+
+¹ The 3 failures are the same request on the article page at 3 widths: the author box loads an avatar from `secure.gravatar.com`, and this build container's network blocks that host (the proxy log confirms it). This is not a redesign defect: the avatar block has been in `templates/single.html` since Phase 3. It is, however, a privacy point for the owner (see `REDESIGN_EDITORIAL_2026.md` §8).
+
+## 0.6.0: editorial redesign
+- **First run** found 16 axe failures, all the same issue: the footer's "How we choose products" link was distinguished by colour only (`link-in-text-block`). It is now underlined, and the re-run has 0 axe failures.
+- The first run also showed a real regression: with design preview **off**, the new Community section still rendered although the community module is unbuilt. Fixed with `su-requires-community`; the re-run checks it.
+- Tests that encoded the old 12-section homepage (`.su-hero`, `.su-feed`, `.su-films` …) were rewritten against the new sections, keeping the same guarantees: unbuilt modules hidden, no demo badges when preview is off, and the featured film not repeated in the grid.
+- **Manual checks executed** (not in the suite): newsletter signup in a real browser (valid stored once; duplicate, honeypot and sub-3-second submissions not stored; consent required), privacy export/erase of the test record (record removed afterwards), computed contrast of all visible text on 5 pages (0 failures), screenshots at 1440 / 834 / 390 px (0 px horizontal overflow).
 
 ## 0.5.0: what was added and covered
 - Every new route returns 200 with no console errors, no PHP notices and no horizontal overflow at 390, 820/768 and 1440 px (separate route sweep: 72 page loads, 0 flagged).

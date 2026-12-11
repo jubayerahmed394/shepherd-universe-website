@@ -2,6 +2,28 @@
 
 Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshipping storefront.
 
+> **Current direction (theme 0.6.0): "Premium Editorial Magazine".** This block supersedes every older palette, type and homepage note below, which are kept for history. Full plan and results: `REDESIGN_EDITORIAL_2026.md`.
+>
+> | Slug (kept) | Hex | Role |
+> |---|---|---|
+> | `navy` | #171918 | Charcoal: dark bands, primary text |
+> | `charcoal` | #2A2C2A | Raised dark surfaces |
+> | `cream`, `warm` | #F3EFE6 | Ivory: page and light bands |
+> | `white` | #FFFFFF | White bands |
+> | `gold` | #B8A47A | Muted gold: accents, rules, kickers **on dark only** (7.3:1 on charcoal) |
+> | `gold-ink` | #6B5B33 | Gold-toned text on light (5.8:1 on ivory, 6.6:1 on white) |
+> | `slate-dark` | #5A5A55 | Stone: metadata on light (6.0:1 on ivory) |
+> | `slate` | #9C9A92 | Metadata on dark (6.3:1 on charcoal) |
+> | `hairline` | #DDD6C8 | Rules on light |
+>
+> Gold on ivory is 2.1:1, so it is **never** used for text on light surfaces. Focus rings: charcoal on light, gold on dark bands.
+>
+> **Type:** Cormorant Garamond 500/600 (roman and italic) for headlines, deks and pull quotes; DM Sans (variable) for body, navigation and labels. Both are self-hosted under SIL OFL 1.1. Labels are uppercase DM Sans with 0.12–0.16em tracking. Buttons are square (radius 0).
+>
+> **Layout:** alternating light and dark full-width bands, never an all-dark page. Asymmetric splits (7/5, offset columns, lead + stack + numbered list) instead of uniform card grids. Media ratios are fixed: 3:2 editorial, 4:5 portrait, 21:9 film feature, 16:9 film cards.
+>
+> **Homepage order:** masthead → cover story → the latest → the long read → Shepherd Universe Films → Breed Universe → Living With Dogs → community → newsletter → footer.
+
 > **Current direction (2026-12-11): "Kennel & Hearth".** The palette and type in `US_GSD_WEB_TEMPLATE_BLUEPRINT.md` §3 supersede the navy/gold values below. In the theme, color slugs keep their old names (`navy` = Espresso #1A1409, `charcoal` = Cocoa #412A21, `gold` = Ribbon Gold #F2C14E, `gold-ink` = Terracotta Deep #A8432A, `slate-dark` = Stone #6B5D52), so templates did not need rewriting.
 >
 > **Phase 3 update (website preview).** Research basis: `COMPETITOR_DESIGN_RESEARCH.md`. Additions below take precedence over older notes in this file.

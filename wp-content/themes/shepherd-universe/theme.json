@@ -14,38 +14,38 @@
 			"palette": [
 				{
 					"slug": "navy",
-					"name": "Espresso Black (primary dark)",
-					"color": "#141210"
+					"name": "Charcoal (primary dark)",
+					"color": "#171918"
 				},
 				{
 					"slug": "charcoal",
-					"name": "Charcoal",
-					"color": "#2E2A25"
+					"name": "Charcoal Soft",
+					"color": "#2A2C2A"
 				},
 				{
 					"slug": "gold",
-					"name": "Muted Gold (accents, buttons on dark, 7.6:1 on espresso)",
-					"color": "#C2A162"
+					"name": "Muted Gold (accents; text on dark only, 7.3:1)",
+					"color": "#B8A47A"
 				},
 				{
 					"slug": "gold-ink",
-					"name": "Antique Gold Ink (accent text on light, 5.4:1 on cream)",
-					"color": "#7A5A26"
+					"name": "Gold Ink (gold-toned small text on light, 5.8:1 on ivory)",
+					"color": "#6B5B33"
 				},
 				{
 					"slug": "terracotta",
 					"name": "Bronze (legacy slug, large text only)",
-					"color": "#8C6A34"
+					"color": "#8A7548"
 				},
 				{
 					"slug": "cream",
-					"name": "Warm Cream",
-					"color": "#F3EDE2"
+					"name": "Ivory",
+					"color": "#F3EFE6"
 				},
 				{
 					"slug": "warm",
 					"name": "Ivory (page background)",
-					"color": "#FAF7F1"
+					"color": "#F3EFE6"
 				},
 				{
 					"slug": "white",
@@ -54,23 +54,23 @@
 				},
 				{
 					"slug": "slate",
-					"name": "Stone Light (large text only)",
-					"color": "#8A8178"
+					"name": "Stone Light (on dark: 6.3:1)",
+					"color": "#9C9A92"
 				},
 				{
 					"slug": "slate-dark",
-					"name": "Stone (small text)",
-					"color": "#645C53"
+					"name": "Stone (secondary text on light, 6.0:1)",
+					"color": "#5A5A55"
 				},
 				{
 					"slug": "hairline",
 					"name": "Hairline",
-					"color": "#E4DCCD"
+					"color": "#DDD6C8"
 				},
 				{
 					"slug": "navy-soft",
-					"name": "Espresso Soft",
-					"color": "#221F1B"
+					"name": "Charcoal Raised",
+					"color": "#202221"
 				}
 			]
 		},
@@ -81,85 +81,81 @@
 			"fontFamilies": [
 				{
 					"slug": "heading",
-					"name": "Poppins",
-					"fontFamily": "Poppins, \"Helvetica Neue\", Arial, sans-serif",
+					"name": "Cormorant Garamond",
+					"fontFamily": "\"Cormorant Garamond\", \"Iowan Old Style\", Georgia, serif",
 					"fontFace": [
 						{
-							"fontFamily": "Poppins",
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/cormorant-garamond-latin-500-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "500",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/cormorant-garamond-latin-500-italic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Cormorant Garamond",
 							"fontWeight": "600",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/poppins-latin-600-normal.woff2"
+								"file:./assets/fonts/cormorant-garamond-latin-600-normal.woff2"
 							]
 						},
 						{
-							"fontFamily": "Poppins",
-							"fontWeight": "700",
-							"fontStyle": "normal",
+							"fontFamily": "Cormorant Garamond",
+							"fontWeight": "600",
+							"fontStyle": "italic",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/poppins-latin-700-normal.woff2"
-							]
-						},
-						{
-							"fontFamily": "Poppins",
-							"fontWeight": "800",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/poppins-latin-800-normal.woff2"
+								"file:./assets/fonts/cormorant-garamond-latin-600-italic.woff2"
 							]
 						}
 					]
 				},
 				{
 					"slug": "body",
-					"name": "Inter",
-					"fontFamily": "Inter, \"Helvetica Neue\", Arial, sans-serif",
+					"name": "DM Sans",
+					"fontFamily": "\"DM Sans\", \"Helvetica Neue\", Arial, sans-serif",
 					"fontFace": [
 						{
-							"fontFamily": "Inter",
-							"fontWeight": "100 900",
+							"fontFamily": "DM Sans",
+							"fontWeight": "100 1000",
 							"fontStyle": "normal",
 							"fontDisplay": "swap",
 							"src": [
-								"file:./assets/fonts/inter-latin-wght-normal.woff2"
+								"file:./assets/fonts/dm-sans-latin-wght-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "DM Sans",
+							"fontWeight": "100 1000",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/dm-sans-latin-wght-italic.woff2"
 							]
 						}
 					]
 				},
 				{
 					"slug": "serif",
-					"name": "Lora (italic)",
-					"fontFamily": "Lora, Georgia, \"Times New Roman\", serif",
-					"fontFace": [
-						{
-							"fontFamily": "Lora",
-							"fontWeight": "400 700",
-							"fontStyle": "italic",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/lora-latin-wght-italic.woff2"
-							]
-						}
-					]
+					"name": "Cormorant Garamond (italic accents)",
+					"fontFamily": "\"Cormorant Garamond\", Georgia, serif"
 				},
 				{
 					"slug": "label",
-					"name": "Oswald (labels)",
-					"fontFamily": "Oswald, \"Arial Narrow\", Arial, sans-serif",
-					"fontFace": [
-						{
-							"fontFamily": "Oswald",
-							"fontWeight": "200 700",
-							"fontStyle": "normal",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/oswald-latin-wght-normal.woff2"
-							]
-						}
-					]
+					"name": "DM Sans (labels)",
+					"fontFamily": "\"DM Sans\", \"Helvetica Neue\", Arial, sans-serif"
 				}
 			],
 			"fontSizes": [
@@ -178,13 +174,13 @@
 				{
 					"slug": "base",
 					"name": "Base",
-					"size": "1rem",
+					"size": "1.0625rem",
 					"fluid": false
 				},
 				{
 					"slug": "md",
 					"name": "Medium",
-					"size": "1.125rem",
+					"size": "1.1875rem",
 					"fluid": {
 						"min": "1.0625rem",
 						"max": "1.1875rem"
@@ -193,7 +189,7 @@
 				{
 					"slug": "lg",
 					"name": "Large",
-					"size": "1.375rem",
+					"size": "1.5rem",
 					"fluid": {
 						"min": "1.1875rem",
 						"max": "1.5rem"
@@ -202,7 +198,7 @@
 				{
 					"slug": "xl",
 					"name": "XL",
-					"size": "1.75rem",
+					"size": "2rem",
 					"fluid": {
 						"min": "1.4rem",
 						"max": "2rem"
@@ -211,7 +207,7 @@
 				{
 					"slug": "xxl",
 					"name": "2XL",
-					"size": "2.25rem",
+					"size": "2.75rem",
 					"fluid": {
 						"min": "1.75rem",
 						"max": "2.625rem"
@@ -220,7 +216,7 @@
 				{
 					"slug": "xxxl",
 					"name": "3XL",
-					"size": "3rem",
+					"size": "3.75rem",
 					"fluid": {
 						"min": "2.125rem",
 						"max": "3.5rem"
@@ -229,7 +225,7 @@
 				{
 					"slug": "display",
 					"name": "Display",
-					"size": "4.25rem",
+					"size": "5.5rem",
 					"fluid": {
 						"min": "2.625rem",
 						"max": "5rem"
@@ -312,7 +308,7 @@
 	"styles": {
 		"color": {
 			"background": "var(--wp--preset--color--warm)",
-			"text": "var(--wp--preset--color--charcoal)"
+			"text": "var(--wp--preset--color--navy)"
 		},
 		"spacing": {
 			"blockGap": "1.25rem",
@@ -325,8 +321,8 @@
 		},
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--body)",
-			"fontSize": "var(--wp--preset--font-size--md)",
-			"lineHeight": "1.65",
+			"fontSize": "var(--wp--preset--font-size--base)",
+			"lineHeight": "1.7",
 			"fontWeight": "400"
 		},
 		"elements": {
@@ -336,21 +332,21 @@
 				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--heading)",
-					"fontWeight": "700",
-					"lineHeight": "1.15",
-					"letterSpacing": "-0.015em"
+					"fontWeight": "500",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.01em"
 				}
 			},
 			"h1": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--xxxl)",
-					"letterSpacing": "-0.025em"
+					"letterSpacing": "-0.02em"
 				}
 			},
 			"h2": {
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--xxl)",
-					"letterSpacing": "-0.02em"
+					"letterSpacing": "-0.015em"
 				}
 			},
 			"h3": {
@@ -372,7 +368,9 @@
 				"typography": {
 					"fontSize": "var(--wp--preset--font-size--base)",
 					"textTransform": "uppercase",
-					"letterSpacing": "0.08em"
+					"letterSpacing": "0.14em",
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontWeight": "600"
 				}
 			},
 			"link": {
@@ -402,7 +400,7 @@
 					"text": "var(--wp--preset--color--white)"
 				},
 				"border": {
-					"radius": "2px",
+					"radius": "0",
 					"width": "1px",
 					"style": "solid",
 					"color": "var(--wp--preset--color--navy)"
@@ -416,16 +414,16 @@
 					}
 				},
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--heading)",
-					"fontSize": "var(--wp--preset--font-size--sm)",
-					"fontWeight": "700",
-					"letterSpacing": "0.06em",
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontSize": "0.8125rem",
+					"fontWeight": "600",
+					"letterSpacing": "0.14em",
 					"textTransform": "uppercase",
 					"lineHeight": "1.2"
 				},
 				":hover": {
 					"color": {
-						"background": "var(--wp--preset--color--navy-soft)",
+						"background": "var(--wp--preset--color--charcoal)",
 						"text": "var(--wp--preset--color--white)"
 					}
 				},
@@ -451,10 +449,10 @@
 			"core/site-title": {
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--heading)",
-					"fontWeight": "800",
-					"letterSpacing": "0.18em",
-					"textTransform": "uppercase",
-					"fontSize": "var(--wp--preset--font-size--md)"
+					"fontWeight": "600",
+					"letterSpacing": "0.02em",
+					"textTransform": "none",
+					"fontSize": "clamp(1.75rem, 3vw, 2.5rem)"
 				},
 				"elements": {
 					"link": {
@@ -466,10 +464,11 @@
 			},
 			"core/navigation": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--heading)",
-					"fontSize": "var(--wp--preset--font-size--sm)",
-					"fontWeight": "600",
-					"letterSpacing": "0.02em"
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontSize": "0.8125rem",
+					"fontWeight": "500",
+					"letterSpacing": "0.12em",
+					"textTransform": "uppercase"
 				},
 				"elements": {
 					"link": {
@@ -490,10 +489,10 @@
 			},
 			"core/post-terms": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--heading)",
-					"fontSize": "var(--wp--preset--font-size--xs)",
-					"fontWeight": "700",
-					"letterSpacing": "0.12em",
+					"fontFamily": "var(--wp--preset--font-family--body)",
+					"fontSize": "0.75rem",
+					"fontWeight": "600",
+					"letterSpacing": "0.16em",
 					"textTransform": "uppercase"
 				},
 				"elements": {
@@ -588,7 +587,7 @@
 					"fontSize": "var(--wp--preset--font-size--sm)"
 				},
 				"border": {
-					"radius": "2px"
+					"radius": "0"
 				}
 			}
 		}
