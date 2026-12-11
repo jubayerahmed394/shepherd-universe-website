@@ -88,7 +88,7 @@ final class Blocks {
 			'product-proscons' => array( Affiliate::class . '::render_proscons', array() ),
 			'product-compare'  => array( Affiliate::class . '::render_compare', array( 'category' => array( 'type' => 'string', 'default' => '' ), 'count' => array( 'type' => 'number', 'default' => 6 ), 'title' => array( 'type' => 'string', 'default' => 'Compare at a glance' ) ) ),
 			'trending'         => array( Trending::class . '::render', array( 'count' => array( 'type' => 'number', 'default' => 5 ) ) ),
-			'film-grid'        => array( Films::class . '::render_grid', array( 'count' => array( 'type' => 'number', 'default' => 6 ), 'category' => array( 'type' => 'string', 'default' => '' ), 'playlist' => array( 'type' => 'string', 'default' => '' ), 'related' => array( 'type' => 'boolean', 'default' => false ) ) ),
+			'film-grid'        => array( Films::class . '::render_grid', array( 'count' => array( 'type' => 'number', 'default' => 6 ), 'category' => array( 'type' => 'string', 'default' => '' ), 'playlist' => array( 'type' => 'string', 'default' => '' ), 'related' => array( 'type' => 'boolean', 'default' => false ), 'skipFeatured' => array( 'type' => 'boolean', 'default' => false ) ) ),
 			'film-feature'     => array( Films::class . '::render_feature', array( 'id' => array( 'type' => 'number', 'default' => 0 ) ) ),
 			'film-player'      => array( Films::class . '::render_player', array() ),
 			'film-nav'         => array( Films::class . '::render_nav', array() ),

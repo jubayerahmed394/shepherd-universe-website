@@ -92,7 +92,7 @@ final class Partnerships {
 			'</div>' .
 			$field( 'su-pe-msg', __( 'Tell us about your brand and idea', 'shepherd-core' ), '<textarea id="su-pe-msg" name="su_message" rows="5" required minlength="20" maxlength="3000"></textarea>' ) .
 			'<p class="su-field su-field--check"><label><input type="checkbox" name="su_consent" value="1" required> ' . esc_html__( 'I agree that Shepherd Universe may store these details to reply to my enquiry.', 'shepherd-core' ) . ' <a href="' . esc_url( get_privacy_policy_url() ?: home_url( '/privacy-policy/' ) ) . '">' . esc_html__( 'Privacy policy', 'shepherd-core' ) . '</a></label></p>' .
-			'<p><button type="submit" class="su-btn">' . esc_html__( 'Send enquiry', 'shepherd-core' ) . '</button></p>' .
+			'<p><button type="submit" class="su-btn su-btn--accent">' . esc_html__( 'Send enquiry', 'shepherd-core' ) . '</button></p>' .
 			'<p class="su-note">' . esc_html__( 'Sponsored content is always labelled. We only partner with brands whose products we would recommend to our own readers.', 'shepherd-core' ) . '</p></form>';
 	}
 

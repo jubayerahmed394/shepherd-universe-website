@@ -127,6 +127,8 @@ final class Affiliate {
 		if ( ! $id ) {
 			return;
 		}
+		nocache_headers();
+		header( 'X-Robots-Tag: noindex, nofollow' );
 		$dest = self::destination( $id );
 		if ( ! $dest ) {
 			// Unknown, demo or unpublished product: send people to the shop instead of a dead end.
@@ -138,8 +140,6 @@ final class Affiliate {
 			$month = '_su_clicks_' . gmdate( 'Ym' );
 			update_post_meta( $id, $month, (int) get_post_meta( $id, $month, true ) + 1 );
 		}
-		nocache_headers();
-		header( 'X-Robots-Tag: noindex, nofollow' );
 		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 		wp_redirect( $dest, 302, 'Shepherd Core' ); // phpcs:ignore WordPress.Security.SafeRedirect -- destination is an editor-entered retailer URL, validated above.
 		exit;
@@ -151,7 +151,13 @@ final class Affiliate {
 	}
 
 	public static function robots( $output, $public ): string {
-		return $public ? rtrim( (string) $output ) . "\nDisallow: /go/\n" : (string) $output;
+		$output = (string) $output;
+		if ( ! $public || str_contains( $output, 'Disallow: /go/' ) ) {
+			return $output;
+		}
+		// Keep the rule inside the user-agent group, before any Sitemap lines.
+		$pos = strpos( $output, "\nSitemap:" );
+		return false === $pos ? rtrim( $output ) . "\nDisallow: /go/\n" : rtrim( substr( $output, 0, $pos ) ) . "\nDisallow: /go/\n" . substr( $output, $pos );
 	}
 
 	/** External product prices appear only with the date an editor checked them. */

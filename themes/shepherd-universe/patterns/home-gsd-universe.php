@@ -12,7 +12,7 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <section class="wp-block-group su-section su-gsd" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
 <!-- wp:html -->
 <div class="su-gsd__grid">
-	<figure class="su-gsd__media"><img src="<?php echo $su_img( 'gsd-feature' ); ?>" alt="German Shepherd running through long grass in a forest clearing" loading="lazy" decoding="async" width="900" height="1100"></figure>
+	<figure class="su-gsd__media"><img src="<?php echo $su_img( 'gsd-feature' ); ?>" alt="Long-coated German Shepherd looking ahead" loading="lazy" decoding="async" width="900" height="1100"></figure>
 	<div class="su-gsd__body">
 		<p class="is-style-eyebrow">German Shepherd Universe</p>
 		<h2 class="su-gsd__title">Everything for life with a <em class="su-serif-accent">German Shepherd.</em></h2>

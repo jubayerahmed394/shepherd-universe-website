@@ -41,6 +41,7 @@ require_once SU_CORE_DIR . 'src/Trending.php';
 require_once SU_CORE_DIR . 'src/Academy.php';
 require_once SU_CORE_DIR . 'src/Directory.php';
 require_once SU_CORE_DIR . 'src/Partnerships.php';
+require_once SU_CORE_DIR . 'src/Seo.php';
 
 ShepherdCore\Roles::init();
 ShepherdCore\Taxonomies::init();
@@ -57,6 +58,7 @@ ShepherdCore\Trending::init();
 ShepherdCore\Academy::init();
 ShepherdCore\Directory::init();
 ShepherdCore\Partnerships::init();
+ShepherdCore\Seo::init();
 add_action(
 	'plugins_loaded',
 	static function () {

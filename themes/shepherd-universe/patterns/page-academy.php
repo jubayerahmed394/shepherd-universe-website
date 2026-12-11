@@ -33,7 +33,7 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <div class="su-section__head" id="how"><div class="su-section__titles"><p class="is-style-eyebrow">How it works</p><h2>Learning that fits your life</h2></div></div>
 <!-- /wp:html -->
 <!-- wp:html -->
-<ol class="su-steps"><li><span>01</span><h3>Choose a course</h3><p>Pick a topic that fits your dog and your goals.</p></li><li><span>02</span><h3>Learn at your pace</h3><p>Short lessons, practical exercises and downloadable guides.</p></li><li><span>03</span><h3>Track your progress</h3><p>Your dashboard keeps your place and celebrates milestones.</p></li></ol>
+<ol class="su-steps"><li><span>01</span><h3>Choose a course</h3><p>Pick a topic that fits your dog and your goals.</p></li><li><span>02</span><h3>Opening in stages</h3><p>Courses are in development. Each one opens when its lessons are written and reviewed.</p></li><li><span>03</span><h3>Learn at your pace</h3><p>Short lessons and practical exercises you can fit around everyday life with your dog.</p></li></ol>
 <!-- /wp:html -->
 </section>
 <!-- /wp:group -->
