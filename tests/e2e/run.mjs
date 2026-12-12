@@ -190,6 +190,156 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 	await ctx.close();
 }
 
+// ---------- 6b. Newsletter connected to Kit (stand-in; no request leaves the machine) ----------
+// A fixture mu-plugin fakes a connected Kit form and answers every *.kit.com request
+// itself. It only acts on a 'local' site while the option su_e2e_kit is set, and is
+// removed in `finally`. The real visitor state is tested: design preview OFF.
+{
+	const fs = require('fs');
+	const SHIM = path.join(ROOT, 'wp-content/mu-plugins/zz-e2e-kit-stand-in.php');
+	const KIT_URL = 'https://app.kit.com/forms/1234567/subscriptions';
+	const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+	const p = await ctx.newPage();
+	const browserKitHits = [];
+	p.on('request', (r) => { if (/(^|\.)kit\.com$|convertkit\.com$/.test(new URL(r.url()).hostname)) browserKitHits.push(r.url()); });
+	const setReply = (reply) => wp('option', 'update', 'su_e2e_kit', JSON.stringify({ reply }), '--format=json');
+	const kitLog = () => JSON.parse(wp('option', 'get', 'su_e2e_kit_log', '--format=json') || '[]');
+	const resetLog = () => wp('option', 'update', 'su_e2e_kit_log', '[]', '--format=json');
+	// The handler allows 5 sign-ups per hour per connection; the browser and WP-CLI both come from 127.0.0.1.
+	const resetRate = () => wp('eval', '$_SERVER["REMOTE_ADDR"]="127.0.0.1"; delete_transient( ( new ReflectionMethod( "ShepherdCore\\Newsletter", "client_key" ) )->invoke( null ) );');
+	const subs = () => wp('post', 'list', '--post_type=su_subscriber', '--post_status=any', '--format=count');
+	const F = '#newsletter form.su-nl-form';
+	// Load the home page and wait out the 3-second bot time trap before submitting.
+	const openForm = async (wait = true) => {
+		resetRate();
+		await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+		if (wait) await p.waitForTimeout(3200);
+	};
+	const fillValid = async (email = 'E2E.Reader@Example.com') => {
+		await p.fill(`${F} input[type=email]`, email);
+		await p.check(`${F} input[name=su_consent]`);
+	};
+	const submit = async () => Promise.all([p.waitForURL(/[?&]newsletter=/), p.click(`${F} button[type=submit]`)]);
+	const state = () => new URL(p.url()).searchParams.get('newsletter');
+	const subs0 = subs();
+
+	fs.copyFileSync(path.join(ROOT, 'tests/e2e/fixtures/kit-stand-in.php'), SHIM);
+	wp('option', 'update', 'su_design_preview', '0');
+	setReply('success'); resetLog();
+	try {
+		// C1. Visible only when connected.
+		check('Kit connected (stand-in): plugin reports connected', wp('eval', 'echo ShepherdCore\\Newsletter::connected() ? 1 : 0;') === '1');
+		await openForm(false);
+		check('Kit connected: newsletter band shown with preview OFF', (await p.locator('.su-letter').count()) === 1 && (await p.locator(F).isVisible()));
+
+		// C2. Form structure: posts to WordPress, never to Kit; trap fields in place.
+		const html = await p.content();
+		check('Kit connected: form posts to admin-post.php (POST)', /admin-post\.php$/.test(await p.getAttribute(F, 'action')) && (await p.getAttribute(F, 'method')) === 'post');
+		check('Kit connected: nonce, signed timestamp and action fields present', (await p.locator(`${F} [name=su_newsletter_nonce]`).count()) === 1 && (await p.locator(`${F} [name=su_ts]`).count()) === 1 && (await p.locator(`${F} [name=su_sig]`).count()) === 1 && (await p.inputValue(`${F} [name=action]`)) === 'su_newsletter');
+		const hp = await p.$eval(`${F} [name=website_url]`, (e) => { const r = e.getBoundingClientRect(); return { offscreen: r.right <= 0 || r.bottom <= 0 || r.width <= 1, ariaHidden: !!e.closest('[aria-hidden="true"]'), tab: e.tabIndex }; });
+		check('Kit connected: honeypot off-screen, aria-hidden and not tabbable', hp.offscreen && hp.ariaHidden && hp.tab === -1, JSON.stringify(hp));
+		check('Kit connected: email is type=email + required; consent box required', (await p.getAttribute(`${F} input[name=su_email]`, 'type')) === 'email' && (await p.locator(`${F} input[name=su_email][required]`).count()) === 1 && (await p.locator(`${F} input[name=su_consent][required]`).count()) === 1);
+		check('Kit connected: form links to the privacy policy', (await p.locator(`${F} a[href*="privacy"]`).count()) >= 1);
+		check('Kit connected: page exposes no Kit endpoint or API key', !html.includes('kit.com') && !/api[_-]?key/i.test(html));
+
+		// C3. Accessibility of the connected form.
+		await p.addScriptTag({ content: axeSource });
+		const ax = await p.evaluate(async () => (await window.axe.run('#newsletter', { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((v) => v.id));
+		check('Kit connected: newsletter section has no axe violations', ax.length === 0, ax.join(', '));
+
+		// C4. Browser-side validation blocks bad input before anything is sent.
+		resetLog();
+		const u0 = p.url();
+		await p.fill(`${F} input[type=email]`, 'not-an-email'); await p.check(`${F} input[name=su_consent]`);
+		await p.click(`${F} button[type=submit]`); await p.waitForTimeout(400);
+		check('Bad input: invalid email is blocked in the browser', p.url() === u0 && !(await p.$eval(`${F} input[type=email]`, (e) => e.checkValidity())));
+		await p.fill(`${F} input[type=email]`, 'reader@example.com'); await p.uncheck(`${F} input[name=su_consent]`);
+		await p.click(`${F} button[type=submit]`); await p.waitForTimeout(400);
+		check('Bad input: missing consent is blocked in the browser', p.url() === u0);
+		check('Bad input: nothing reached Kit', kitLog().length === 0);
+
+		// C5. Valid sign-up: confirmation message, exact request to Kit, nothing stored.
+		await openForm(); resetLog();
+		await fillValid(); await submit();
+		const log = kitLog();
+		check('Valid sign-up: redirected back with newsletter=joined#newsletter', state() === 'joined' && new URL(p.url()).hash === '#newsletter', p.url());
+		check('Valid sign-up: "check your inbox" status message shown', (await p.locator('#newsletter [role=status]').innerText()).includes('Check your inbox for a confirmation email'));
+		check('Valid sign-up: spam-folder tip shown', (await p.locator('#newsletter .su-nl-form__note').innerText()).includes('spam'));
+		check('Valid sign-up: exactly one request to the Kit stand-in', log.length === 1, JSON.stringify(log));
+		check('Valid sign-up: POST to the Kit form endpoint', log[0]?.url === KIT_URL && log[0]?.method === 'POST', JSON.stringify(log[0]));
+		check('Valid sign-up: payload is only email_address, lowercased', JSON.stringify(log[0]?.body) === JSON.stringify({ email_address: 'e2e.reader@example.com' }), JSON.stringify(log[0]?.body));
+		check('Valid sign-up: address not stored in WordPress', subs() === subs0);
+		const ax2 = await p.evaluate(async () => (await window.axe?.run('#newsletter', { runOnly: ['wcag2a', 'wcag2aa'] }))?.violations.map((v) => v.id) ?? []);
+		check('Valid sign-up: success state has no axe violations', ax2.length === 0, ax2.join(', '));
+
+		// C6. Spam traps: honeypot and too-fast submit look like success but send nothing.
+		await openForm(); resetLog();
+		await fillValid('bot@example.com');
+		await p.evaluate((f) => { document.querySelector(f + ' [name=website_url]').value = 'https://spam.example'; }, F);
+		await submit();
+		check('Spam trap: honeypot submit looks successful to the bot', state() === 'joined');
+		check('Spam trap: honeypot submit sends nothing to Kit', kitLog().length === 0);
+		await openForm(false); resetLog();
+		await fillValid('fast@example.com'); await submit();
+		check('Spam trap: submit under 3 seconds looks successful but sends nothing', state() === 'joined' && kitLog().length === 0);
+
+		// C7. Server-side validation when browser checks are bypassed.
+		await openForm(); resetLog();
+		await p.$eval(F, (f) => { f.noValidate = true; });
+		await p.fill(`${F} input[type=email]`, 'not-an-email'); await p.check(`${F} input[name=su_consent]`);
+		await submit();
+		check('Bad input (server): invalid email -> error alert', state() === 'error' && (await p.locator('#newsletter [role=alert]').innerText()).includes('valid email'));
+		await openForm(); await p.$eval(F, (f) => { f.noValidate = true; });
+		await p.fill(`${F} input[type=email]`, 'reader@example.com');
+		await submit();
+		check('Bad input (server): missing consent -> error alert', state() === 'error');
+		await openForm(); await fillValid();
+		await p.$eval(F, (f) => { f.querySelector('[name=su_newsletter_nonce]').value = 'forged'; });
+		await submit();
+		check('Bad input (server): forged nonce -> error', state() === 'error');
+		check('Bad input (server): nothing reached Kit', kitLog().length === 0);
+
+		// C8. Kit failures: honest retry message, the form stays usable, never a false success.
+		for (const reply of ['failed', '500', 'network']) {
+			setReply(reply); await openForm(); resetLog();
+			await fillValid(); await submit();
+			const alert = p.locator('#newsletter [role=alert]');
+			check(`Kit failure (${reply}): retry message, no success`, state() === 'retry' && (await alert.innerText()).includes('couldn’t sign you up') && (await p.locator('#newsletter [role=status]').count()) === 0);
+			check(`Kit failure (${reply}): the request was attempted once and the form is shown again`, kitLog().length === 1 && (await p.locator(F).isVisible()));
+		}
+		setReply('success');
+
+		// C9. Rate limit: the 6th sign-up within an hour from one connection is refused.
+		await openForm(); resetLog();
+		const fields = await p.$$eval(`${F} input[type=hidden]`, (els) => Object.fromEntries(els.map((e) => [e.name, e.value])));
+		const results = [];
+		for (let i = 1; i <= 6; i++) {
+			const r = await p.request.post(BASE + '/wp-admin/admin-post.php', { form: { ...fields, website_url: '', su_email: `rate${i}@example.com`, su_consent: '1' }, headers: { Referer: BASE + '/' }, maxRedirects: 0 });
+			results.push(new URL(r.headers().location || '/', BASE).searchParams.get('newsletter'));
+		}
+		check('Rate limit: 5 sign-ups accepted, the 6th refused', results.slice(0, 5).every((r) => r === 'joined') && results[5] === 'error', results.join(','));
+		check('Rate limit: only the 5 accepted sign-ups reached Kit', kitLog().length === 5, String(kitLog().length));
+
+		// C10. No browser request ever went to Kit; the stand-in got everything.
+		check('No browser request to kit.com during the connected run', browserKitHits.length === 0, browserKitHits.join(', '));
+	} finally {
+		try { fs.unlinkSync(SHIM); } catch { /* already gone */ }
+		for (const o of ['su_e2e_kit', 'su_e2e_kit_log']) { try { execFileSync(path.join(ROOT, 'tools/wp'), ['option', 'delete', o], { stdio: 'ignore' }); } catch { /* not set */ } }
+		resetRate();
+		wp('option', 'update', 'su_design_preview', '1');
+	}
+	// C11. Teardown restores the hidden state.
+	wp('option', 'update', 'su_design_preview', '0');
+	try {
+		await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+		check('After teardown: newsletter band hidden again (Kit not connected)', (await p.locator('.su-letter').count()) === 0 && wp('eval', 'echo ShepherdCore\\Newsletter::connected() ? 1 : 0;') === '0');
+		check('After teardown: stand-in removed', !fs.existsSync(SHIM));
+	} finally {
+		wp('option', 'update', 'su_design_preview', '1');
+	}
+	await ctx.close();
+}
+
 // ---------- 7. Directory search (server-side filters) ----------
 {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

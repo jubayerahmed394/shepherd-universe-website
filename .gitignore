@@ -37,3 +37,6 @@ vendor/
 
 # Built client preview packages
 /dist/
+
+# E2E-only Kit stand-in, copied in by tests/e2e/run.mjs for one run
+/wp-content/mu-plugins/zz-e2e-kit-stand-in.php
