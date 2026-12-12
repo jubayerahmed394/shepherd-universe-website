@@ -15,6 +15,14 @@
  *   { vet: "Text" }               a "When to call your vet" box
  *   { img: "media-key", caption } a photo inside the story
  *
+ * Gear items: problem (the owner's pain point) -> why (why this helps) -> story
+ * (the guide or story that shows how). "for" lists the topics where the item
+ * appears as "Gear for this story" in the reader.
+ *
+ * site.ui holds button and label text; site.checklist holds the Starter
+ * Checklist (strip, page and items). Item ids keep ticked boxes stable, so
+ * change the text freely but keep the id.
+ *
  * Content rules: no invented events, people, quotes, statistics, prices or
  * reviews. Health copy is general information and points readers to a vet.
  */
@@ -28,7 +36,8 @@ window.SU_CONTENT = {
       { label: 'Films', href: '#/films' },
       { label: 'Guides', href: '#/guides' },
       { label: 'Community', href: '#/community' },
-      { label: 'Gear', href: '#/gear' }
+      { label: 'Gear', href: '#/gear' },
+      { label: 'Saved', href: '#/saved' }
     ],
     joinLabel: 'Join the Pack',
     newsletter: {
@@ -46,10 +55,61 @@ window.SU_CONTENT = {
         { label: 'Care & Training Guides', href: '#/guides' },
         { label: 'Films', href: '#/films' },
         { label: 'Community Dogs', href: '#/community' },
-        { label: 'Gear & Playbooks', href: '#/gear' },
+        { label: 'Gear & Guides', href: '#/gear' },
         { label: 'Photo credits', href: '#/credits' }
       ],
       legal: '© Shepherd Universe. ShepherdUniverse.com'
+    },
+    /* Button and label text used across the site. */
+    ui: {
+      save: 'Save', saved: 'Saved', saveLabel: 'Save', copy: 'Copy link', copied: 'Link copied',
+      copyFail: 'Couldn’t copy. Copy the link from your address bar instead.', share: 'Share',
+      savedNote: 'Saved to your list.', unsavedNote: 'Removed from your list.',
+      upNext: 'Up next', relatedGear: 'Gear that helps with this', keepReading: 'Keep reading',
+      editorsPick: 'Editors’ pick', stepByStep: 'Step-by-step', vetNote: 'Includes vet note',
+      filterAll: 'All Stories', filterSaved: 'Saved',
+      filterEmpty: 'Nothing in this topic yet, but we’re on it.', showAll: 'Show all stories',
+      savedTitle: 'Your saved stories', savedDek: 'Saved on this device only. Nothing is sent anywhere.',
+      savedEmpty: 'Nothing saved yet. Tap the bookmark on any story or guide and it will wait for you here.',
+      clearSaved: 'Clear saved stories', browse: 'Browse all stories'
+    },
+    /* The US Shepherd Pack Starter Checklist: a slim strip on the home page and
+       in the reader, plus its own page (#/checklist) with tick boxes saved on
+       the device. General guidance only; link items to guides with "link". */
+    checklist: {
+      title: 'The US Shepherd Starter Checklist',
+      strip: 'Your Shepherd’s first month on one page: vet, gear, routines and the stuff nobody tells you. Tick it off here, or get it by email.',
+      dek: 'Everything to sort out in your German Shepherd’s first month, from the first vet visit to the first puppy class. Your ticks are saved on this device only.',
+      link: 'See the checklist',
+      button: 'Email me the checklist',
+      consent: 'Yes, send me the checklist and the Shepherd Universe newsletter. I can unsubscribe at any time.',
+      success: 'You’re in the Pack! ',
+      previewNote: 'This is a design preview, so nothing was sent or stored. On the live site the checklist arrives by email.',
+      dismiss: 'Hide checklist',
+      groups: [
+        { title: 'Before they come home', items: [
+          { id: 'vet', text: 'Pick a vet and book a first visit for the first week' },
+          { id: 'crate', text: 'A crate sized for an adult Shepherd, with a divider', link: 'crate-training-without-tears' },
+          { id: 'gates', text: 'Baby gates for the rooms that are off-limits' },
+          { id: 'chews', text: 'Large-breed chew toys (no small parts)', link: 'chew-toys-that-survive-a-german-shepherd' },
+          { id: 'food', text: 'The food they are eating now, so any switch can be slow' },
+          { id: 'id', text: 'Collar with an ID tag, a harness and a 6-foot leash', link: 'front-clip-or-back-clip-harness' }
+        ] },
+        { title: 'The first week', items: [
+          { id: 'chip', text: 'Microchip registered with your current phone number' },
+          { id: 'potty', text: 'Potty breaks after every nap, meal and play session' },
+          { id: 'firstnight', text: 'A calm first-night setup near your bed', link: 'puppy-first-night-home' },
+          { id: 'basics', text: 'Two-minute training sessions: name, sit and a happy “come”', link: 'puppy-first-week-plan' },
+          { id: 'bloat', text: 'Learn the bloat (GDV) warning signs and your nearest emergency vet', link: 'bloat-gdv-warning-signs' }
+        ] },
+        { title: 'The first month', items: [
+          { id: 'class', text: 'Sign up for a puppy class that uses reward-based training' },
+          { id: 'social', text: 'New sounds, surfaces and calm people, at your dog’s pace' },
+          { id: 'vaccines', text: 'Vaccine and deworming schedule agreed with your vet' },
+          { id: 'brush', text: 'Short brushing sessions, so grooming is no big deal later', link: 'grooming-a-double-coat' },
+          { id: 'license', text: 'Check whether your city or county requires a dog license' }
+        ] }
+      ]
     }
   },
 
@@ -162,7 +222,7 @@ window.SU_CONTENT = {
     },
     {
       slug: 'german-shepherds-talk-back',
-      category: 'loyal', image: 'tongueLeash',
+      category: 'loyal', image: 'fenceSmile',
       title: 'That Grumble-Whine-Yodel? Your Shepherd Is Talking to You',
       dek: 'German Shepherds are famously chatty. A field guide to the noises.',
       body: [
@@ -297,7 +357,7 @@ window.SU_CONTENT = {
     },
     {
       slug: 'german-shepherd-hip-health',
-      category: 'care', image: 'running',
+      category: 'care', image: 'profileField',
       title: 'Hip Health 101: What Every Shepherd Owner Should Know',
       dek: 'Hips and elbows are a known concern in the breed. A few smart habits make a real difference.',
       body: [
@@ -398,7 +458,7 @@ window.SU_CONTENT = {
     {
       slug: 'crate-training-without-tears',
       category: 'training', image: 'bedStretch',
-      title: 'Crate Training Without Tears',
+      title: 'Crate Training Without the Tears (Theirs or Yours)',
       dek: 'A crate should feel like a bedroom, not a time-out. Here is how to get there.',
       body: [
         'Done kindly, a crate gives your Shepherd a safe den, helps with house training and keeps a curious puppy out of trouble when you can’t watch.',
@@ -415,7 +475,7 @@ window.SU_CONTENT = {
     {
       slug: 'loose-leash-walking-for-strong-pullers',
       category: 'training', featured: true, image: 'tongueLeash',
-      title: 'Loose-Leash Walking for Strong Pullers',
+      title: 'Loose-Leash Walking: How to End the Sled-Dog Drag',
       dek: 'Turn the daily tug-of-war into a walk you both enjoy.',
       body: [
         'A grown Shepherd who pulls is no joke. The good news: pulling is learned, and so is walking nicely.',
@@ -464,7 +524,7 @@ window.SU_CONTENT = {
     {
       slug: 'puppy-first-week-plan',
       category: 'training', image: 'puppyCutout',
-      title: 'Your Shepherd Puppy’s First Week: A Simple Plan',
+      title: 'Your Shepherd Puppy’s First Week: The Five Things That Matter',
       dek: 'Routine, rest and lots of potty breaks. That’s most of it.',
       body: [
         { steps: [
@@ -496,14 +556,38 @@ window.SU_CONTENT = {
 
   /* Editorial recommendations, not a store: no brands, prices or ratings. */
   gear: [
-    { name: 'A front-clip or dual-clip harness', category: 'Walks', why: 'Takes the leverage out of pulling while you train loose-leash walking.', look: ['Two leash rings', 'Straps that clear the shoulders', 'Adjustable at chest and girth'], story: 'front-clip-or-back-clip-harness' },
-    { name: 'A 15 to 30 foot long line', category: 'Training', why: 'Lets you practice recall in open spaces safely.', look: ['Biothane or another easy-to-clean material', 'A sturdy clip', 'Use with a harness, never a collar'], story: 'teaching-a-reliable-recall' },
-    { name: 'Thick natural-rubber chew toys', category: 'Play', why: 'Gives strong jaws somewhere safe to go.', look: ['Large-dog size or bigger', 'No small parts', 'Can be stuffed and frozen'], story: 'chew-toys-that-survive-a-german-shepherd' },
-    { name: 'A snuffle mat or puzzle feeder', category: 'Brain games', why: 'Turns dinner into a ten-minute job.', look: ['Machine washable', 'Heavy enough not to slide', 'Start with easy levels'], story: 'ten-minute-brain-games-for-german-shepherds' },
-    { name: 'An undercoat rake and a slicker brush', category: 'Grooming', why: 'The two tools that keep up with a double coat.', look: ['Rounded rake teeth', 'Comfortable grip', 'Long enough teeth for a thick coat'], story: 'surviving-german-shepherd-shedding-season' },
-    { name: 'A large crate with a divider', category: 'Home', why: 'One crate from puppy to adult, sized as they grow.', look: ['Room to stand, turn and stretch out', 'A divider panel', 'Two doors for flexible placement'], story: 'crate-training-without-tears' },
-    { name: 'A supportive orthopedic bed', category: 'Home', why: 'Big dogs and senior joints rest better on real support.', look: ['Firm foam that doesn’t flatten', 'Washable cover', 'Big enough to stretch out'], story: 'german-shepherd-hip-health' },
-    { name: 'A collapsible water bowl', category: 'Adventure', why: 'Water on every outing, especially in summer.', look: ['Clips to a leash or pack', 'Easy to rinse', 'Holds enough for a big dog'], story: 'summer-heat-rules-for-german-shepherds' }
+    { name: 'A front-clip or dual-clip harness', category: 'Walks', for: ['training', 'gear'],
+      problem: 'Every walk turns into a sled-dog drag down the block.',
+      why: 'A chest ring turns your dog sideways when they pull, which takes the leverage out while you teach loose-leash walking.',
+      look: ['Two leash rings', 'Straps that clear the shoulders', 'Adjustable at chest and girth'], story: 'front-clip-or-back-clip-harness' },
+    { name: 'A 15 to 30 foot long line', category: 'Training', for: ['training'],
+      problem: 'You want off-leash adventures, but the recall isn’t there yet.',
+      why: 'It gives your Shepherd room to explore while you stay in control, so every “come” can be practiced and rewarded.',
+      look: ['Biothane or another easy-to-clean material', 'A sturdy clip', 'Use with a harness, never a collar'], story: 'teaching-a-reliable-recall' },
+    { name: 'Thick natural-rubber chew toys', category: 'Play', for: ['puppy', 'gear'],
+      problem: 'The “indestructible” toy lasted one afternoon.',
+      why: 'Strong jaws need somewhere safe to go. Thick rubber stands up to chewing, and stuffed and frozen it buys you real quiet time.',
+      look: ['Large-dog size or bigger', 'No small parts', 'Can be stuffed and frozen'], story: 'chew-toys-that-survive-a-german-shepherd' },
+    { name: 'A snuffle mat or puzzle feeder', category: 'Brain games', for: ['training', 'loyal'],
+      problem: 'Dinner disappears in seconds, and the energy doesn’t.',
+      why: 'Sniffing out food is real mental work. It turns mealtime into a ten-minute job that settles a busy brain.',
+      look: ['Machine washable', 'Heavy enough not to slide', 'Start with easy levels'], story: 'ten-minute-brain-games-for-german-shepherds' },
+    { name: 'An undercoat rake and a slicker brush', category: 'Grooming', for: ['care'],
+      problem: 'Fur tumbleweeds roll across the floor every time the coat blows.',
+      why: 'The rake pulls loose undercoat and the slicker finishes the top coat. Together they keep up with a double coat.',
+      look: ['Rounded rake teeth', 'Comfortable grip', 'Long enough teeth for a thick coat'], story: 'surviving-german-shepherd-shedding-season' },
+    { name: 'A large crate with a divider', category: 'Home', for: ['puppy', 'training'],
+      problem: 'You need a cozy den for a puppy now and room for a big dog in a few months.',
+      why: 'A divider keeps the space puppy-sized for house training, then moves back as your Shepherd grows. One crate, start to finish.',
+      look: ['Room to stand, turn and stretch out', 'A divider panel', 'Two doors for flexible placement'], story: 'crate-training-without-tears' },
+    { name: 'A supportive orthopedic bed', category: 'Home', for: ['care'],
+      problem: 'A big dog’s joints are resting on a bed that went flat months ago.',
+      why: 'Firm foam spreads a large dog’s weight, which matters more as hips and elbows age.',
+      look: ['Firm foam that doesn’t flatten', 'Washable cover', 'Big enough to stretch out'], story: 'german-shepherd-hip-health' },
+    { name: 'A collapsible water bowl', category: 'Adventure', for: ['care', 'gear'],
+      problem: 'Halfway through the hike, your dog is panting and there’s no water in sight.',
+      why: 'It clips on and folds flat, so water comes on every outing. In summer heat, that’s not optional.',
+      look: ['Clips to a leash or pack', 'Easy to rinse', 'Holds enough for a big dog'], story: 'summer-heat-rules-for-german-shepherds' }
   ],
 
   playbooks: [

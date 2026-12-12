@@ -1,4 +1,5 @@
-/* Photo credits. Generated from media/credits.json by tools/build-client-preview.py. */
+/* Photo credits and image sizes. Generated from media/credits.json and the
+   .webp files by tools/build-client-preview.py. Do not edit by hand. */
 window.SU_CREDITS = [
  {
   "file": "gsd-tongue-out-leash",
@@ -320,3 +321,4 @@ window.SU_CREDITS = [
   "height": 683
  }
 ];
+window.SU_MEDIA_SIZES = {"gsd-bed-stretch":{"w":1600,"h":1200,"sw":720,"sh":540},"gsd-dandelion-field":{"w":1600,"h":1068,"sw":720,"sh":480},"gsd-ears-up-portrait":{"w":768,"h":1024,"sw":540,"sh":720},"gsd-face-closeup":{"w":678,"h":1024,"sw":477,"sh":720},"gsd-fence-smile":{"w":952,"h":1024,"sw":669,"sh":720},"gsd-floor-chill":{"w":900,"h":1600,"sw":405,"sh":720},"gsd-garden-dig":{"w":1200,"h":1600,"sw":540,"sh":720},"gsd-garden-sit":{"w":683,"h":1024,"sw":480,"sh":720},"gsd-longcoat-beach":{"w":1024,"h":681,"sw":720,"sh":479},"gsd-longcoat-snow":{"w":1024,"h":680,"sw":720,"sh":478},"gsd-look-up-closeup":{"w":1024,"h":683,"sw":720,"sh":480},"gsd-lying-in-grass":{"w":1024,"h":683,"sw":720,"sh":480},"gsd-meadow-evening":{"w":1600,"h":1068,"sw":720,"sh":480},"gsd-profile-field":{"w":1024,"h":680,"sw":720,"sh":478},"gsd-puppy-cutout":{"w":731,"h":1024,"sw":514,"sh":720},"gsd-puppy-grass":{"w":1024,"h":683,"sw":720,"sh":480},"gsd-puppy-gravel":{"w":1024,"h":683,"sw":720,"sh":480},"gsd-puppy-patio":{"w":1024,"h":680,"sw":720,"sh":478},"gsd-puppy-trio":{"w":1024,"h":731,"sw":720,"sh":514},"gsd-running-forest":{"w":1024,"h":683,"sw":720,"sh":480},"gsd-sable-autumn":{"w":1024,"h":789,"sw":720,"sh":555},"gsd-sit-on-leash":{"w":684,"h":1024,"sw":481,"sh":720},"gsd-sitting-bench":{"w":1200,"h":1600,"sw":540,"sh":720},"gsd-stairs-garland":{"w":1200,"h":1600,"sw":540,"sh":720},"gsd-tongue-out-leash":{"w":1024,"h":684,"sw":720,"sh":481},"gsd-trail-sit":{"w":721,"h":1024,"sw":507,"sh":720},"gsd-working-handler":{"w":1024,"h":684,"sw":720,"sh":481},"gsd-working-stadium":{"w":1024,"h":684,"sw":720,"sh":481},"gsd-young-dandelions":{"w":1024,"h":683,"sw":720,"sh":480}};
