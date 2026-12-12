@@ -34,3 +34,6 @@ vendor/
 /preview-export/
 /shepherd-universe-preview.zip
 /shepherd-universe-template.zip
+
+# Built client preview packages
+/dist/
