@@ -341,10 +341,34 @@
   function pct(done, all) { return Math.round(countDone(done, all) / all.length * 100); }
   function progressText(done, all) { return countDone(done, all) + ' of ' + all.length + ' done'; }
 
+  /* Print/PDF cover photo. Always the FULL-size file: no srcset (print picks
+     candidates at 1x and would take the 720px -sm file) and no lazy loading
+     (print may never scroll it into view). Its printed width is capped by CSS
+     so the photo stays at or above about 300 ppi; see tools/build-checklist-pdf.js. */
+  function printCover(key) {
+    var m = key && C.media[key];
+    if (!m) return '';
+    var d = SIZES[m.file] || { w: 1024, h: 683 };
+    return '<figure class="su-print-cover su-print-only"><img src="media/' + esc(m.file) + '.webp" width="' + d.w + '" height="' + d.h + '" alt="' + esc(m.alt) + '"' +
+      ' style="object-position:' + esc(m.pos || '50% 50%') + '" loading="eager" decoding="sync" data-print-img></figure>';
+  }
+
+  /* Optional note under a checklist item. noteFrom pulls the 'vet' callout
+     from a guide, so the checklist and that guide can never disagree. */
+  function checkNote(i) {
+    var text = i.note || '';
+    if (i.noteFrom) {
+      var g = find(i.noteFrom), v = g && (g.body || []).filter(function (b) { return b && b.vet; })[0];
+      text = v ? v.vet : text;
+    }
+    return text ? '<p class="su-check__note">' + esc(text) + '</p>' : '';
+  }
+
   function checklistView() {
-    var k = C.site.checklist, done = readJSON(KEY_CHECK, {}), all = checklistIds();
-    return '<section class="su-page su-wrap su-checklist"><header class="su-page__head"><h1 class="su-page__title">' + esc(k.title) + '</h1>' +
-      '<p class="su-page__dek">' + esc(k.dek) + '</p></header>' +
+    var k = C.site.checklist, pdf = k.pdf || {}, done = readJSON(KEY_CHECK, {}), all = checklistIds();
+    return '<section class="su-page su-wrap su-checklist"><header class="su-page__head su-checklist__head"><div><h1 class="su-page__title">' + esc(k.title) + '</h1>' +
+      '<p class="su-page__dek' + (pdf.dek ? ' su-screen-only' : '') + '">' + esc(k.dek) + '</p>' +
+      (pdf.dek ? '<p class="su-page__dek su-print-only">' + esc(pdf.dek) + '</p>' : '') + '</div>' + printCover(pdf.image) + '</header>' +
       '<div class="su-progress"><p class="su-progress__text" role="status" aria-live="polite" data-progress-text>' + progressText(done, all) + '</p>' +
       '<div class="su-progress__bar" aria-hidden="true"><span data-progress-bar style="width:' + pct(done, all) + '%"></span></div>' +
       '<button type="button" class="su-linkbtn" data-print>' + esc(U.print) + '</button>' +
@@ -353,10 +377,11 @@
         return '<section class="su-check-group"><h2 class="su-check-group__title">' + esc(g.title) + '</h2><ul class="su-check-list" role="list">' + g.items.map(function (i) {
           var a = i.link && find(i.link);
           return '<li class="su-check"><input type="checkbox" id="ck-' + esc(i.id) + '" data-check="' + esc(i.id) + '"' + (done[i.id] ? ' checked' : '') + '>' +
-            '<label for="ck-' + esc(i.id) + '">' + esc(i.text) + '</label>' +
+            '<label for="ck-' + esc(i.id) + '">' + esc(i.text) + checkNote(i) + '</label>' +
             (a ? '<a class="su-check__link" href="' + href(a) + '">' + (a.type === 'guide' ? 'Guide' : 'Story') + '<span class="su-visually-hidden">: ' + esc(a.title) + '</span></a>' : '') + '</li>';
         }).join('') + '</ul></section>';
       }).join('') +
+      (pdf.footer ? '<p class="su-print-only su-print-footer">' + esc(pdf.footer) + '</p>' : '') +
       '<div class="su-checklist__mail"><h2 class="su-strip__title">Want it in your inbox?</h2>' +
       signupForm({ cls: 'su-strip__form', list: 'checklist', button: k.button, consent: k.consent, success: k.success, note: k.previewNote }) + '</div>' +
       '</section>';

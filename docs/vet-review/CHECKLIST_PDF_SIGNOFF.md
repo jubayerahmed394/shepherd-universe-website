@@ -187,6 +187,6 @@ These are not the focus of this sheet, but they touch health. A tick is enough.
 ---
 
 ### Editorial notes (for the Shepherd Universe team, not the vet)
-- After sign-off, update `site.checklist` in `client-preview/content.js` and regenerate the PDF from the `#/checklist` print view (see `docs/EMAIL_CAPTURE.md` §4f).
+- After sign-off, follow `docs/PDF_IMAGE_CLARITY.md` §3: update `site.checklist` in `client-preview/content.js`, set `noteFrom` on the bloat item, and rebuild with `tools/build-checklist-pdf.js` (all checks must pass).
 - Keep the bloat guide (`bloat-gdv-warning-signs`) consistent with whatever is approved for CK-GDV-7, and track any wording shared with `docs/vet-review/03-everyday-care-gear.md` in `VET_SIGNOFF_CHECKLIST.md`.
 - Guidance references the reviewer may want to compare against: AAHA Canine Vaccination Guidelines (2022), AAHA/AVMA microchip guidance and the AAHA Universal Pet Microchip Lookup, and ACVS client information on GDV. We have not quoted these in the PDF. The reviewer's judgment governs.

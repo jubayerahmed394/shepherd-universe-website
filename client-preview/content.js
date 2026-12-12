@@ -150,6 +150,13 @@ window.SU_CONTENT = {
       success: 'You’re in the Pack! ',
       previewNote: 'This is a design preview, so nothing was sent or stored. On the live site the checklist arrives by email.',
       dismiss: 'Hide checklist',
+      /* Print and PDF only (browser Print and tools/build-checklist-pdf.js).
+         image: a MEDIA key, printed at 2.8in from the full-size file. */
+      pdf: {
+        image: 'puppyGrass',
+        dek: 'Everything to sort out in your German Shepherd’s first month, from the first vet visit to the first puppy class. Print it, stick it on the fridge and tick things off as you go.',
+        footer: 'ShepherdUniverse.com · General information, not veterinary advice. Ask your vet about vaccines, food and anything health-related.'
+      },
       groups: [
         { title: 'Before they come home', items: [
           { id: 'vet', text: 'Pick a vet and book a first visit for the first week' },

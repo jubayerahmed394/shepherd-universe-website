@@ -456,7 +456,17 @@ main:focus, h1:focus { outline: none; }
   .su-check { padding: 0.35rem 0; break-inside: avoid; }
   .su-check-group { break-inside: avoid; margin-top: 1rem; }
   .su-check input { accent-color: #000; }
+  .su-screen-only { display: none !important; }
+  .su-print-only { display: block !important; }
+  .su-checklist__head { display: flex; gap: 0.3in; align-items: flex-start; justify-content: space-between; }
+  /* 2.8in wide: a 1024px original prints at about 365 ppi, the 840px PDF copy at 300. */
+  .su-print-cover { flex: none; width: 2.8in; margin: 0; }
+  .su-print-cover img { display: block; width: 2.8in; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+  .su-print-footer { margin-top: 0.3in; font-size: 8.5pt; color: #4A4C48; }
+  html.su-pdf .su-progress { display: none !important; }
 }
+.su-print-only { display: none; }
+.su-check__note { margin: 0.3rem 0 0; font-size: 0.9375rem; color: var(--ink-2); font-weight: 400; }
 /* Heroes from smaller or portrait photos stay at reading width. */
 .su-article__hero--narrow, .su-article__hero--portrait { max-width: calc(800px + 2 * var(--gutter)); }
 .su-article__hero--narrow img { aspect-ratio: 3 / 2; }
