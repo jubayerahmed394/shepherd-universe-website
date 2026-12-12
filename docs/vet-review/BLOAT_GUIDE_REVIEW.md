@@ -75,7 +75,9 @@ The guide is accurate in what it says. The signs are right, it points readers to
 
 *Length check:* the new `vet` block is 65 words (up from 31). It prints under the bloat item in the checklist PDF, so after sign-off, run `tools/build-checklist-pdf.js` and check that page 1 still breaks cleanly.
 
-## Claims for the vet (new or changed; add to the CK-GDV review)
+## Claims for the vet (new or changed)
+
+These are now in the vet sheet as **Part 3b** of `CHECKLIST_PDF_SIGNOFF.md`, with the exact proposed text and a notes column.
 
 | ID | Claim | Notes |
 |---|---|---|

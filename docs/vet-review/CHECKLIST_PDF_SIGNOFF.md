@@ -1,12 +1,12 @@
 # Vet Sign-Off Sheet: German Shepherd Starter Checklist (PDF)
 
 - **Site:** ShepherdUniverse.com (US audience)
-- **Source:** branch `claude/editorial-redesign-2026`, commit `f764766`, `client-preview/content.js` → `site.checklist`
+- **Source:** branch `claude/editorial-redesign-2026`, `client-preview/content.js` → `site.checklist` (sheet created at commit `f764766`; Part 3b added after the bloat guide review at `905ecb3`)
 - **Document under review:** *The US Shepherd Starter Checklist* (draft PDF, 2 pages, US Letter). The PDF is planned as the free download readers receive after confirming their email.
-- **Scope of this sheet:** the three health items: vaccines, microchipping and bloat (GDV). Related lines that touch health are listed in Part 4.
+- **Scope of this sheet:** the three health items: vaccines, microchipping and bloat (GDV). Part 3b covers the site's bloat guide, whose warning text will also print on the checklist. Related lines that touch health are listed in Part 4.
 - **Status:** DRAFT. Nothing here has been reviewed by a veterinarian yet. Not for publication until signed.
 
-### How to use this sheet (about 10 minutes)
+### How to use this sheet (about 15 minutes)
 1. Read the **Draft claim** for each item. This is the exact wording printed on the PDF.
 2. Check the **Verify or refine** points. Each has an ID (for example `CK-VAC-2`) so you can reply by ID.
 3. Mark each item's **Sign-off status**, and add notes or replacement wording where you like.
@@ -148,6 +148,37 @@ The *Proposed supporting text* blocks are optional lines we would like to add un
 | CK-GDV-9 | Is "minutes matter" appropriate, or would you prefer gentler wording that is still clear? | |
 
 **Sign-off status (CK-GDV):** ☐ Approved ☐ Needs edits ☐ Remove
+
+**Reviewer notes / replacement wording:**
+
+&nbsp;
+
+---
+
+## 3b. Bloat guide wording (ID `BG`)
+
+**What this covers:** the proposed revision of the site guide *"Bloat in German Shepherds: Warning Signs and What to Do"* (`bloat-gdv-warning-signs`; full text and editorial reasoning in `docs/vet-review/BLOAT_GUIDE_REVIEW.md`). After sign-off, the checklist PDF prints the guide's **warning paragraph** under the bloat item, word for word.
+
+> **One wording, two places.** The red-flag box in Part 3 and the warning paragraph below are two drafts of the same message. Please approve **one** of them (or your own version). We will use it in both the guide and the checklist PDF, so they can never disagree.
+
+### Proposed warning paragraph (prints on the site and the PDF)
+> Go to an emergency vet now if your dog keeps trying to vomit but brings up little or nothing (maybe just foam), has a swollen or tight belly, is restless and can’t get comfortable, is drooling heavily, has pale gums or fast breathing, or is weak or collapses. Don’t wait to see if it passes. Have someone call ahead, or call hands-free, while you drive.
+
+☐ Use this paragraph (replaces the Part 3 box) ☐ Use the Part 3 box ☐ Use my wording (notes below)
+
+### Claims to verify
+| ID | Proposed text (exact) | Question for the vet | Vet notes |
+|---|---|---|---|
+| BG-01 | "Most German Shepherds will never have it." | Is this calm framing supportable for the breed? (Same point as CK-GDV-2.) | |
+| BG-02 | "keeps trying to vomit but brings up little or nothing (maybe just foam)" | Is foam/saliva a fair example to include? We want owners not to wait because "something came up." | |
+| BG-03 | Red flags add "has pale gums or fast breathing, or is weak or collapses" | Correct and complete? Order sensible? (Same list as CK-GDV-7.) | |
+| BG-04 | **Who is more at risk:** large, deep-chested breeds including German Shepherds · older dogs ("risk tends to rise with age") · a parent or sibling who has had bloat · dogs who gulp food or eat one large meal a day · anxious or easily stressed dogs | Tick the ones you endorse: ☐ breed/chest ☐ age ☐ close relative ☐ fast eating / one large meal ☐ anxious temperament. Edit or cut the rest. (Links to CK-GDV-3/4.) | |
+| BG-05 | "None of these means your dog will bloat, and dogs with none of them still can." | Fair statement? | |
+| BG-06 | **At the emergency vet:** "The team will usually check your dog quickly, take X-rays to see whether the stomach has twisted, relieve the gas pressure and treat for shock. If the stomach has twisted, your dog will need surgery to put it back and usually to tack it in place so it can’t twist again. It is fine to ask for a cost estimate when you arrive." | Accurate and general enough for US emergency clinics? Is "usually" right for gastropexy during GDV surgery, and is "so it can’t twist again" too absolute (would "much less likely to twist again" be better)? | |
+| BG-07 | Questions to ask your vet: "would a slow-feeder bowl help?" and "Should I avoid a raised food bowl?" | OK to raise as questions (not advice)? Consistent with CG-09/CG-10 in the care & gear draft? | |
+| BG-08 | "Don’t wait to see if it passes." and "Have someone call ahead, or call hands-free, while you drive." | Approve the wording? (Covers CK-GDV-6 and CK-GDV-8.) | |
+
+**Sign-off status (BG):** ☐ Approved ☐ Needs edits ☐ Remove
 
 **Reviewer notes / replacement wording:**
 
