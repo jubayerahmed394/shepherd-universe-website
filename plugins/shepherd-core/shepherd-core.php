@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shepherd Core
  * Description:       Platform logic for SHEPHERD UNIVERSE: roles, shared taxonomies, module flags, moderation and privacy. Presentation lives in the shepherd-universe theme.
- * Version:           0.4.0
+ * Version:           0.6.0
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            Shepherd Universe
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SU_CORE_VERSION', '0.5.0' );
+define( 'SU_CORE_VERSION', '0.6.0' );
 define( 'SU_CORE_FILE', __FILE__ );
 define( 'SU_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -41,7 +41,9 @@ require_once SU_CORE_DIR . 'src/Trending.php';
 require_once SU_CORE_DIR . 'src/Academy.php';
 require_once SU_CORE_DIR . 'src/Directory.php';
 require_once SU_CORE_DIR . 'src/Partnerships.php';
+require_once SU_CORE_DIR . 'src/Newsletter.php';
 require_once SU_CORE_DIR . 'src/Seo.php';
+require_once SU_CORE_DIR . 'src/Avatars.php';
 
 ShepherdCore\Roles::init();
 ShepherdCore\Taxonomies::init();
@@ -58,7 +60,9 @@ ShepherdCore\Trending::init();
 ShepherdCore\Academy::init();
 ShepherdCore\Directory::init();
 ShepherdCore\Partnerships::init();
+ShepherdCore\Newsletter::init();
 ShepherdCore\Seo::init();
+ShepherdCore\Avatars::init();
 add_action(
 	'plugins_loaded',
 	static function () {

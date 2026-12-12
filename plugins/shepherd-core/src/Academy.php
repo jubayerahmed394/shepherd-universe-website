@@ -144,7 +144,7 @@ final class Academy {
 			esc_html( $cats && ! is_wp_error( $cats ) ? $cats[0]->name : __( 'Dog Academy', 'shepherd-core' ) ),
 			esc_html( get_the_title( $p ) ),
 			esc_html( wp_trim_words( get_the_excerpt( $p ), 20 ) ),
-			esc_html( implode( ' · ', array_filter( array( $level, $len ) ) ) )
+			esc_html( implode( ', ', array_filter( array( $level, $len ) ) ) )
 		);
 	}
 

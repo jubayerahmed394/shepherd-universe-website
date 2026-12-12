@@ -54,7 +54,8 @@ final class Modules {
 				$active = true; // Landing pages are plain WordPress pages.
 				break;
 			case 'newsletter':
-				$active = defined( 'FLUENTFORM' );
+				// Signup is live only when it reaches Kit (double opt-in); otherwise the band hides.
+				$active = defined( 'FLUENTFORM' ) || Newsletter::connected();
 				break;
 			default:
 				$active = false;

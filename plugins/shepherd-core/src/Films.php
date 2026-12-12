@@ -213,11 +213,10 @@ final class Films {
 		}
 		$video = self::film_video( $film->ID );
 		return sprintf(
-			'<article class="su-film-feature"><a class="su-film-feature__media" href="%1$s">%2$s<span class="su-film-feature__state">%3$s</span></a><div class="su-film-feature__body"><p class="su-eyebrow">%4$s</p><h3 class="su-film-feature__title"><a href="%1$s">%5$s</a></h3><p>%6$s</p></div></article>',
+			'<article class="su-film-feature"><a class="su-film-feature__media" href="%1$s">%2$s<span class="su-film-feature__state">%3$s</span></a><div class="su-film-feature__body"><h3 class="su-film-feature__title"><a href="%1$s">%4$s</a></h3><p>%5$s</p></div></article>',
 			esc_url( get_permalink( $film ) ),
-			get_the_post_thumbnail( $film, 'large', array( 'loading' => 'lazy', 'alt' => '' ) ),
+			get_the_post_thumbnail( $film, 'full', array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '100vw' ) ),
 			$video ? '<span aria-hidden="true">▶</span> ' . esc_html__( 'Watch the film', 'shepherd-core' ) : esc_html__( 'In production', 'shepherd-core' ),
-			esc_html__( 'Featured film', 'shepherd-core' ),
 			esc_html( get_the_title( $film ) ),
 			esc_html( get_the_excerpt( $film ) )
 		);

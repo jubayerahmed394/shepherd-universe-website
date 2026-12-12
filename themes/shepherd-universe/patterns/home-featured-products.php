@@ -13,11 +13,10 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:group {"className":"su-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group su-section__head">
 <!-- wp:group {"className":"su-section__titles","layout":{"type":"flow"},"style":{"spacing":{"blockGap":"0.75rem"}}} -->
-<div class="wp-block-group su-section__titles"><!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Editor-selected</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Featured products</h2><!-- /wp:heading -->
+<div class="wp-block-group su-section__titles"><!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Featured products</h2><!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/shop/">See all products <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/shop/">See all products</a></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:woocommerce/product-collection {"queryId":33,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":true,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"align":"wide"} -->

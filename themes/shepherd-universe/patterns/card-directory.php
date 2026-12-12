@@ -14,6 +14,6 @@
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"su-eyebrow"} --><p class="su-eyebrow">Dog Trainers</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":3,"fontSize":"md"} --><h3 class="wp-block-heading has-md-font-size">Sample business name</h3><!-- /wp:heading -->
-<!-- wp:paragraph {"className":"su-card__meta"} --><p class="su-card__meta">City, Country · <span class="su-status su-status--listed">Listed</span> <span class="su-badge">Sample</span></p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"su-card__meta"} --><p class="su-card__meta">City, Country <span class="su-status su-status--listed">Listed</span> <span class="su-badge">Sample</span></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

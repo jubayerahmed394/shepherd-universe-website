@@ -20,7 +20,6 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","sizeSlug":"large","className":"su-featured__media"} /-->
 <!-- wp:group {"className":"su-featured__body","layout":{"type":"flow"}} -->
 <div class="wp-block-group su-featured__body">
-<!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Featured story</p><!-- /wp:paragraph -->
 <!-- wp:post-title {"isLink":true,"level":2,"fontSize":"xxl"} /-->
 <!-- wp:post-excerpt {"className":"su-featured__dek"} /-->
 <!-- wp:group {"className":"su-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->

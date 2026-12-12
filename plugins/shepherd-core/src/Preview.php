@@ -22,6 +22,6 @@ final class Preview {
 		if ( ! Modules::design_preview() ) {
 			return;
 		}
-		echo '<p class="su-preview-bar" role="note"><strong>' . esc_html__( 'Website preview', 'shepherd-core' ) . '</strong> · ' . esc_html__( 'includes demonstration content and interface prototypes. Not yet live.', 'shepherd-core' ) . '</p>';
+		echo '<p class="su-preview-bar" role="note"><strong>' . esc_html__( 'Website preview', 'shepherd-core' ) . '</strong> ' . esc_html__( 'includes demonstration content and interface prototypes. Not yet live.', 'shepherd-core' ) . '</p>';
 	}
 }
