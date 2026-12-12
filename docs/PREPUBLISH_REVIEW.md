@@ -33,6 +33,7 @@ Scope: `client-preview/` as of this commit. Status: **not ready to publish yet.*
 - [x] Newsletter promise made concrete: "No spam, unsubscribe anytime."
 - [x] Films labeled "Coming soon" rather than "In production" (plainer US usage).
 - [ ] **Expand every article.** Targets: guides 700–1,200 words, health guides 900+, stories 450–800, so read times show 3–6 minutes. Keep the "When to call your vet" box near the top of health pieces.
+- [ ] **In progress:** three long-form pillar drafts (puppy biting, routines and enrichment, everyday care and gear) with 60 flagged points are in `docs/vet-review/`, with `VET_SIGNOFF_CHECKLIST.md`.
 - [ ] **Vet review** of all Health & Care pieces (bloat, hips, heat, shedding, plus vet notes elsewhere), then fill `reviewedBy`.
 - [ ] Final proofread by a US copy editor (house style: serial comma, numbers, capitalization in headlines).
 
