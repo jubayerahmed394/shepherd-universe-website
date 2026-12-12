@@ -124,7 +124,7 @@ final class Shepherd_Universe_Editorial {
 		}
 		$bits[] = '<time datetime="' . esc_attr( get_the_date( 'c', $p ) ) . '">' . esc_html( get_the_date( 'F j, Y', $p ) ) . '</time>';
 		$bits[] = esc_html( sprintf( /* translators: %d minutes */ _n( '%d min read', '%d min read', self::minutes( $p ), 'shepherd-universe' ), self::minutes( $p ) ) );
-		return '<p class="su-ed-byline">' . implode( '<span aria-hidden="true"> · </span>', $bits ) . '</p>';
+		return '<p class="su-ed-byline"><span>' . implode( '</span><span>', $bits ) . '</span></p>';
 	}
 
 	private static function dek( WP_Post $p, int $words = 32 ): string {
@@ -132,9 +132,11 @@ final class Shepherd_Universe_Editorial {
 		return esc_html( wp_trim_words( $text, $words ) );
 	}
 
-	private static function head( string $kicker, string $title, string $link = '', string $link_label = '' ): string {
-		$more = $link ? '<a class="su-ed-more" href="' . esc_url( $link ) . '">' . esc_html( $link_label ) . '<span aria-hidden="true"> →</span></a>' : '';
-		return '<header class="su-ed-head"><p class="su-ed-kicker">' . esc_html( $kicker ) . '</p><h2 class="su-ed-title">' . $title . '</h2>' . $more . '</header>';
+	/** Section header: the heading names the section itself; an optional plain dek says what is in it. */
+	private static function head( string $title, string $dek = '', string $link = '', string $link_label = '' ): string {
+		$more = $link ? '<a class="su-ed-more" href="' . esc_url( $link ) . '">' . esc_html( $link_label ) . '</a>' : '';
+		$dek  = $dek ? '<p class="su-ed-head__dek">' . esc_html( $dek ) . '</p>' : '';
+		return '<header class="su-ed-head"><h2 class="su-ed-title">' . esc_html( $title ) . '</h2>' . $dek . $more . '</header>';
 	}
 
 	private static function theme_img( string $name ): string {
@@ -153,8 +155,8 @@ final class Shepherd_Universe_Editorial {
 		if ( ! $posts ) {
 			// No stories yet: a brand cover with real destinations, no invented headline.
 			return '<section class="su-cover su-cover--brand alignfull" aria-labelledby="su-cover-title"><div class="su-cover__media"><img src="' . self::theme_img( 'hero-2400' ) . '" srcset="' . self::theme_img( 'hero-800' ) . ' 800w, ' . self::theme_img( 'hero-1400' ) . ' 1400w, ' . self::theme_img( 'hero-2400' ) . ' 2400w" sizes="(min-width: 1000px) 60vw, 100vw" alt="A German Shepherd standing in tall grass" width="2400" height="1600" fetchpriority="high" decoding="async"></div>'
-				. '<div class="su-cover__body"><p class="su-ed-kicker">' . esc_html__( 'Shepherd Universe', 'shepherd-universe' ) . '</p>'
-				. '<h1 id="su-cover-title" class="su-cover__title">' . esc_html__( 'Life with dogs,', 'shepherd-universe' ) . ' <em>' . esc_html__( 'told beautifully.', 'shepherd-universe' ) . '</em></h1>'
+				. '<div class="su-cover__body">'
+				. '<h1 id="su-cover-title" class="su-cover__title">' . esc_html__( 'Life with dogs, told beautifully.', 'shepherd-universe' ) . '</h1>'
 				. '<p class="su-cover__dek">' . esc_html__( 'A magazine about dogs and the people who love them: stories, breed knowledge, care and community. For American readers first, and dog lovers everywhere.', 'shepherd-universe' ) . '</p>'
 				. '<p class="su-cover__links"><a class="su-ed-button" href="/magazine/">' . esc_html__( 'Read the magazine', 'shepherd-universe' ) . '</a><a class="su-ed-textlink" href="/about/">' . esc_html__( 'About Shepherd Universe', 'shepherd-universe' ) . '</a></p></div></section>';
 		}
@@ -164,7 +166,7 @@ final class Shepherd_Universe_Editorial {
 		$url = esc_url( get_permalink( $p ) );
 		return '<section class="su-cover alignfull" aria-labelledby="su-cover-title">'
 			. '<a class="su-cover__media" href="' . $url . '" tabindex="-1" aria-hidden="true">' . self::img( $p, 'full', '(min-width: 1000px) 60vw, 100vw', true ) . '</a>'
-			. '<div class="su-cover__body"><p class="su-ed-kicker">' . esc_html__( 'The Cover Story', 'shepherd-universe' ) . '</p>'
+			. '<div class="su-cover__body">'
 			. '<p class="su-cover__cat">' . self::category( $p ) . '</p>'
 			. '<h1 id="su-cover-title" class="su-cover__title"><a href="' . $url . '">' . esc_html( get_the_title( $p ) ) . '</a></h1>'
 			. '<p class="su-cover__dek">' . self::dek( $p, 36 ) . '</p>'
@@ -197,13 +199,13 @@ final class Shepherd_Universe_Editorial {
 		}
 
 		$more = '';
-		foreach ( $list as $i => $p ) {
-			$more .= '<li><span class="su-latest__num" aria-hidden="true">' . sprintf( '%02d', $i + 1 ) . '</span><div>' . self::category( $p ) . '<a class="su-latest__list-title" href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></div></li>';
+		foreach ( $list as $p ) {
+			$more .= '<li>' . self::category( $p ) . '<a class="su-latest__list-title" href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a></li>';
 		}
 
-		return '<div class="su-latest">' . self::head( __( 'The Latest', 'shepherd-universe' ), esc_html__( 'New in the magazine', 'shepherd-universe' ), '/magazine/', __( 'All stories', 'shepherd-universe' ) )
+		return '<div class="su-latest">' . self::head( __( 'New in the magazine', 'shepherd-universe' ), '', '/magazine/', __( 'All stories', 'shepherd-universe' ) )
 			. '<div class="su-latest__grid">' . $html . ( $side ? '<div class="su-latest__stack">' . $side . '</div>' : '' ) . '</div>'
-			. ( $more ? '<div class="su-latest__more"><h3 class="su-ed-subhead">' . esc_html__( 'More stories', 'shepherd-universe' ) . '</h3><ol class="su-latest__list" role="list">' . $more . '</ol></div>' : '' )
+			. ( $more ? '<div class="su-latest__more"><h3 class="su-ed-subhead">' . esc_html__( 'More stories', 'shepherd-universe' ) . '</h3><ul class="su-latest__list" role="list">' . $more . '</ul></div>' : '' )
 			. '</div>';
 	}
 
@@ -232,10 +234,10 @@ final class Shepherd_Universe_Editorial {
 		$url = esc_url( get_permalink( $p ) );
 		return '<article class="su-longread">'
 			. '<a class="su-longread__media su-ed-media" href="' . $url . '" tabindex="-1" aria-hidden="true">' . self::img( $p, 'large', '(min-width: 1000px) 55vw, 100vw' ) . '</a>'
-			. '<div class="su-longread__body"><p class="su-ed-kicker">' . esc_html__( 'The Long Read', 'shepherd-universe' ) . '</p>' . self::category( $p )
+			. '<div class="su-longread__body">' . self::category( $p )
 			. '<h2 class="su-longread__title"><a href="' . $url . '">' . esc_html( get_the_title( $p ) ) . '</a></h2>'
 			. '<p class="su-longread__dek">' . self::dek( $p, 45 ) . '</p>' . self::byline( $p )
-			. '<a class="su-ed-textlink" href="' . $url . '">' . esc_html__( 'Read the long read', 'shepherd-universe' ) . '<span aria-hidden="true"> →</span></a></div></article>';
+			. '<a class="su-ed-textlink" href="' . $url . '">' . esc_html__( 'Read the full story', 'shepherd-universe' ) . '</a></div></article>';
 	}
 
 	/* ------------------------------------------------------------------ 4. Breed Universe */
@@ -253,29 +255,29 @@ final class Shepherd_Universe_Editorial {
 		$lead_img = (int) get_term_meta( $lead->term_id, 'su_image', true );
 		$lead_html = '<a class="su-breeds__lead" href="' . esc_url( get_term_link( $lead ) ) . '">'
 			. '<span class="su-breeds__lead-media su-ed-media">' . ( $lead_img ? wp_get_attachment_image( $lead_img, 'large', false, array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1000px) 40vw, 100vw' ) ) : '<span class="su-ed-noimg" aria-hidden="true"></span>' ) . '</span>'
-			. '<span class="su-breeds__lead-body"><span class="su-ed-kicker">' . esc_html__( 'Breed in focus', 'shepherd-universe' ) . '</span><span class="su-breeds__lead-name">' . esc_html( $lead->name ) . '</span>'
+			. '<span class="su-breeds__lead-body"><span class="su-breeds__lead-name">' . esc_html( $lead->name ) . '</span>'
 			. '<span class="su-breeds__lead-tag">' . esc_html( (string) get_term_meta( $lead->term_id, 'su_tagline', true ) ) . '</span></span></a>';
 
 		$list = '';
-		foreach ( $terms as $i => $t ) {
+		foreach ( $terms as $t ) {
 			$img   = (int) get_term_meta( $t->term_id, 'su_image', true );
-			$list .= '<li><a href="' . esc_url( get_term_link( $t ) ) . '"><span class="su-breeds__thumb">' . ( $img ? wp_get_attachment_image( $img, 'thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : '' ) . '</span><span class="su-breeds__name">' . esc_html( $t->name ) . '</span><span class="su-breeds__tag">' . esc_html( (string) get_term_meta( $t->term_id, 'su_tagline', true ) ) . '</span><span class="su-breeds__arrow" aria-hidden="true">→</span></a></li>';
+			$list .= '<li><a href="' . esc_url( get_term_link( $t ) ) . '"><span class="su-breeds__thumb">' . ( $img ? wp_get_attachment_image( $img, 'thumbnail', false, array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) : '' ) . '</span><span class="su-breeds__name">' . esc_html( $t->name ) . '</span><span class="su-breeds__tag">' . esc_html( (string) get_term_meta( $t->term_id, 'su_tagline', true ) ) . '</span></a></li>';
 		}
 
-		return '<div class="su-breeds">' . self::head( __( 'Breed Universe', 'shepherd-universe' ), esc_html__( 'Every breed has a story', 'shepherd-universe' ), '/breeds/', __( 'All breeds', 'shepherd-universe' ) )
-			. '<div class="su-breeds__grid">' . $lead_html . ( $list ? '<ol class="su-breeds__list" role="list">' . $list . '</ol>' : '' ) . '</div></div>';
+		return '<div class="su-breeds">' . self::head( __( 'Breed Universe', 'shepherd-universe' ), __( 'Temperament, history and everyday care, one breed at a time.', 'shepherd-universe' ), '/breeds/', __( 'All breeds', 'shepherd-universe' ) )
+			. '<div class="su-breeds__grid">' . $lead_html . ( $list ? '<ul class="su-breeds__list" role="list">' . $list . '</ul>' : '' ) . '</div></div>';
 	}
 
 	/* ------------------------------------------------------------------ 5. Living with dogs */
 
 	public static function living(): string {
 		$pillars = array(
-			array( __( 'Lifestyle', 'shepherd-universe' ), __( 'Travel, home, play and the everyday rituals of life with a dog.', 'shepherd-universe' ), array( 'lifestyle', 'product-reviews' ) ),
-			array( __( 'Care', 'shepherd-universe' ), __( 'Health, nutrition and comfort at every age, from first puppy days to the senior years.', 'shepherd-universe' ), array( 'health', 'nutrition', 'senior-dogs', 'news' ) ),
-			array( __( 'Training', 'shepherd-universe' ), __( 'Calm, kind and practical guidance on behaviour, manners and building trust.', 'shepherd-universe' ), array( 'training', 'behaviour', 'puppies' ) ),
+			array( __( 'Lifestyle', 'shepherd-universe' ), __( 'Travel, home, play and the everyday rituals of life with a dog.', 'shepherd-universe' ), array( 'lifestyle', 'product-reviews' ), 'story-car', __( 'A dog leaning out of a car window in the sun', 'shepherd-universe' ) ),
+			array( __( 'Care', 'shepherd-universe' ), __( 'Health, nutrition and comfort at every age, from first puppy days to the senior years.', 'shepherd-universe' ), array( 'health', 'nutrition', 'senior-dogs', 'news' ), 'feed-glasses', __( 'A dog resting with reading glasses on its nose', 'shepherd-universe' ) ),
+			array( __( 'Training', 'shepherd-universe' ), __( 'Calm, kind and practical guidance on behaviour, manners and building trust.', 'shepherd-universe' ), array( 'training', 'behaviour', 'puppies' ), 'course-recall', __( 'A Border Collie running across a lawn with a rope toy', 'shepherd-universe' ) ),
 		);
 		$cols = '';
-		foreach ( $pillars as list( $title, $intro, $slugs ) ) {
+		foreach ( $pillars as list( $title, $intro, $slugs, $photo, $photo_alt ) ) {
 			$slugs = array_values( array_filter( $slugs, static fn( $s ) => (bool) get_category_by_slug( $s ) ) );
 			$posts = $slugs ? self::posts( array( 'posts_per_page' => 3, 'category_name' => implode( ',', $slugs ) ) ) : array();
 			self::mark( $posts );
@@ -292,11 +294,14 @@ final class Shepherd_Universe_Editorial {
 					}
 					$body .= '</ul>';
 				}
+			} else {
+				// No stories in this pillar yet: a licensed photograph (docs/IMAGE_CREDITS.md) instead of an empty column.
+				$body .= '<span class="su-ed-media su-ed-media--45"><img src="' . self::theme_img( $photo ) . '" alt="' . esc_attr( $photo_alt ) . '" loading="lazy" decoding="async" width="900" height="600"></span>';
 			}
 			$cols .= '<section class="su-living__col"><h3 class="su-living__title">' . esc_html( $title ) . '</h3><p class="su-living__intro">' . esc_html( $intro ) . '</p>' . $body
-				. '<a class="su-ed-textlink" href="' . esc_url( $link ) . '">' . esc_html( sprintf( /* translators: %s pillar */ __( 'Explore %s', 'shepherd-universe' ), $title ) ) . '<span aria-hidden="true"> →</span></a></section>';
+				. '<a class="su-ed-textlink" href="' . esc_url( $link ) . '">' . esc_html( sprintf( /* translators: %s pillar */ __( 'Explore %s', 'shepherd-universe' ), strtolower( $title ) ) ) . '</a></section>';
 		}
-		return '<div class="su-living">' . self::head( __( 'Living With Dogs', 'shepherd-universe' ), esc_html__( 'Lifestyle, care and training', 'shepherd-universe' ) ) . '<div class="su-living__grid">' . $cols . '</div></div>';
+		return '<div class="su-living">' . self::head( __( 'Living with dogs', 'shepherd-universe' ), __( 'Lifestyle, care and training for the years you share.', 'shepherd-universe' ) ) . '<div class="su-living__grid">' . $cols . '</div></div>';
 	}
 
 	/* ------------------------------------------------------------------ 6. Community */
@@ -318,13 +323,13 @@ final class Shepherd_Universe_Editorial {
 			$demo   = get_post_meta( $d->ID, '_su_demo', true ) ? '<span class="su-ed-demo">' . esc_html__( 'Example profile', 'shepherd-universe' ) . '</span>' : '';
 			$strip .= '<li><a href="' . esc_url( get_permalink( $d ) ) . '"><span class="su-ed-media su-ed-media--45">' . self::img( $d, 'su-portrait', '(min-width: 1000px) 18vw, 45vw' ) . '</span><span class="su-community__name">' . esc_html( get_the_title( $d ) ) . '</span><span class="su-community__breed">' . esc_html( $breeds && ! is_wp_error( $breeds ) ? $breeds[0]->name : '' ) . '</span>' . $demo . '</a></li>';
 		}
-		$invite = '<div class="su-community__invite"><p class="su-ed-kicker">' . esc_html__( 'Community', 'shepherd-universe' ) . '</p><h2 class="su-ed-title">' . esc_html__( 'Your dog’s story belongs here.', 'shepherd-universe' ) . '</h2>'
+		$invite = '<div class="su-community__invite"><h2 class="su-ed-title">' . esc_html__( 'Your dog’s story belongs here.', 'shepherd-universe' ) . '</h2>'
 			. '<p class="su-community__text">' . esc_html__( 'Create a profile for your dog, share the moments that matter and meet people who understand. Every post is moderated with care.', 'shepherd-universe' ) . '</p>'
 			. '<p class="su-cover__links"><a class="su-ed-button su-ed-button--light" href="/community/join/">' . esc_html__( 'Share your dog’s story', 'shepherd-universe' ) . '</a><a class="su-ed-textlink" href="/community/">' . esc_html__( 'Visit the community', 'shepherd-universe' ) . '</a></p></div>';
 		if ( ! $strip ) {
 			return '<div class="su-community su-community--solo"><div class="su-community__photo su-ed-media su-ed-media--45"><img src="' . self::theme_img( 'join' ) . '" alt="" loading="lazy" decoding="async" width="900" height="1125"></div>' . $invite . '</div>';
 		}
-		return '<div class="su-community">' . $invite . '<div class="su-community__dogs"><h3 class="su-ed-subhead">' . esc_html__( 'Dogs of the Universe', 'shepherd-universe' ) . '</h3><ul class="su-community__strip" role="list">' . $strip . '</ul><a class="su-ed-textlink" href="/community/dogs/">' . esc_html__( 'Meet all the dogs', 'shepherd-universe' ) . '<span aria-hidden="true"> →</span></a></div></div>';
+		return '<div class="su-community">' . $invite . '<div class="su-community__dogs"><h3 class="su-ed-subhead">' . esc_html__( 'Dogs of the Universe', 'shepherd-universe' ) . '</h3><ul class="su-community__strip" role="list">' . $strip . '</ul><a class="su-ed-textlink" href="/community/dogs/">' . esc_html__( 'Meet all the dogs', 'shepherd-universe' ) . '</a></div></div>';
 	}
 }
 

@@ -13,8 +13,7 @@
 <div class="wp-block-group su-letter__inner">
 <!-- wp:group {"className":"su-letter__copy","layout":{"type":"default"}} -->
 <div class="wp-block-group su-letter__copy">
-<!-- wp:paragraph {"className":"su-ed-kicker"} --><p class="su-ed-kicker">The Newsletter</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":2,"className":"su-ed-title"} --><h2 class="wp-block-heading su-ed-title">Good stories, <em>delivered.</em></h2><!-- /wp:heading -->
+<!-- wp:heading {"level":2,"className":"su-ed-title"} --><h2 class="wp-block-heading su-ed-title">The Shepherd Universe letter</h2><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"su-letter__text"} --><p class="su-letter__text">Our favourite stories, useful guides and dogs worth meeting, in one considered letter. No spam, and you can unsubscribe at any time.</p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

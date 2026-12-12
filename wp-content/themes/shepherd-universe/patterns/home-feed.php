@@ -13,12 +13,11 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:group {"className":"su-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group su-section__head">
 <!-- wp:group {"className":"su-section__titles","layout":{"type":"flow"},"style":{"spacing":{"blockGap":"0.75rem"}}} -->
-<div class="wp-block-group su-section__titles"><!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Latest articles</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Fresh from the magazine</h2><!-- /wp:heading -->
+<div class="wp-block-group su-section__titles"><!-- wp:heading {"level":2} --><h2 class="wp-block-heading">Fresh from the magazine</h2><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"su-section__intro"} --><p class="su-section__intro">New stories, guides and news from across the Shepherd Universe magazine.</p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/magazine/">All stories <span aria-hidden="true">→</span></a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"su-more-link"} --><p class="su-more-link"><a href="/magazine/">All stories</a></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:query {"queryId":32,"query":{"perPage":6,"pages":1,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":"exclude"},"align":"wide"} -->

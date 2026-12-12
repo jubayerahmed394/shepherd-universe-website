@@ -11,7 +11,6 @@
 <section class="wp-block-group su-section su-partners has-cream-color has-text-color has-navy-soft-background-color has-background" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
 <!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|70"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"55%"} --><div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%">
-<!-- wp:paragraph {"className":"is-style-eyebrow","textColor":"gold"} --><p class="is-style-eyebrow has-gold-color has-text-color">Brand Partnerships</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":2,"textColor":"white"} --><h2 class="wp-block-heading has-white-color has-text-color">Build something dog lovers will genuinely value.</h2><!-- /wp:heading -->
 <!-- wp:paragraph {"fontSize":"md"} --><p class="has-md-font-size">We work with pet brands on sponsored stories, product campaigns, community content and affiliate partnerships — always clearly labelled, and always with our readers’ trust first.</p><!-- /wp:paragraph -->
 </div><!-- /wp:column -->

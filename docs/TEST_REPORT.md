@@ -19,6 +19,9 @@ Only results from tests that were actually executed are recorded here.
 | 2026-12-11 | 0.6.0 | PHP checks (+ 6 editorial blocks registered, newsletter block/module/handler/exporter/eraser, form protections, private subscriber type, one h1, empty-band removal) | 205 | 205 | 0 |
 | 2026-12-11 | 0.6.0 + author photos | Browser suite (full run after replacing Gravatar) | 535 | 535 | 0 |
 | 2026-12-11 | 0.6.0 + author photos | PHP checks (+ 11 avatar checks: monogram fallback, guest emails and comments, Media Library photo, sizes, deleted/non-image fallback, save nonce, non-image rejected, member cannot set another user's photo; Rank Math profile box off) | 217 | 217 | 0 |
+| 2026-12-12 | 0.6.0 pass 2 | Browser suite (full run after de-templating) | 535 | 535 | 0 |
+| 2026-12-12 | 0.6.0 pass 2 | PHP checks (+ 8: no eyebrows, arrows, middle dots, decorative numbering or italic accents on the homepage; photo in every Living pillar; no all-caps CSS; Films moment gated by support and reduced motion) | 225 | 225 | 0 |
+| 2026-12-12 | 0.6.0 pass 2 | Computed colour-contrast scan (/, /magazine/, an article, /shop/, /films/) and horizontal-overflow check at 1440/834/390 | 5 pages, 3 widths | ✅ | 0 |
 | 2026-12-11 | 3 | Static preview export check (`static-test`: 11 pages, links, console, menu drawer) | 1 run | ✅ | – |
 
 **Environment:** local cloud container, WordPress 7.2, PHP 8.3.6, MariaDB 10.11.14, PHP built-in server on `localhost:8080`, local seed applied (design preview on, except where a test switches it off).

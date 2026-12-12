@@ -11,8 +11,7 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:html -->
 <section class="su-split-hero">
 	<div class="su-split-hero__text">
-		<p class="is-style-eyebrow">Dog Community</p>
-		<h1 class="su-split-hero__title">Where every dog <em class="su-serif-accent">belongs.</em></h1>
+		<h1 class="su-split-hero__title">Where every dog belongs.</h1>
 		<p class="is-style-standfirst su-split-hero__standfirst">Create a profile for every dog in your life, share their stories, join groups for your breed and city, and learn from owners who have been there. Moderated with care, with privacy you control.</p>
 		<div class="su-split-hero__actions"><a class="su-btn su-btn--accent" href="/community/join/">Join the community</a><a class="su-btn su-btn--ghost" href="/community/dogs/">Browse dog profiles</a></div>
 		
@@ -26,7 +25,7 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <p class="su-prototype-note"><strong>Interface prototype.</strong> The feed, groups and discussions below show the planned design with example content. Dog profiles are real WordPress profiles (demo data). Posting, likes and groups arrive with member accounts in Phase 5.</p>
 <!-- /wp:html -->
 <!-- wp:html -->
-<div class="su-section__head" id="feed"><div class="su-section__titles"><p class="is-style-eyebrow">Community Feed</p><h2>What the pack is sharing</h2></div></div>
+<div class="su-section__head" id="feed"><div class="su-section__titles"><h2>What the pack is sharing</h2></div></div>
 <!-- /wp:html -->
 <!-- wp:html -->
 <div class="su-community-layout">
@@ -64,18 +63,18 @@ $su_img = static fn( string $n ): string => esc_url( get_theme_file_uri( 'assets
 <!-- wp:group {"tagName":"section","className":"su-section su-dogs-band","backgroundColor":"cream","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
 <section class="wp-block-group su-section su-dogs-band has-cream-background-color has-background" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
 <!-- wp:html -->
-<div class="su-section__head"><div class="su-section__titles"><p class="is-style-eyebrow">My Dog profiles</p><h2>Meet the dogs</h2><p class="su-section__intro">Each member can create profiles for all of their dogs, with breed, age, personality and photos, and choose whether each profile is public, members-only or private.</p></div></div>
+<div class="su-section__head"><div class="su-section__titles"><h2>Meet the dogs</h2><p class="su-section__intro">Each member can create profiles for all of their dogs, with breed, age, personality and photos, and choose whether each profile is public, members-only or private.</p></div></div>
 <!-- /wp:html -->
 <!-- wp:shepherd/dog-grid {"count":8} /-->
 <!-- wp:html -->
-<p class="su-more-link"><a href="/community/dogs/">All dog profiles <span aria-hidden="true">→</span></a></p>
+<p class="su-more-link"><a href="/community/dogs/">All dog profiles</a></p>
 <!-- /wp:html -->
 </section>
 <!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"su-section su-stories-band","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"}}},"layout":{"type":"constrained","contentSize":"1320px"}} -->
 <section class="wp-block-group su-section su-stories-band" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
 <!-- wp:html -->
-<div class="su-section__head" id="stories"><div class="su-section__titles"><p class="is-style-eyebrow">Member Stories</p><h2>Every dog has a story. Share yours.</h2><p class="su-section__intro">From rescue journeys to everyday joy, member stories are moderated and shared with consent.</p></div></div>
+<div class="su-section__head" id="stories"><div class="su-section__titles"><h2>Every dog has a story. Share yours.</h2><p class="su-section__intro">From rescue journeys to everyday joy, member stories are moderated and shared with consent.</p></div></div>
 <!-- /wp:html -->
 <!-- wp:html -->
 <div class="su-stories su-stories--row"><article class="su-story su-story--light"><img src="<?php echo $su_img( 'story-hug' ); ?>" alt="" loading="lazy" decoding="async" width="900" height="600"><div class="su-story__body"><p class="su-story__quote">“We thought we were rescuing her. Turns out she rescued us.”</p><p class="su-story__who"><span class="su-badge">Example</span> Member story layout</p></div></article><article class="su-story su-story--light"><img src="<?php echo $su_img( 'story-arms' ); ?>" alt="" loading="lazy" decoding="async" width="900" height="600"><div class="su-story__body"><p class="su-story__quote">“His first night home, he fell asleep in my arms and I didn’t move for an hour.”</p><p class="su-story__who"><span class="su-badge">Example</span> Member story layout</p></div></article><article class="su-story su-story--light"><img src="<?php echo $su_img( 'story-car' ); ?>" alt="" loading="lazy" decoding="async" width="900" height="600"><div class="su-story__body"><p class="su-story__quote">“Every road trip is better with a co-pilot who loves the wind.”</p><p class="su-story__who"><span class="su-badge">Example</span> Member story layout</p></div></article></div><div class="su-center"><a class="su-btn su-btn--accent" href="/community/join/">Share your dog’s story</a></div>

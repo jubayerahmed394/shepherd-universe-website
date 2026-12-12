@@ -194,9 +194,8 @@ final class Blocks {
 		}
 		$image = (int) get_term_meta( $term->term_id, 'su_image', true );
 		return sprintf(
-			'<section class="su-breed-hero">%1$s<div class="su-breed-hero__inner"><p class="is-style-eyebrow">%2$s</p><h1 class="su-breed-hero__title">%3$s</h1><p class="su-breed-hero__tagline">%4$s</p><div class="su-breed-hero__desc">%5$s</div></div></section>',
+			'<section class="su-breed-hero">%1$s<div class="su-breed-hero__inner"><h1 class="su-breed-hero__title">%2$s</h1><p class="su-breed-hero__tagline">%3$s</p><div class="su-breed-hero__desc">%4$s</div></div></section>',
 			$image ? '<div class="su-breed-hero__media">' . self::img( $image, 'full', '', true ) . '</div>' : '',
-			esc_html__( 'Breed Universe', 'shepherd-core' ),
 			esc_html( $term->name ),
 			esc_html( (string) get_term_meta( $term->term_id, 'su_tagline', true ) ),
 			wp_kses_post( wpautop( $term->description ) )
@@ -308,7 +307,7 @@ final class Blocks {
 				esc_url( get_permalink( $dog ) ),
 				self::img( (int) get_post_thumbnail_id( $dog ), 'su-portrait' ),
 				esc_html( get_the_title( $dog ) ),
-				esc_html( implode( ' · ', array_filter( array( $breeds && ! is_wp_error( $breeds ) ? $breeds[0]->name : '', Dogs::age_label( $dog->ID ) ) ) ) )
+				esc_html( implode( ', ', array_filter( array( $breeds && ! is_wp_error( $breeds ) ? $breeds[0]->name : '', Dogs::age_label( $dog->ID ) ) ) ) )
 			);
 		}
 		return '<ul class="su-dog-grid" role="list">' . $out . '</ul>';

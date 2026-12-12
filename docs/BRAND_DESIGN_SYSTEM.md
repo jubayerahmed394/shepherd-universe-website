@@ -10,7 +10,7 @@ Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshippin
 > | `charcoal` | #2A2C2A | Raised dark surfaces |
 > | `cream`, `warm` | #F3EFE6 | Ivory: page and light bands |
 > | `white` | #FFFFFF | White bands |
-> | `gold` | #B8A47A | Muted gold: accents, rules, kickers **on dark only** (7.3:1 on charcoal) |
+> | `gold` | #B8A47A | Muted gold: accents and category labels **on dark only** (7.3:1 on charcoal) |
 > | `gold-ink` | #6B5B33 | Gold-toned text on light (5.8:1 on ivory, 6.6:1 on white) |
 > | `slate-dark` | #5A5A55 | Stone: metadata on light (6.0:1 on ivory) |
 > | `slate` | #9C9A92 | Metadata on dark (6.3:1 on charcoal) |
@@ -18,7 +18,9 @@ Premium editorial dog-media brand. Calm, confident, photo-led. Not a dropshippin
 >
 > Gold on ivory is 2.1:1, so it is **never** used for text on light surfaces. Focus rings: charcoal on light, gold on dark bands.
 >
-> **Type:** Cormorant Garamond 500/600 (roman and italic) for headlines, deks and pull quotes; DM Sans (variable) for body, navigation and labels. Both are self-hosted under SIL OFL 1.1. Labels are uppercase DM Sans with 0.12–0.16em tracking. Buttons are square (radius 0).
+> **Type:** Cormorant Garamond 500/600 (roman and italic) for headlines, deks and pull quotes; DM Sans (variable) for body, navigation and labels. Both are self-hosted under SIL OFL 1.1. Labels, navigation and buttons are sentence-case DM Sans with no added tracking: no all-caps anywhere. Buttons are square (radius 0).
+>
+> **Not used (pass 2, see `REDESIGN_EDITORIAL_2026.md` §10):** eyebrow labels above headings (the heading names the section itself), one italic accent word in a headline, "→" on links, middle-dot meta strings, 01/02 numbering on lists that are not sequences, a coloured bar down one side of a box, hover zoom or lift on cards, and decorative rules between sections.
 >
 > **Layout:** alternating light and dark full-width bands, never an all-dark page. Asymmetric splits (7/5, offset columns, lead + stack + numbered list) instead of uniform card grids. Media ratios are fixed: 3:2 editorial, 4:5 portrait, 21:9 film feature, 16:9 film cards.
 >
@@ -89,13 +91,13 @@ Line height: body 1.65, headings 1.15. Measure: articles max 68ch.
 |---|---|
 | Buttons | Primary: navy bg / white text. Accent: gold bg / navy text. Ghost: 1px navy border. Min 44×44px target. Visible 3px focus ring |
 | Global header | Logo wordmark, 8-item nav, search, account. Collapses to an accessible drawer < 900px (`aria-expanded`, focus trap, Esc closes) |
-| Footer | Navy; 4 columns (divisions, about, legal, newsletter); tagline in gold small caps |
-| Article card | 3:2 image, category eyebrow (gold, uppercase, small), title, standfirst, author · date · reading time |
+| Footer | Charcoal; serif wordmark, 4 columns (Read, Explore, Company, Legal), affiliate note |
+| Article card | 3:2 image, category name (gold-ink, sentence case, small), title, standfirst, then author, date and reading time spaced apart (no separators) |
 | Product card | 1:1 image on cream, retailer name, title, "View at {Retailer}" link + affiliate marker. No fake ratings or prices that can go stale (price shown only with "checked on" date or omitted) |
 | Directory card | Image, name, category, city/country, status badge: "Listed" or "Verified" (only if actually verified by staff) |
 | Dog card | Portrait 4:5 photo, name, breed, owner. Respects visibility |
 | Course card | Image, level, lessons count, instructor |
-| Disclosure notice | Cream box with gold left rule. Used for affiliate/sponsored |
+| Disclosure notice | Cream box with a quiet full hairline outline. Used for affiliate/sponsored |
 
 ## 4a. Implementation map (Phase 2)
 
@@ -112,7 +114,7 @@ Line height: body 1.65, headings 1.15. Measure: articles max 68ch.
 
 ## 5. Motion
 
-Only opacity/transform, 150–250ms, ease-out. Image fade-in on load, subtle card lift on hover. All disabled under `prefers-reduced-motion`.
+One authored moment per page, nothing else moves. On the homepage, the featured film still opens from the text column to the screen edges as it scrolls into view (CSS scroll-driven animation, no script). It runs only where `animation-timeline: view()` is supported **and** the reader has not asked for reduced motion; otherwise the still sits full width. No section fade-ins, no card hover lift or image zoom: hover is shown by underlining the headline link. Buttons may change colour on hover (200ms).
 
 ## 6. Photography direction
 

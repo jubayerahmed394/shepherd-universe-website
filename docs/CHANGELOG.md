@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-12: Editorial pass 2, de-templating (theme 0.6.0), awaiting owner review
+Not deployed. Maintenance mode and WooCommerce "coming soon" stay on; auto-deploy stays off.
+### Changed
+- Removed generated-template tells across the theme and the plugin's front-end output: eyebrow labels above headings, all-caps labels/nav/buttons, "→" on links, middle-dot meta, decorative 01/02 numbering, italic accent words in headlines, gold side bars, decorative section rules, and hover zoom or lift on cards. Details and reasoning: `REDESIGN_EDITORIAL_2026.md` §10.
+- Section headings now name their section and carry a short plain dek.
+- Living with dogs shows a CC0 photograph in each pillar until it has stories.
+- The featured film block requests the full-size still (`sizes="100vw"`).
+### Added
+- One designed moment: in Shepherd Universe Films the featured still opens from the text column to the screen edges as it scrolls in (CSS only; skipped with reduced motion or without browser support).
+- 8 PHP checks guarding the above.
+### Deploy note
+- Clear the theme pattern cache after deploying (patterns changed).
+
 ## 2026-12-11: Premium Editorial Magazine redesign (theme 0.6.0, shepherd-core 0.6.0), awaiting owner review
 Not deployed. Production is unchanged: maintenance mode and WooCommerce "coming soon" stay on, and auto-deploy stays off.
 ### Changed

@@ -266,6 +266,16 @@ $check( 'subscriber post type is not public', ! get_post_type_object( 'su_subscr
 $home = do_blocks( file_get_contents( get_theme_file_path( 'templates/front-page.html' ) ) );
 $check( 'editorial homepage renders exactly one h1', 1 === substr_count( $home, '<h1' ) );
 $check( 'editorial homepage does not repeat a story link in two lead slots', 1 === substr_count( $home, 'class="su-longread"' ) );
+$home_main = preg_replace( '/<footer.*$/s', '', $home );
+$check( 'homepage has no eyebrow labels above headings', ! str_contains( $home_main, 'su-ed-kicker' ) && ! str_contains( $home_main, 'is-style-eyebrow' ) );
+$check( 'homepage has no arrow glyphs on links', ! str_contains( $home_main, '→' ) );
+$check( 'homepage has no middle-dot meta strings', ! str_contains( $home_main, ' · ' ) );
+$check( 'homepage has no decorative 01/02 numbering', ! str_contains( $home_main, 'su-latest__num' ) );
+$check( 'homepage headings carry no single-word italic accent', ! preg_match( '/<h[12][^>]*>[^<]*<em/', $home_main ) );
+$check( 'Living with dogs shows a licensed photo in every pillar', 3 <= substr_count( preg_match( '/class="su-living".*?(?=class="[^"]*su-community)/s', $home_main, $su_m ) ? $su_m[0] : '', '<img' ) );
+$css = file_get_contents( get_theme_file_path( 'assets/css/editorial.css' ) ) . file_get_contents( get_theme_file_path( 'assets/css/theme.css' ) );
+$check( 'theme CSS sets no all-caps labels', ! str_contains( $css, 'text-transform: uppercase' ) && ! str_contains( (string) file_get_contents( get_theme_file_path( 'theme.json' ) ), '"uppercase"' ) );
+$check( 'Films moment runs only without reduced motion and where supported', (bool) preg_match( '/@supports \(animation-timeline: view\(\)\)\s*\{\s*@media \(prefers-reduced-motion: no-preference\)/', $css ) );
 $check( 'empty editorial band renders nothing', '' === Shepherd_Universe_Editorial::drop_empty_band( '<section class="wp-block-group su-band"><div></div></section>', array( 'attrs' => array( 'className' => 'su-band' ) ) ) );
 
 // ---------- Local author photos (no Gravatar) ----------
