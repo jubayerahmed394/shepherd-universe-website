@@ -20,7 +20,7 @@ The owner asked for a high-energy, story-first media feed in the spirit of large
 ## 2. What was built
 
 - `client-preview/index.html`, `assets/app.js` (hash router and renderers), `assets/styles.css`, `content.js`, `media/` (58 WebP files: 1600px and 720px per photo), `media/credits.json`.
-- **Home:** lead story with Editors' picks; the Shepherd feed with topic pills (All Stories, Puppy & Land Shark, Loyal & Emotional, Training & Brain Games, Health & Care, Gear That Works); Films band (all marked "In production"); Care & Training Guides; Community Dogs (all marked "Example profile"); Gear That Works; Join the Pack; compact footer.
+- **Home:** lead story with Editors' picks; the Shepherd feed with topic pills (All Stories, Puppy & Land Shark, Loyalty & Love, Training & Brain Games, Health & Care, Gear That Works); Films band (all marked "Coming soon"); Care & Training Guides; Community Dogs (all marked "Example profile"); Gear That Works; Join the Pack; compact footer.
 - **Reader view** for stories and guides: breadcrumb, headline, dek, byline, read time, hero photo, body blocks (numbered steps only for real sequences, "Good to know" and "When to call your vet" notes, in-story photos), a related gear note, a health disclaimer and "Keep reading".
 - **Content:** 14 stories and 6 guides in US English about real German Shepherd behaviour and care: the velcro dog, the land-shark phase, ear timelines, vocal "talking", coat blowing, brain games, the 3-3-3 rescue rule of thumb, herding, heat safety, chew safety, hip health, harnesses, jobs for bored dogs, the first night home, bloat (GDV) warning signs, crate training, loose-leash walking, recall, double-coat grooming and the first week. Claims are general and hedged, with no statistics, and health pieces point to a vet.
 
@@ -47,3 +47,7 @@ The owner asked for a high-energy, story-first media feed in the spirit of large
 - **Gear & Guides.** Each gear note now runs: the problem, why it helps, what to look for, and the guide or story that shows how.
 - **Copy.** Three guide headlines rewritten for cadence: "Crate Training Without the Tears (Theirs or Yours)", "Loose-Leash Walking: How to End the Sled-Dog Drag", and "Your Shepherd Puppy's First Week: The Five Things That Matter".
 - **Checks run.** 14 routes at 1440, 834 and 390px passed (one h1, no broken images, no overflow, no dead links, no console errors). 28 interaction assertions passed (filter and reset, save and persistence, the saved empty state, copy to clipboard and its feedback, next and wrap, related gear, the gear flow, checklist persistence and reset, the strip form and dismiss, srcset). axe found 0 WCAG A/AA violations across 11 views at 2 widths.
+
+## 6. Pre-publish review
+
+See `docs/PREPUBLISH_REVIEW.md` for the US audience audit, the launch checklist and the copy revisions.

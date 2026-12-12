@@ -33,16 +33,28 @@ window.SU_CONTENT = {
     promise: 'Stories, guides and gear notes for people who share their life with a German Shepherd.',
     nav: [
       { label: 'Stories', href: '#/stories' },
-      { label: 'Films', href: '#/films' },
       { label: 'Guides', href: '#/guides' },
-      { label: 'Community', href: '#/community' },
       { label: 'Gear', href: '#/gear' },
+      { label: 'Community', href: '#/community' },
+      { label: 'Checklist', href: '#/checklist' },
       { label: 'Saved', href: '#/saved' }
     ],
     joinLabel: 'Join the Pack',
+    /* Public address of the live site, used for share text and page metadata. */
+    url: 'https://shepherduniverse.com',
+    /* The date these articles were last checked. An article can override it with its own "updated". */
+    updated: '2026-12-12',
+    /* Turn whole sections off for launch without deleting their content. */
+    sections: { films: true, community: true },
+    /* Email forms. mode 'demo' validates and sends nothing (this preview).
+       mode 'post' submits to an email service's hosted form URL (Mailchimp,
+       Kit, Buttondown and similar): set the action URLs and the name the
+       service expects for the email field. On the WordPress site, use the
+       built-in Shepherd Core form instead. */
+    forms: { mode: 'demo', newsletterAction: '', checklistAction: '', emailField: 'email', successNote: 'Check your inbox to confirm your email. No confirmation, no emails.' },
     newsletter: {
       title: 'Join the Pack',
-      text: 'One email a week: the best Shepherd stories, a training idea you can try in ten minutes, and the gear notes we wish we had on day one.',
+      text: 'One email a week: the best Shepherd stories, a training idea you can try in ten minutes, and the gear notes we wish we’d had on day one. No spam, unsubscribe anytime.',
       consent: 'Yes, email me the Shepherd Universe newsletter. I can unsubscribe at any time.',
       button: 'Join the Pack',
       previewNote: 'This is a design preview, so nothing was sent or stored. On the live site this form adds you to the list.'
@@ -53,9 +65,11 @@ window.SU_CONTENT = {
       links: [
         { label: 'Stories', href: '#/stories' },
         { label: 'Care & Training Guides', href: '#/guides' },
-        { label: 'Films', href: '#/films' },
+        { label: 'Films (coming soon)', href: '#/films' },
         { label: 'Community Dogs', href: '#/community' },
         { label: 'Gear & Guides', href: '#/gear' },
+        { label: 'About & standards', href: '#/about' },
+        { label: 'Privacy', href: '#/privacy' },
         { label: 'Photo credits', href: '#/credits' }
       ],
       legal: '© Shepherd Universe. ShepherdUniverse.com'
@@ -71,7 +85,32 @@ window.SU_CONTENT = {
       filterEmpty: 'Nothing in this topic yet, but we’re on it.', showAll: 'Show all stories',
       savedTitle: 'Your saved stories', savedDek: 'Saved on this device only. Nothing is sent anywhere.',
       savedEmpty: 'Nothing saved yet. Tap the bookmark on any story or guide and it will wait for you here.',
-      clearSaved: 'Clear saved stories', browse: 'Browse all stories'
+      clearSaved: 'Clear saved stories', browse: 'Browse all stories',
+      copiedLocal: 'Link copied. It will work for others once the site is hosted.',
+      byline: 'By the Shepherd Universe editors', updated: 'Updated', reviewed: 'Reviewed by',
+      print: 'Print the checklist', intro: 'New here? Start with the', introLink: 'Starter Checklist'
+    },
+    /* About & editorial standards (#/about). Keep every line true. */
+    about: {
+      title: 'About Shepherd Universe',
+      dek: 'An independent magazine for people who share their life with a German Shepherd. Made in the US, for US owners first.',
+      sections: [
+        { h: 'What we do', text: 'We publish stories about life with German Shepherds, practical care and training guides, and honest notes on the gear that holds up. Everything here is about one breed, because Shepherds deserve their own place.' },
+        { h: 'How we write', text: 'Our editors write every story and guide. We stick to well-established advice, avoid hype, and say plainly when something depends on your dog. When we update an article, we change the date at the top.' },
+        { h: 'Health information', text: 'Health and care articles are general information, not veterinary advice. Each one tells you when to call your vet. If a licensed veterinarian reviews an article, we name them on the page.' },
+        { h: 'Gear and money', text: 'We don’t sell products, take paid placements or use affiliate links. No brand pays to be mentioned. If that ever changes, we will label it clearly on every page it affects.' },
+        { h: 'Photos', text: 'Our photos are German Shepherds, always. Where we use public-domain photography we credit the source on our Photo credits page.' }
+      ]
+    },
+    /* Privacy notes for this preview (#/privacy). The live site links its full privacy policy instead. */
+    privacy: {
+      title: 'Privacy',
+      dek: 'What this preview keeps, in plain English.',
+      sections: [
+        { h: 'Saved stories and checklist ticks', text: 'They are stored in your browser (localStorage) on this device only. We can’t see them, and clearing your browser data removes them.' },
+        { h: 'Email forms', text: 'In this preview the forms check what you type but send nothing and store nothing. On the live site, signing up asks for your consent, sends a confirmation email first, and every email has an unsubscribe link.' },
+        { h: 'Cookies and analytics', text: 'This preview sets no cookies and runs no analytics or ads.' }
+      ]
     },
     /* The US Shepherd Pack Starter Checklist: a slim strip on the home page and
        in the reader, plus its own page (#/checklist) with tick boxes saved on
@@ -131,10 +170,10 @@ window.SU_CONTENT = {
     longcoatBeach:   { file: 'gsd-longcoat-beach',   alt: 'A long-coated German Shepherd at the beach', pos: '55% 40%' },
     lyingGrass:      { file: 'gsd-lying-in-grass',   alt: 'A German Shepherd lying in tall grass, looking at the camera', pos: '50% 40%' },
     longcoatSnow:    { file: 'gsd-longcoat-snow',    alt: 'A long-coated German Shepherd lying in snow with snow on its nose', pos: '35% 45%' },
-    earsUp:          { file: 'gsd-ears-up-portrait', alt: 'A German Shepherd with tall upright ears on a lawn', pos: '50% 30%' },
+    earsUp:          { file: 'gsd-ears-up-portrait', alt: 'A German Shepherd with tall upright ears on a lawn', pos: '50% 12%' },
     workingStadium:  { file: 'gsd-working-stadium',  alt: 'A working German Shepherd standing beside its handler on a sports field', pos: '45% 55%' },
     workingHandler:  { file: 'gsd-working-handler',  alt: 'A working German Shepherd on a leash beside its handler', pos: '50% 50%' },
-    sitLeash:        { file: 'gsd-sit-on-leash',     alt: 'A German Shepherd sitting calmly on a leash', pos: '50% 40%' },
+    sitLeash:        { file: 'gsd-sit-on-leash',     alt: 'A German Shepherd sitting calmly on a leash', pos: '50% 20%' },
     profileField:    { file: 'gsd-profile-field',    alt: 'A German Shepherd in profile against a dry field', pos: '70% 45%' },
     sableAutumn:     { file: 'gsd-sable-autumn',     alt: 'A sable German Shepherd with its tongue out in autumn light', pos: '60% 40%' },
     bench:           { file: 'gsd-sitting-bench',    alt: 'A German Shepherd sitting on a stone bench in a garden', pos: '50% 45%' },
@@ -144,12 +183,12 @@ window.SU_CONTENT = {
     bedStretch:      { file: 'gsd-bed-stretch',      alt: 'A German Shepherd stretched out across a dog bed', pos: '50% 50%' },
     trailSit:        { file: 'gsd-trail-sit',        alt: 'A German Shepherd sitting on a forest trail', pos: '40% 45%' },
     gardenSit:       { file: 'gsd-garden-sit',       alt: 'A German Shepherd sitting beside a garden path', pos: '50% 40%' },
-    face:            { file: 'gsd-face-closeup',     alt: 'A close-up of a German Shepherd face', pos: '50% 40%' }
+    face:            { file: 'gsd-face-closeup',     alt: 'A close-up of a German Shepherd face', pos: '50% 28%' }
   },
 
   categories: [
     { id: 'puppy',    label: 'Puppy & Land Shark',     blurb: 'Needle teeth, floppy ears and the wildest few months of your life.' },
-    { id: 'loyal',    label: 'Loyal & Emotional',      blurb: 'The velcro dog, the talker, the shadow at your heels.' },
+    { id: 'loyal',    label: 'Loyalty & Love',           blurb: 'The velcro dog, the talker, the shadow at your heels.' },
     { id: 'training', label: 'Training & Brain Games', blurb: 'Busy brains need jobs. Here are good ones.' },
     { id: 'care',     label: 'Health & Care',          blurb: 'Coats, hips, heat and the things worth knowing early.' },
     { id: 'gear',     label: 'Gear That Works',        blurb: 'What actually survives a Shepherd, and what to look for.' }
@@ -358,7 +397,7 @@ window.SU_CONTENT = {
     {
       slug: 'german-shepherd-hip-health',
       category: 'care', image: 'profileField',
-      title: 'Hip Health 101: What Every Shepherd Owner Should Know',
+      title: 'Hip Dysplasia in German Shepherds: What to Watch For and What Helps',
       dek: 'Hips and elbows are a known concern in the breed. A few smart habits make a real difference.',
       body: [
         'Hip and elbow dysplasia are well-known health concerns in German Shepherds. It is worth knowing the basics whether you are bringing home a puppy or loving a senior.',
@@ -441,7 +480,7 @@ window.SU_CONTENT = {
     {
       slug: 'bloat-gdv-warning-signs',
       category: 'care', featured: true, image: 'face',
-      title: 'Bloat (GDV): The Emergency Every Shepherd Owner Should Know',
+      title: 'Bloat in German Shepherds: The Warning Signs That Mean Go to the ER Vet Now',
       dek: 'Large, deep-chested dogs are at higher risk. Knowing the signs can save your dog’s life.',
       body: [
         'Gastric dilatation-volvulus (GDV), often called bloat, happens when the stomach fills with gas and can twist. It is a life-threatening emergency. Large, deep-chested breeds like German Shepherds are among the dogs at higher risk.',
@@ -540,10 +579,10 @@ window.SU_CONTENT = {
   ],
 
   films: [
-    { title: 'Born to Work: A Day With Search-and-Rescue Shepherds', dek: 'A planned short documentary about how search-and-rescue teams train and care for their German Shepherds.', image: 'workingHandler', status: 'In production' },
-    { title: 'The Land-Shark Weeks: A Puppy Diary', dek: 'A planned film following a Shepherd puppy’s first months at home.', image: 'puppyTrio', status: 'In production' },
-    { title: 'Second Chances: A Rescue Journey', dek: 'A planned film about a rescue Shepherd settling into a new family.', image: 'garland', status: 'In production' },
-    { title: 'Why We Love Shepherds', dek: 'A planned short about loyalty, adventure and life with the breed.', image: 'dandelions', status: 'In production' }
+    { title: 'Born to Work: A Day With Search-and-Rescue Shepherds', dek: 'A planned short documentary about how search-and-rescue teams train and care for their German Shepherds.', image: 'workingHandler', status: 'Coming soon' },
+    { title: 'The Land-Shark Weeks: A Puppy Diary', dek: 'A planned film following a Shepherd puppy’s first months at home.', image: 'puppyTrio', status: 'Coming soon' },
+    { title: 'Second Chances: A Rescue Journey', dek: 'A planned film about a rescue Shepherd settling into a new family.', image: 'garland', status: 'Coming soon' },
+    { title: 'Why We Love Shepherds', dek: 'A planned short about loyalty, adventure and life with the breed.', image: 'dandelions', status: 'Coming soon' }
   ],
 
   /* Example profiles only. Replace with real members (with their permission). */

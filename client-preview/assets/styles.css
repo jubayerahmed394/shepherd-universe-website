@@ -428,3 +428,33 @@ main:focus, h1:focus { outline: none; }
 .su-figure img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
 /* Gear page: playbooks flow straight into the gear notes. */
 .su-page + .su-gear { padding-top: 0; }
+
+/* =====================================================================
+   Pre-publish pass: intro line, prose pages, honeypot, print
+   ===================================================================== */
+.su-intro { padding-top: clamp(1rem, 2.5vw, 1.5rem); }
+.su-intro p { font-size: 1.0625rem; color: var(--ink-2); }
+.su-intro strong { color: var(--ink); font-weight: 700; }
+.su-intro a { font-weight: 700; color: var(--ink); text-underline-offset: 0.2em; }
+.su-intro + .su-top { padding-top: clamp(1rem, 2.5vw, 1.75rem); }
+.su-article__meta a { text-underline-offset: 0.2em; }
+.su-prose h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; }
+.su-prose p { font-size: 1.125rem; max-width: 42rem; }
+.su-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.su-progress .su-linkbtn + .su-linkbtn { margin-left: 0.5rem; }
+
+@media print {
+  .su-preview-bar, .su-header, .su-footer, .su-skip, .su-join, .su-strip, .su-checklist__mail, .su-progress__bar, .su-linkbtn, .su-check__link, .su-actions, .su-article__end { display: none !important; }
+  body { font-size: 11pt; color: #000; }
+  .su-page { padding: 0; }
+  .su-page__title { font-size: 22pt; }
+  .su-check { padding: 0.35rem 0; break-inside: avoid; }
+  .su-check-group { break-inside: avoid; margin-top: 1rem; }
+  .su-check input { accent-color: #000; }
+}
+/* Heroes from smaller or portrait photos stay at reading width. */
+.su-article__hero--narrow, .su-article__hero--portrait { max-width: calc(800px + 2 * var(--gutter)); }
+.su-article__hero--narrow img { aspect-ratio: 3 / 2; }
+.su-article__hero--portrait img { aspect-ratio: 4 / 3; }
+/* Narrow cards: the vet note drops to its own line without a divider. */
+.su-card--row .su-read__vet { display: block; margin: 0.15rem 0 0; padding: 0; border: 0; }

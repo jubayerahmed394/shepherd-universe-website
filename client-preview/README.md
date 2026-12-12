@@ -62,6 +62,17 @@ puppyTrio: { file: 'gsd-puppy-trio', alt: 'Three German Shepherd puppies sitting
 
 Tip: export photos as WebP (quality 75–80). Landscape 3:2 or 4:3 works best for cards; hero shots look best at 1600px or wider.
 
+## Going live: switches in `content.js`
+
+- **`site.forms`**: `mode: 'demo'` (default) sends nothing. For a static launch, set `mode: 'post'`, paste your email service's hosted form URL into `newsletterAction` (and `checklistAction`), and set `emailField` to the field name it expects (Mailchimp uses `EMAIL`). Turn on double opt-in in the service. Forms open the service's confirmation in a new tab and include a hidden spam trap.
+- **`site.sections`**: set `films: false` or `community: false` to hide a section that has no real content yet. Its home band, page and route disappear, and its content stays in the file.
+- **`site.updated`**, or `updated` on an article: the "Updated" date in the byline. Change it whenever you check or revise an article.
+- **`reviewedBy`** on an article (e.g. `'Jane Doe, DVM'`): shows "Reviewed by …" in the byline. Only add it after a real review.
+- **`site.about` and `site.privacy`**: the About & standards and Privacy pages. Keep every line true. On the live site, link the full privacy policy and terms of use.
+- In `index.html`, keep `noindex` while this is a preview, and set `og:image` to an absolute URL before sharing links.
+
+See `docs/PREPUBLISH_REVIEW.md` for the full launch checklist.
+
 ## Check and package
 
 ```bash
@@ -85,7 +96,7 @@ It also prints a **media audit**: files in `media/` that nothing uses (orphans),
 ## Honest-content rules this preview follows
 
 - No invented events, people, quotes, statistics, prices, ratings or reviews.
-- Community dogs are labelled **Example profile**; films are labelled **In production**.
+- Community dogs are labelled **Example profile**; films are labelled **Coming soon**.
 - Gear notes name product types, not brands, and nothing is for sale.
 - Health copy is general information and tells readers when to call a vet.
 - The Join the Pack and checklist forms validate input but send and store nothing, and say so. Saved stories and checklist ticks stay in the browser.

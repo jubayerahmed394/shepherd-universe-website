@@ -12,6 +12,8 @@
   'use strict';
   var C = window.SU_CONTENT;
   var U = C.site.ui;
+  var F = C.site.forms || { mode: 'demo' };
+  var SECTIONS = C.site.sections || {};
   var CREDITS = window.SU_CREDITS || [];
   var SIZES = window.SU_MEDIA_SIZES || {};
   var app = document.getElementById('app');
@@ -177,11 +179,16 @@
   }
 
   /* ---------- shared blocks ---------- */
+  /* Email form. Demo mode validates and sends nothing. Post mode submits to
+     the email service URL in site.forms (opens in a new tab so the reader stays here). */
   function signupForm(o) {
     var id = 'su-email-' + (++uid);
-    return '<form class="su-signup ' + o.cls + '" novalidate data-success="' + esc(o.success) + '" data-note="' + esc(o.note) + '">' +
+    var live = F.mode === 'post' && o.action;
+    return '<form class="su-signup ' + o.cls + '" novalidate data-success="' + esc(o.success) + '" data-note="' + esc(live ? F.successNote : o.note) + '"' +
+      (live ? ' method="post" action="' + esc(o.action) + '" target="_blank" data-live="1"' : '') + '>' +
       '<label class="su-visually-hidden" for="' + id + '">Email address</label>' +
-      '<div class="su-signup__row"><input id="' + id + '" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>' +
+      '<div class="su-hp" aria-hidden="true"><label for="' + id + '-hp">Leave this empty</label><input id="' + id + '-hp" name="su_hp" tabindex="-1" autocomplete="off"></div>' +
+      '<div class="su-signup__row"><input id="' + id + '" type="email" name="' + esc(F.emailField || 'email') + '" autocomplete="email" placeholder="you@example.com" maxlength="120" required>' +
       '<button type="submit">' + esc(o.button) + '</button></div>' +
       '<label class="su-signup__consent"><input type="checkbox" name="consent" required> <span>' + esc(o.consent) + '</span></label>' +
       '<p class="su-signup__msg" role="status" aria-live="polite"></p></form>';
@@ -192,7 +199,7 @@
     return '<section class="su-join" aria-labelledby="join-title" id="join">' +
       '<div class="su-join__media">' + img('hero', { decorative: true, sizes: '(min-width: 1000px) 50vw, 100vw' }) + '</div>' +
       '<div class="su-join__body"><h2 id="join-title" class="su-join__title">' + esc(n.title) + '</h2><p>' + esc(n.text) + '</p>' +
-      signupForm({ cls: 'su-join__form', button: n.button, consent: n.consent, success: 'Welcome to the Pack! ', note: n.previewNote }) +
+      signupForm({ cls: 'su-join__form', button: n.button, consent: n.consent, success: 'Welcome to the Pack! ', note: n.previewNote, action: F.newsletterAction }) +
       '</div></section>';
   }
 
@@ -202,7 +209,7 @@
     var k = C.site.checklist, id = 'strip-title-' + (++uid);
     return '<aside class="su-strip su-wrap" aria-labelledby="' + id + '"><div class="su-strip__inner">' +
       '<div class="su-strip__text"><h2 class="su-strip__title" id="' + id + '">' + esc(k.title) + '</h2><p>' + esc(k.strip) + ' <a href="#/checklist">' + esc(k.link) + '</a></p></div>' +
-      signupForm({ cls: 'su-strip__form', button: k.button, consent: k.consent, success: k.success, note: k.previewNote }) +
+      signupForm({ cls: 'su-strip__form', button: k.button, consent: k.consent, success: k.success, note: k.previewNote, action: F.checklistAction }) +
       '<button type="button" class="su-strip__close" data-hide-strip aria-label="' + esc(k.dismiss) + '"><span aria-hidden="true">×</span></button>' +
       '</div></aside>';
   }
@@ -248,6 +255,7 @@
     var guides = C.guides.filter(function (g) { return used.indexOf(g) < 0; }).slice(0, 4);
 
     return '<h1 class="su-visually-hidden">Shepherd Universe: stories, guides and gear for German Shepherd owners</h1>' +
+      '<div class="su-intro su-wrap"><p><strong>' + esc(C.site.promise) + '</strong> ' + esc(U.intro) + ' <a href="#/checklist">' + esc(U.introLink) + '</a>.</p></div>' +
       '<section class="su-top su-wrap" aria-label="Top stories">' + card(lead, 'lead') +
       '<div class="su-top__picks"><h2 class="su-top__label">Editors’ picks</h2>' + picks.map(function (a) { return card(a, 'row'); }).join('') + '</div></section>' +
       '<section class="su-feed su-wrap" aria-labelledby="feed-title">' +
@@ -255,11 +263,11 @@
       filterBar('') +
       '<div class="su-grid">' + feed.slice(0, 6).map(function (a) { return card(a); }).join('') + '</div></section>' +
       checklistStrip() +
-      filmsBand(4) +
+      (SECTIONS.films === false ? '' : filmsBand(4)) +
       '<section class="su-guides su-wrap" aria-labelledby="guides-title">' +
       sectionHead('Care & Training Guides', 'Step-by-step help for the moments every owner hits.', '#/guides', 'All guides', 'guides-title') +
       '<div class="su-grid su-grid--4">' + guides.map(function (a) { return card(a); }).join('') + '</div></section>' +
-      communityBand(false) +
+      (SECTIONS.community === false ? '' : communityBand(false)) +
       gearBand(true) +
       joinBand();
   }
@@ -328,6 +336,7 @@
       '<p class="su-page__dek">' + esc(k.dek) + '</p></header>' +
       '<div class="su-progress"><p class="su-progress__text" role="status" aria-live="polite" data-progress-text>' + progressText(done, all) + '</p>' +
       '<div class="su-progress__bar" aria-hidden="true"><span data-progress-bar style="width:' + pct(done, all) + '%"></span></div>' +
+      '<button type="button" class="su-linkbtn" data-print>' + esc(U.print) + '</button>' +
       '<button type="button" class="su-linkbtn" data-reset-checklist>Clear all ticks</button></div>' +
       k.groups.map(function (g) {
         return '<section class="su-check-group"><h2 class="su-check-group__title">' + esc(g.title) + '</h2><ul class="su-check-list" role="list">' + g.items.map(function (i) {
@@ -338,7 +347,7 @@
         }).join('') + '</ul></section>';
       }).join('') +
       '<div class="su-checklist__mail"><h2 class="su-strip__title">Want it in your inbox?</h2>' +
-      signupForm({ cls: 'su-strip__form', button: k.button, consent: k.consent, success: k.success, note: k.previewNote }) + '</div>' +
+      signupForm({ cls: 'su-strip__form', button: k.button, consent: k.consent, success: k.success, note: k.previewNote, action: F.checklistAction }) + '</div>' +
       '</section>';
   }
 
@@ -365,6 +374,14 @@
     return '';
   }
 
+  /* Full-width 16:9 hero only when the photo is wide enough (1400px+). Smaller or
+     portrait photos sit at reading width, so they are never stretched or cut to fur. */
+  function heroBlock(key) {
+    var d = SIZES[(C.media[key] || {}).file] || { w: 1600, h: 1067 };
+    var mode = d.h > d.w ? ' su-article__hero--portrait' : d.w < 1400 ? ' su-article__hero--narrow' : '';
+    return '<div class="su-article__hero' + mode + '">' + img(key, { sizes: mode ? '(min-width: 800px) 760px, 100vw' : '(min-width: 1200px) 1200px, 100vw', eager: true }) + '</div>';
+  }
+
   function actions(a) {
     return '<div class="su-actions" role="group" aria-label="Story actions">' + saveBtn(a, true) +
       (navigator.share ? '<button type="button" class="su-action" data-share>' + ICON_SHARE + '<span>' + esc(U.share) + '</span></button>' : '') +
@@ -382,12 +399,14 @@
     var related = allArticles().filter(function (x) { return x !== a && x !== next && x.category === a.category; })
       .concat(allArticles().filter(function (x) { return x !== a && x !== next && x.category !== a.category; })).slice(0, 3);
     var gear = gearFor(a);
-    document.title = a.title + ' | ' + C.site.name;
+    setMeta(a.title + ' | ' + C.site.name, a.dek);
     return '<article class="su-article">' +
       '<header class="su-article__head su-wrap"><p class="su-article__crumbs"><a href="' + (a.type === 'guide' ? '#/guides">Guides' : '#/stories">Stories') + '</a> <span aria-hidden="true">/</span> <a href="#/stories/' + esc(a.category) + '">' + esc(cat(a.category).label) + '</a></p>' +
       '<h1 class="su-article__title">' + esc(a.title) + '</h1><p class="su-article__dek">' + esc(a.dek) + '</p>' +
-      '<div class="su-article__bar"><p class="su-article__meta"><span>By the Shepherd Universe editors</span>' + meta(a) + '</p>' + actions(a) + '</div></header>' +
-      '<div class="su-article__hero">' + img(a.image, { sizes: '(min-width: 1200px) 1200px, 100vw', eager: true }) + '</div>' +
+      '<div class="su-article__bar"><p class="su-article__meta"><span><a href="#/about">' + esc(U.byline) + '</a></span>' +
+      (a.reviewedBy ? '<span>' + esc(U.reviewed) + ' ' + esc(a.reviewedBy) + '</span>' : '') +
+      '<span>' + esc(U.updated) + ' <time datetime="' + esc(a.updated || C.site.updated) + '">' + niceDate(a.updated || C.site.updated) + '</time></span>' + meta(a) + '</p>' + actions(a) + '</div></header>' +
+      heroBlock(a.image) +
       '<div class="su-article__body">' + a.body.map(block).join('') +
       '<p class="su-article__disclaimer">' + esc(C.site.footer.health) + '</p>' +
       '<div class="su-article__end"><p>Found this useful?</p>' + actions(a) + '</div></div>' +
@@ -403,6 +422,26 @@
       joinBand();
   }
 
+  function proseView(page) {
+    return '<section class="su-page su-wrap su-prose"><header class="su-page__head"><h1 class="su-page__title">' + esc(page.title) + '</h1>' +
+      '<p class="su-page__dek">' + esc(page.dek) + '</p></header>' +
+      page.sections.map(function (x) { return '<h2>' + esc(x.h) + '</h2><p>' + esc(x.text) + '</p>'; }).join('') + '</section>';
+  }
+
+  function niceDate(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    return isNaN(d) ? esc(iso) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  /* Page title and description for browser tabs and share previews. */
+  function setMeta(title, desc) {
+    document.title = title;
+    [['name', 'description'], ['property', 'og:description']].forEach(function (k) {
+      var m = document.querySelector('meta[' + k[0] + '="' + k[1] + '"]'); if (m) m.setAttribute('content', desc);
+    });
+    var t = document.querySelector('meta[property="og:title"]'); if (t) t.setAttribute('content', title);
+  }
+
   function notFound() {
     return '<section class="su-page su-wrap"><h1 class="su-page__title">Page not found</h1><p class="su-page__dek">This trail went cold. <a href="#/">Back to the homepage</a>.</p></section>';
   }
@@ -413,7 +452,7 @@
     if (h.charAt(0) !== '/') return; /* in-page anchors such as #join */
     var p = h.split('/').filter(Boolean);
     var html, section = p[0] || '';
-    document.title = C.site.name + ': ' + C.site.tagline;
+    setMeta(C.site.name + ': ' + C.site.tagline, C.site.promise);
     if (!p.length) html = home();
     else if (p[0] === 'stories') html = storiesView(p[1] && cat(p[1]).blurb ? p[1] : '');
     else if ((p[0] === 'story' || p[0] === 'guide') && find(p[1])) { html = reader(find(p[1])); section = p[0] === 'guide' ? 'guides' : 'stories'; }
@@ -421,10 +460,20 @@
     else if (p[0] === 'gear') html = gearView();
     else if (p[0] === 'saved') html = savedView();
     else if (p[0] === 'checklist') html = checklistView();
-    else if (p[0] === 'films') html = filmsView();
-    else if (p[0] === 'community') html = communityView();
+    else if (p[0] === 'films' && SECTIONS.films !== false) html = filmsView();
+    else if (p[0] === 'community' && SECTIONS.community !== false) html = communityView();
     else if (p[0] === 'credits') html = creditsView();
+    else if (p[0] === 'about') html = proseView(C.site.about);
+    else if (p[0] === 'privacy') html = proseView(C.site.privacy);
     else html = notFound();
+    var pageMeta = {
+      stories: p[1] && cat(p[1]).blurb ? [cat(p[1]).label + ': German Shepherd stories', cat(p[1]).blurb] : ['German Shepherd stories', 'Funny, moving and useful stories about life with a German Shepherd.'],
+      guides: ['German Shepherd care & training guides', 'Clear, step-by-step guides for German Shepherd owners.'],
+      gear: ['German Shepherd gear & guides', 'Gear that holds up to a German Shepherd: the problem, why it helps, and the guide that shows how. No ads.'],
+      checklist: [C.site.checklist.title, C.site.checklist.dek],
+      about: [C.site.about.title, C.site.about.dek]
+    }[p[0]];
+    if (pageMeta) setMeta(pageMeta[0] + ' | ' + C.site.name, pageMeta[1]);
 
     var feedish = /^\/(stories|saved)(\/|$)/;
     var filterOnly = route.last && feedish.test(route.last) && feedish.test(h);
@@ -487,9 +536,11 @@
     f.classList.remove('is-done');
     if (!email.value || !email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
     if (!consent.checked) { msg.textContent = 'Please tick the box to confirm you want the emails.'; consent.focus(); return; }
+    var hp = f.querySelector('[name=su_hp]');
+    if (f.getAttribute('data-live') && !(hp && hp.value)) f.submit(); /* bots that fill the honeypot get the success message and nothing else */
     msg.textContent = f.getAttribute('data-success') + f.getAttribute('data-note');
     f.classList.add('is-done');
-    f.reset();
+    setTimeout(function () { f.reset(); }, 0);
   });
 
   /* ---------- copy link, with a fallback for older browsers ---------- */
@@ -548,7 +599,7 @@
     }
     var copy = t.closest('[data-copy]');
     if (copy) {
-      copyText(location.href).then(function () { flash(copy, U.copied, 'is-done'); }, function () { flash(copy, U.copyFail, 'is-error'); });
+      copyText(location.href).then(function () { flash(copy, location.protocol === 'file:' ? U.copiedLocal : U.copied, 'is-done'); }, function () { flash(copy, U.copyFail, 'is-error'); });
       return;
     }
     if (t.closest('[data-share]')) {
@@ -571,6 +622,7 @@
       announce('Saved stories cleared.');
       return;
     }
+    if (t.closest('[data-print]')) { window.print(); return; }
     if (t.closest('[data-reset-checklist]')) {
       writeJSON(KEY_CHECK, {});
       document.querySelectorAll('[data-check]').forEach(function (i) { i.checked = false; });
