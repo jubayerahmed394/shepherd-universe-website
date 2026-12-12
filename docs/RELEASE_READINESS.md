@@ -90,11 +90,12 @@ Status as of this commit. **Overall: ❌ NOT READY TO PUBLISH.** These are the r
 | 5 | **Kit:** account, 2FA, sender name, **postal address** | ❌ FAIL | Owner action: `KIT_SETUP.md` §1.1–1.2 |
 | 6 | **Kit:** both forms with **double opt-in** (incentive email ON, auto-confirm OFF), confirmation copy, tags, live test | ❌ FAIL | Owner action: §1.4–1.6 |
 | 7 | **Kit:** final PDF uploaded as the Starter Checklist download, download test passed | ❌ FAIL | Blocked by #4 and #6. §1.7 |
-| 8 | **WordPress form wiring** | ⚠️ PARTIAL | ✅ Code is done and tested: the form stays hidden until a form ID is set, then forwards to Kit and stores nothing. ❌ `SU_KIT_FORM_NEWSLETTER` is not set in production `wp-config.php` (production change, needs approval). ❌ Any older locally stored sign-ups still need reviewing (§2.2) |
+| 8 | **WordPress form wiring** | ⚠️ PARTIAL | ✅ Code is done and tested: the form stays hidden until a form ID is set, then forwards to Kit and stores nothing. ❌ `SU_KIT_FORM_NEWSLETTER` is not set in production `wp-config.php` (production change, needs approval). ✅ No older sign-ups can exist on production: the deployed plugin (`31256bd`) has no newsletter storage, and the local database has 0. Still check Hostinger's Reach plugin (`LAUNCH_RUNBOOK.md` C8) |
+| 8b | **Production code release** | ❌ FAIL | Production runs `31256bd` (0.5.0), without the redesign or Kit wiring. Backup, refresh the deploy branch, one-shot deploy to a new folder, re-point the link, all behind maintenance mode (`LAUNCH_RUNBOOK.md` Phase C) |
 | 9 | Static-preview forms (only if the preview is used live) | ❌ FAIL | Form URLs in `site.forms`, then the CORS test from the real domain, then `mode: 'fetch'` or `'native'` (`EMAIL_CAPTURE.md` §4d) |
 | 10 | **Privacy Policy names Kit** | ⚠️ PARTIAL | ✅ The clause is written (`KIT_SETUP.md` Part 3) and the preview privacy page names Kit. ❌ The live WordPress privacy page is still a stub. ❌ The bracketed items aren't filled. ❌ Not lawyer-reviewed |
 | 11 | End-to-end on the real domain | ❌ FAIL | After #5–#10: fresh address → confirmation email → confirm → thank-you page / PDF → subscriber Confirmed + tagged in Kit → unsubscribe works |
 | 12 | Domain spelling `Shepherduniverse.com` in reader-facing text | ✅ PASS | Preview footer, PDF footer, theme footer and vet sheet updated. Older internal planning docs still use the old capitalization (doesn't block launch) |
 | 13 | Launch rules respected | ✅ PASS | Maintenance mode and Store Coming Soon untouched, no `main` branch, no auto-deploy, no DNS changes, nothing published, no emails sent. Kit domain authentication (DNS) waits for launch approval |
 
-**Release order:** 2 → 3 → 4 → (5, 6 in parallel) → 7 → 8 → 9 if used → 10 → 11 → owner approval to lift maintenance mode.
+**Release order:** 2 → 3 → 4 → (5, 6 in parallel) → 7 → 8b → 8 → 9 if used → 10 → 11 → owner approval to lift maintenance mode. Step-by-step: `LAUNCH_RUNBOOK.md`.
