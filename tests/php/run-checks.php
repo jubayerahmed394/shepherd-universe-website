@@ -256,12 +256,71 @@ foreach ( array( 'cover-story', 'latest-stories', 'long-read', 'breed-index', 'l
 	$check( "editorial block registered: $b", $reg->is_registered( "shepherd-universe/$b" ) );
 }
 $check( 'newsletter form block registered', $reg->is_registered( 'shepherd/newsletter-form' ) );
-$check( 'newsletter module active without Fluent Forms', ShepherdCore\Modules::is_active( 'newsletter' ) );
 $check( 'newsletter handler registered for visitors', has_action( 'admin_post_nopriv_su_newsletter' ) && has_action( 'admin_post_su_newsletter' ) );
 $check( 'newsletter privacy exporter registered', array_key_exists( 'shepherd-newsletter', apply_filters( 'wp_privacy_personal_data_exporters', array() ) ) );
 $check( 'newsletter privacy eraser registered', array_key_exists( 'shepherd-newsletter', apply_filters( 'wp_privacy_personal_data_erasers', array() ) ) );
+// Kit wiring: hidden and inert until a Kit form ID is set; then forwards server-side.
+$NL     = 'ShepherdCore\\Newsletter';
+$nl_key = ( new ReflectionMethod( $NL, 'client_key' ) )->invoke( null );
+$nl_rl  = static fn() => delete_transient( $nl_key );
+$nl_sub = static fn() => count( get_posts( array( 'post_type' => 'su_subscriber', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) );
+$nl_post = static function ( array $extra = array() ) use ( $NL ) {
+	return array_merge( array( 'su_newsletter_nonce' => wp_create_nonce( 'su_newsletter' ), 'su_email' => 'Reader@Example.com', 'su_consent' => '1', 'website_url' => '' ), $NL::signed_time( time() - 10 ), $extra );
+};
+$subs0 = $nl_sub();
+$prev_on = ShepherdCore\Modules::design_preview();
+$check( 'newsletter: not connected without a Kit form ID', ! $NL::connected() && '' === $NL::kit_form_id() );
+$check( 'newsletter module inactive until Kit is connected (band hides)', ! ShepherdCore\Modules::is_active( 'newsletter' ) );
+$nl_off = do_blocks( '<!-- wp:shepherd/newsletter-form /-->' );
+$check( 'newsletter form: hidden when not connected (or a labelled preview stub)', $prev_on ? str_contains( $nl_off, 'not connected to Kit' ) : '' === $nl_off );
+$check( 'newsletter: unconnected submit stores nothing, sends nothing', 'off' === $NL::process( $nl_post() ) && $nl_sub() === $subs0 );
+$check( 'newsletter: invalid Kit form IDs are rejected', '' === ( static function () use ( $NL ) { $f = static fn() => 'abc/../1'; add_filter( 'shepherd_core_kit_form_id', $f ); $v = $NL::kit_form_id(); remove_filter( 'shepherd_core_kit_form_id', $f ); return $v; } )() );
+
+$kit_id = static fn( $id, $list ) => 'newsletter' === $list ? '1234567' : $id;
+add_filter( 'shepherd_core_kit_form_id', $kit_id, 10, 2 );
+$check( 'newsletter: connected with a Kit form ID; module active', $NL::connected() && ShepherdCore\Modules::is_active( 'newsletter' ) && ! $NL::connected( 'checklist' ) );
 $nl = do_blocks( '<!-- wp:shepherd/newsletter-form /-->' );
 $check( 'newsletter form has nonce, honeypot and required consent', str_contains( $nl, 'su_newsletter_nonce' ) && str_contains( $nl, 'website_url' ) && (bool) preg_match( '/type="checkbox"[^>]*required/', $nl ) );
+$check( 'newsletter form exposes no Kit URL or key in the page', ! str_contains( $nl, 'kit.com' ) && ! preg_match( '/api[_-]?key/i', $nl ) );
+
+// Stub Kit: record requests, reply as told. Nothing leaves the machine.
+$kit_calls = array();
+$kit_reply = array( 'response' => array( 'code' => 200 ), 'body' => '{"status":"success"}' );
+$kit_stub  = static function ( $pre, $args, $url ) use ( &$kit_calls, &$kit_reply ) {
+	if ( ! str_contains( $url, 'kit.com' ) ) { return $pre; }
+	$kit_calls[] = array( 'url' => $url, 'args' => $args );
+	return is_wp_error( $kit_reply ) ? $kit_reply : array_merge( array( 'headers' => array(), 'cookies' => array() ), $kit_reply );
+};
+add_filter( 'pre_http_request', $kit_stub, 10, 3 );
+add_filter( 'shepherd_core_kit_live', '__return_true' );
+$nl_rl(); $st = $NL::process( $nl_post() );
+$c = $kit_calls[0] ?? array( 'url' => '', 'args' => array( 'body' => array() ) );
+$check( 'newsletter: success -> joined', 'joined' === $st, $st );
+$check( 'newsletter: posts to the Kit form endpoint', 'https://app.kit.com/forms/1234567/subscriptions' === $c['url'] && 'POST' === ( $c['args']['method'] ?? '' ), $c['url'] );
+$check( 'newsletter: sends only email_address, lowercased', array( 'email_address' => 'reader@example.com' ) === $c['args']['body'] );
+$check( 'newsletter: connected signups are not stored in WordPress', $nl_sub() === $subs0 );
+foreach ( array(
+	'JSON failed'  => array( 'response' => array( 'code' => 200 ), 'body' => '{"status":"failed"}' ),
+	'HTTP 500'     => array( 'response' => array( 'code' => 500 ), 'body' => 'oops' ),
+	'HTTP 404'     => array( 'response' => array( 'code' => 404 ), 'body' => '' ),
+	'network error' => new WP_Error( 'http_request_failed', 'timeout' ),
+) as $label => $reply ) {
+	$kit_reply = $reply; $nl_rl();
+	$check( "newsletter: Kit $label -> retry (no false success)", 'retry' === $NL::process( $nl_post() ) );
+}
+$kit_reply = array( 'response' => array( 'code' => 200 ), 'body' => '{"status":"success"}' );
+$n = count( $kit_calls ); $nl_rl();
+$check( 'newsletter: honeypot looks joined, nothing sent', 'joined' === $NL::process( $nl_post( array( 'website_url' => 'x' ) ) ) && count( $kit_calls ) === $n );
+$nl_rl();
+$check( 'newsletter: bad email or missing consent -> error, nothing sent', 'error' === $NL::process( $nl_post( array( 'su_email' => 'nope' ) ) ) && 'error' === $NL::process( $nl_post( array( 'su_consent' => '' ) ) ) && count( $kit_calls ) === $n );
+$check( 'newsletter: bad nonce -> error', 'error' === $NL::process( $nl_post( array( 'su_newsletter_nonce' => 'x' ) ) ) );
+remove_filter( 'shepherd_core_kit_live', '__return_true' );
+$nl_rl(); $n = count( $kit_calls );
+$st = $NL::process( $nl_post() );
+$check( 'newsletter: local environment never calls Kit by default', 'local' !== wp_get_environment_type() || ( 'joined' === $st && count( $kit_calls ) === $n ), "state=$st calls=" . ( count( $kit_calls ) - $n ) );
+$nl_rl();
+remove_filter( 'pre_http_request', $kit_stub, 10 );
+remove_filter( 'shepherd_core_kit_form_id', $kit_id, 10 );
 $check( 'subscriber post type is not public', ! get_post_type_object( 'su_subscriber' )->public );
 $home = do_blocks( file_get_contents( get_theme_file_path( 'templates/front-page.html' ) ) );
 $check( 'editorial homepage renders exactly one h1', 1 === substr_count( $home, '<h1' ) );

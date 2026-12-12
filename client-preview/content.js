@@ -97,7 +97,7 @@ window.SU_CONTENT = {
         { label: 'Privacy', href: '#/privacy' },
         { label: 'Photo credits', href: '#/credits' }
       ],
-      legal: '© Shepherd Universe. ShepherdUniverse.com'
+      legal: '© Shepherd Universe. Shepherduniverse.com'
     },
     /* Button and label text used across the site. */
     ui: {
@@ -133,7 +133,7 @@ window.SU_CONTENT = {
       dek: 'What this preview keeps, in plain English.',
       sections: [
         { h: 'Saved stories and checklist ticks', text: 'They are stored in your browser (localStorage) on this device only. We can’t see them, and clearing your browser data removes them.' },
-        { h: 'Email forms', text: 'In this preview the forms check what you type but send nothing and store nothing. On the live site, signing up asks for your consent, sends a confirmation email first, and every email has an unsubscribe link.' },
+        { h: 'Email forms', text: 'In this preview the forms check what you type but send nothing and store nothing. On the live site, sign-ups go to our email provider, Kit (kit.com), which sends a confirmation email first and delivers the newsletter and the Starter Checklist. Every email has an unsubscribe link.' },
         { h: 'Cookies and analytics', text: 'This preview sets no cookies and runs no analytics or ads.' }
       ]
     },
@@ -155,7 +155,7 @@ window.SU_CONTENT = {
       pdf: {
         image: 'puppyGrass',
         dek: 'Everything to sort out in your German Shepherd’s first month, from the first vet visit to the first puppy class. Print it, stick it on the fridge and tick things off as you go.',
-        footer: 'ShepherdUniverse.com · General information, not veterinary advice. Ask your vet about vaccines, food and anything health-related.'
+        footer: 'Shepherduniverse.com · General information, not veterinary advice. Ask your vet about vaccines, food and anything health-related.'
       },
       groups: [
         { title: 'Before they come home', items: [

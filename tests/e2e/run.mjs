@@ -169,7 +169,10 @@ for (const [label, [w, h]] of [['desktop', VIEWPORTS.desktop], ['phone', VIEWPOR
 		await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 		const live = await present();
 		check('Preview OFF: the unbuilt community section is hidden', !live.includes('su-community'), `present: ${live.join(', ')}`);
-		check('Preview OFF: built sections (cover, latest, long read, films, breeds, living, newsletter) shown', ['su-cover', 'su-latest', 'su-longread', 'su-cinema', 'su-breeds', 'su-living', 'su-letter'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
+		check('Preview OFF: built sections (cover, latest, long read, films, breeds, living) shown', ['su-cover', 'su-latest', 'su-longread', 'su-cinema', 'su-breeds', 'su-living'].every((c) => live.includes(c)), `present: ${live.join(', ')}`);
+		// The newsletter band only appears once a Kit form ID is configured (SU_KIT_FORM_NEWSLETTER).
+		const kitOn = wp('eval', 'echo ShepherdCore\\Newsletter::connected() ? 1 : 0;').trim() === '1';
+		check(`Preview OFF: newsletter band ${kitOn ? 'shown (Kit connected)' : 'hidden (Kit not connected)'}`, live.includes('su-letter') === kitOn, `present: ${live.join(', ')}`);
 		const badges = await p.locator('.su-badge, .su-ed-demo').count();
 		check('Preview OFF: no example/sample badges on the homepage', badges === 0, `${badges} badges`);
 		check('Preview OFF: no preview bar', (await p.locator('.su-preview-bar').count()) === 0);

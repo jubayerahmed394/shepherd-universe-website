@@ -1,6 +1,6 @@
 # Vet Sign-Off Sheet: German Shepherd Starter Checklist (PDF)
 
-- **Site:** ShepherdUniverse.com (US audience)
+- **Site:** Shepherduniverse.com (US audience)
 - **Source:** branch `claude/editorial-redesign-2026`, `client-preview/content.js` → `site.checklist` (sheet created at commit `f764766`; Part 3b added after the bloat guide review at `905ecb3`)
 - **Document under review:** *The US Shepherd Starter Checklist* (draft PDF, 2 pages, US Letter). The PDF is planned as the free download readers receive after confirming their email.
 - **Scope of this sheet:** the three health items: vaccines, microchipping and bloat (GDV). Part 3b covers the site's bloat guide, whose warning text will also print on the checklist. Related lines that touch health are listed in Part 4.

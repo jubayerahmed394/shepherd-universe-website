@@ -34,7 +34,7 @@ MailerLite is a good tool with a friendlier visual builder and real automations.
 5. **CAN-SPAM (US law)** requires a valid **physical postal address** in every marketing email, plus a working unsubscribe link. Kit adds the unsubscribe link automatically. You supply the address: a PO box or a registered commercial mail-receiving agency address works. Do not use a home address you want kept private.
 6. **Send from your own domain** (for example `hello@shepherduniverse.com`) and complete Kit's domain authentication (SPF/DKIM/DMARC) when you do launch. Note that this requires DNS changes, which are **on hold** under the current launch rules, so do it only when you approve go-live. Until then, Kit's default sending works for testing.
 7. **Screen labels move.** Kit renames menu items now and then, so the steps below describe the intent of each setting along with its current label.
-8. **The WordPress plugin's form is separate.** `shepherd-core`'s newsletter form stores unconfirmed subscribers in WordPress and sends no email. If the live site uses the WordPress theme, either point that form at Kit too or turn it off, so readers never sign up in a place that never writes back.
+8. **The WordPress plugin's form** is now hidden until a Kit form ID is configured, then forwards sign-ups to Kit server-side (no API key, nothing stored in WordPress). See `KIT_SETUP.md` Part 2.
 
 ---
 
@@ -269,9 +269,9 @@ For the WordPress build, the natural place for this is `shepherd-core`'s existin
 - [ ] Form IDs pasted into `content.js`; `mode: 'fetch'`.
 - [ ] CORS test passed on the real domain (otherwise `mode: 'native'`).
 - [ ] End-to-end test: sign up → confirmation email → confirm → PDF / thank-you page → subscriber Confirmed and tagged.
-- [ ] The Privacy page names Kit as the email provider and links to its privacy policy.
+- [ ] The Privacy page names Kit as the email provider and links to its privacy policy (clause ready: `KIT_SETUP.md` Part 3; preview updated).
 - [ ] Welcome email ready (sequence or first-broadcast intro).
-- [ ] WordPress `shepherd-core` form either connected to Kit or hidden.
+- [x] WordPress `shepherd-core` form: hidden until `SU_KIT_FORM_NEWSLETTER` is set, then connected to Kit (`KIT_SETUP.md` Part 2).
 - [ ] Domain authentication (SPF/DKIM/DMARC) is a DNS change, so **only after go-live approval**.
 
 ---

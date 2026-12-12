@@ -57,6 +57,8 @@ Scope: `client-preview/` as of this commit. Status: **not ready to publish yet.*
 - [x] Provider chosen: **Kit** (see `EMAIL_CAPTURE.md`). Confirmation and welcome copy written.
 - [ ] Owner creates the Kit account and **turns on double opt-in** (Incentive email on, auto-confirm off) on both forms.
 - [ ] Run the CORS test on the real domain, then set `mode: 'fetch'` (or `'native'`).
+- [x] WordPress signup form no longer stores addresses locally: it is hidden until a Kit form ID is set, then forwards to Kit with double opt-in. See `KIT_SETUP.md`.
+- [ ] Privacy Policy section naming Kit (copy in `KIT_SETUP.md` Part 3) is published after the checks listed there.
 - [ ] Make the checklist actually deliverable: a PDF or welcome email with the 16 items.
 - [ ] CAN-SPAM: a physical mailing address and an unsubscribe link in every email. (The provider handles the link; you supply the address.)
 - [ ] On the WordPress site, connect the same provider to Shepherd Core, which currently stores subscribers as unconfirmed and sends nothing.
