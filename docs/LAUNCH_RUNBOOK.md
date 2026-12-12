@@ -25,7 +25,8 @@ Columns: **Who** (O = owner, V = vet, E = engineer), **Done when**, **Evidence t
 ### Phase A: Content and Starter Checklist PDF
 | # | Step | Who | Done when | Evidence |
 |---|---|---|---|---|
-| A1 | Send `vet-review/Vet-SignOff-Starter-Checklist.pdf` (Parts 1–5, including 3b BG-01–08) to the vet | O | The vet returns it signed, with a decision on every ID and **one** chosen warning wording (Part 3b) | Signed PDF kept privately (not in the repo if it has personal details) |
+| A0 | **2026-12-12 owner decision:** vet sign-off waived (no vet available). A1 and A5 are optional and recommended; A2–A4 and A6 are done with the `BLOAT_GUIDE_REVIEW.md` wording plus an educational disclaimer. Never add "Reviewed by" | O | — | This row |
+| A1 | (Optional, recommended) Send `vet-review/Vet-SignOff-Starter-Checklist.pdf` (Parts 1–5, including 3b BG-01–08) to the vet | O | The vet returns it signed, with a decision on every ID and **one** chosen warning wording (Part 3b) | Signed PDF kept privately (not in the repo if it has personal details) |
 | A2 | Update the **bloat guide first** (`guides → bloat-gdv-warning-signs`) with the approved text (`BLOAT_GUIDE_REVIEW.md` proposal, edited per the vet) | E | The guide's `vet` block matches the approved wording word for word | Diff + `build-client-preview.py` shows "Content OK" |
 | A3 | Update `site.checklist` items (CK-VAC, CK-CHIP, CK-REL) and set `noteFrom: 'bloat-gdv-warning-signs'` on `bloat`; update `site.updated` and the guide date; add "Reviewed by" **only if** the vet agreed | E | Wording equals the sign-off exactly | Commit on the branch |
 | A4 | Rebuild the PDF: `node tools/build-checklist-pdf.js --out dist/GSD-Starter-Checklist.pdf --previews dist/pdf-previews` | E | **"All checks passed"**: cover ≥ 300 ppi JPEG, all items present, bloat note = guide, ≤ 1.5 MB. Previews reviewed, one page printed | Build log + `cover-300dpi-1.png` |
@@ -78,7 +79,7 @@ Every line must be **GO**. One **NO-GO** means maintenance mode stays on.
 
 | ✓ | Check | Evidence | GO / NO-GO |
 |---|---|---|---|
-| ☐ | Vet sign-off complete; final PDF approved by the vet (A1, A5) | Signed sheet + OK on the final file | |
+| ☐ | Vet sign-off complete **or** waived by the owner (A0, 2026-12-12) with the disclaimer on the guide and the PDF | Signed sheet, or A0 + disclaimer visible | |
 | ☐ | `content.js` / guide = approved wording; PDF build "All checks passed" (A2–A4) | Commit + build log | |
 | ☐ | All automated suites green on the **released commit** (A6, C2) | Totals + hash | |
 | ☐ | Kit: postal address, 2FA, double opt-in on **both** forms, final PDF uploaded (B1–B5) | Screenshots | |

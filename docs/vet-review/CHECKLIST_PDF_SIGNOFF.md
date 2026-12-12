@@ -4,7 +4,7 @@
 - **Source:** branch `claude/editorial-redesign-2026`, `client-preview/content.js` → `site.checklist` (sheet created at commit `f764766`; Part 3b added after the bloat guide review at `905ecb3`)
 - **Document under review:** *The US Shepherd Starter Checklist* (draft PDF, 2 pages, US Letter). The PDF is planned as the free download readers receive after confirming their email.
 - **Scope of this sheet:** the three health items: vaccines, microchipping and bloat (GDV). Part 3b covers the site's bloat guide, whose warning text will also print on the checklist. Related lines that touch health are listed in Part 4.
-- **Status:** DRAFT. Nothing here has been reviewed by a veterinarian yet. Not for publication until signed.
+- **Status:** NOT REVIEWED BY A VETERINARIAN. On 2026-12-12 the owner waived vet sign-off as a launch blocker because no vet was available. The checklist and bloat guide are published as general educational information, with a disclaimer that they are not veterinary medical advice. No "Reviewed by" credit may be shown unless a named vet actually signs this sheet. A vet review is still recommended; when one happens, apply any edits and rebuild the PDF.
 
 ### How to use this sheet (about 15 minutes)
 1. Read the **Draft claim** for each item. This is the exact wording printed on the PDF.

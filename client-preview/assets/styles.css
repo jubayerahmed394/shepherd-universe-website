@@ -454,7 +454,8 @@ main:focus, h1:focus { outline: none; }
   .su-page { padding: 0; }
   .su-page__title { font-size: 22pt; }
   .su-check { padding: 0.35rem 0; break-inside: avoid; }
-  .su-check-group { break-inside: avoid; margin-top: 1rem; }
+  .su-check-group { break-inside: auto; margin-top: 1rem; }
+  .su-check-group__title { break-after: avoid; }
   .su-check input { accent-color: #000; }
   .su-screen-only { display: none !important; }
   .su-print-only { display: block !important; }
@@ -467,6 +468,7 @@ main:focus, h1:focus { outline: none; }
 }
 .su-print-only { display: none; }
 .su-check__note { margin: 0.3rem 0 0; font-size: 0.9375rem; color: var(--ink-2); font-weight: 400; }
+.su-check__note--alert { color: var(--ink); font-weight: 700; border-left: 3px solid var(--ink); padding-left: 0.6rem; }
 /* Heroes from smaller or portrait photos stay at reading width. */
 .su-article__hero--narrow, .su-article__hero--portrait { max-width: calc(800px + 2 * var(--gutter)); }
 .su-article__hero--narrow img { aspect-ratio: 3 / 2; }

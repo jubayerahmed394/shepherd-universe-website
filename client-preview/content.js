@@ -155,28 +155,28 @@ window.SU_CONTENT = {
       pdf: {
         image: 'puppyGrass',
         dek: 'Everything to sort out in your German Shepherd’s first month, from the first vet visit to the first puppy class. Print it, stick it on the fridge and tick things off as you go.',
-        footer: 'Shepherduniverse.com · General information, not veterinary advice. Ask your vet about vaccines, food and anything health-related.'
+        footer: 'Shepherduniverse.com · This checklist is general educational information for German Shepherd owners, not veterinary medical advice for your dog. Always follow your own veterinarian’s advice. In an emergency, contact your nearest emergency vet right away.'
       },
       groups: [
         { title: 'Before they come home', items: [
-          { id: 'vet', text: 'Pick a vet and book a first visit for the first week' },
+          { id: 'vet', text: 'Pick a vet and book a first checkup for the first week', note: 'Bring any vaccine, deworming and microchip records from your breeder or shelter.' },
           { id: 'crate', text: 'A crate sized for an adult Shepherd, with a divider', link: 'crate-training-without-tears' },
           { id: 'gates', text: 'Baby gates for the rooms that are off-limits' },
           { id: 'chews', text: 'Large-breed chew toys (no small parts)', link: 'chew-toys-that-survive-a-german-shepherd' },
-          { id: 'food', text: 'The food they are eating now, so any switch can be slow' },
+          { id: 'food', text: 'The food they are eating now, so any switch can be slow', note: 'Ask your vet whether a large-breed puppy food is right for your dog.' },
           { id: 'id', text: 'Collar with an ID tag, a harness and a 6-foot leash', link: 'front-clip-or-back-clip-harness' }
         ] },
         { title: 'The first week', items: [
-          { id: 'chip', text: 'Microchip registered with your current phone number' },
+          { id: 'chip', text: 'Microchip registered in your name, with your current phone number', note: 'A microchip is a permanent ID, not a GPS tracker. It only helps if the registry has your details, so transfer it from the breeder or shelter, update it when you move, and ask your vet to scan it at checkups. Keep an ID tag on the collar too.' },
           { id: 'potty', text: 'Potty breaks after every nap, meal and play session' },
           { id: 'firstnight', text: 'A calm first-night setup near your bed', link: 'puppy-first-night-home' },
           { id: 'basics', text: 'Two-minute training sessions: name, sit and a happy “come”', link: 'puppy-first-week-plan' },
-          { id: 'bloat', text: 'Learn the bloat (GDV) warning signs and your nearest emergency vet', link: 'bloat-gdv-warning-signs' }
+          { id: 'bloat', text: 'Learn the bloat (GDV) warning signs and your nearest emergency vet', link: 'bloat-gdv-warning-signs', noteFrom: 'bloat-gdv-warning-signs' }
         ] },
         { title: 'The first month', items: [
-          { id: 'class', text: 'Sign up for a puppy class that uses reward-based training' },
-          { id: 'social', text: 'New sounds, surfaces and calm people, at your dog’s pace' },
-          { id: 'vaccines', text: 'Vaccine and deworming schedule agreed with your vet' },
+          { id: 'class', text: 'Sign up for a puppy class that uses reward-based training', note: 'Ask your vet when your puppy can safely start, partway through the vaccine series.' },
+          { id: 'social', text: 'New sounds, surfaces and calm people, at your dog’s pace', note: 'Until your vet says your puppy is protected, skip dog parks and spots where unknown dogs gather.' },
+          { id: 'vaccines', text: 'Vaccine visits booked and a parasite plan agreed with your vet', note: 'Core vaccines (distemper, parvovirus, adenovirus and rabies) are recommended for every dog, and rabies is required by law in most areas. Your vet may suggest others, such as leptospirosis, kennel cough or Lyme disease, depending on where you live and what your dog does. Puppies need a series of visits a few weeks apart, so book them before you leave. Ask about deworming and heartworm, flea and tick prevention too.' },
           { id: 'brush', text: 'Short brushing sessions, so grooming is no big deal later', link: 'grooming-a-double-coat' },
           { id: 'license', text: 'Check whether your city or county requires a dog license' }
         ] }
@@ -512,18 +512,32 @@ window.SU_CONTENT = {
     {
       slug: 'bloat-gdv-warning-signs',
       category: 'care', featured: true, image: 'face',
-      title: 'Bloat in German Shepherds: The Warning Signs That Mean Go to the ER Vet Now',
-      dek: 'Large, deep-chested dogs are at higher risk. Knowing the signs can save your dog’s life.',
+      title: 'Bloat in German Shepherds: Warning Signs and What to Do',
+      dek: 'Bloat is uncommon, but it’s an emergency, and big, deep-chested dogs like Shepherds are more prone to it. Here’s what to watch for and where to go.',
       body: [
-        'Gastric dilatation-volvulus (GDV), often called bloat, happens when the stomach fills with gas and can twist. It is a life-threatening emergency. Large, deep-chested breeds like German Shepherds are among the dogs at higher risk.',
-        { vet: 'Go to an emergency vet immediately if your dog is retching or trying to vomit without bringing anything up, has a swollen or tight belly, is restless and can’t settle, is drooling heavily, or seems weak. Call ahead while you are on the way.' },
+        'Gastric dilatation-volvulus (GDV), usually just called bloat, is when the stomach fills with gas and can twist, cutting off its own blood supply. Most German Shepherds will never have it. But large, deep-chested breeds are among those at higher risk, and when it happens, fast treatment matters. Learning the signs now means you won’t lose time wondering.',
+        { vet: 'Go to an emergency vet now if your dog keeps trying to vomit but brings up little or nothing (maybe just foam), has a swollen or tight belly, is restless and can’t get comfortable, is drooling heavily, has pale gums or fast breathing, or is weak or collapses. Don’t wait to see if it passes. Have someone call ahead, or call hands-free, while you drive.' },
+        { h: 'Who is more at risk' },
+        { list: [
+          'Large, deep-chested breeds, including German Shepherds',
+          'Older dogs, as risk tends to rise with age',
+          'Dogs with a parent or sibling who has had bloat',
+          'Dogs who gulp their food or eat one large meal a day',
+          'Anxious or easily stressed dogs'
+        ] },
+        'None of these means your dog will bloat, and dogs with none of them still can. That’s why knowing the signs matters more than any single precaution.',
+        { h: 'What happens at the emergency vet' },
+        'The team will usually check your dog quickly, take X-rays to see whether the stomach has twisted, relieve the gas pressure and treat for shock. If the stomach has twisted, your dog will need surgery to put it back, and the surgeon will often tack it in place so it is much less likely to twist again. It’s fine to ask for a cost estimate when you arrive.',
         { h: 'Questions to ask your vet' },
         { list: [
           'Is my dog a good candidate for a preventive gastropexy, often done at the same time as spay or neuter?',
-          'How should I split and time meals?',
-          'How long should my dog rest before and after hard exercise around meals?'
+          'How should I split and time meals, and would a slow-feeder bowl help?',
+          'Should I avoid a raised food bowl?',
+          'How long should my dog rest before and after hard exercise around meals?',
+          'Does my dog’s age or family history change any of this?'
         ] },
-        { tip: 'Save your nearest 24-hour emergency vet’s number and address in your phone today.' }
+        { tip: 'Today, save your nearest 24-hour emergency vet’s number and address in your phone, check how long the drive takes, and note a backup clinic in case the first is full.' },
+        'This guide is general educational information for German Shepherd owners, not veterinary medical advice for your dog. If you are ever unsure, call your vet or an emergency clinic.'
       ]
     },
     {

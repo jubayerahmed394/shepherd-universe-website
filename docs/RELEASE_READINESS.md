@@ -83,10 +83,10 @@ Status as of this commit. **Overall: ❌ NOT READY TO PUBLISH.** These are the r
 
 | # | Gate | Status | Evidence / what's left |
 |---|---|---|---|
-| 1 | Automated tests green | ✅ PASS | PHP 243/243 · browser 574/574 (incl. 6b connected state) · preview checks (16 routes × 3 widths, 28 interactions, launch, 26 form checks, axe 0 violations) · checklist PDF build *All checks passed* (draft wording) |
-| 2 | **Vet sign-off** on vaccines (CK-VAC), microchip (CK-CHIP), bloat (CK-GDV) and bloat guide claims (BG-01–08) | ❌ FAIL | The sheet is ready: `vet-review/Vet-SignOff-Starter-Checklist.pdf`. Not signed |
-| 3 | Approved wording applied in `content.js`, bloat guide updated **first**, `noteFrom` set on the bloat item | ❌ FAIL | Blocked by #2. Order: `PDF_IMAGE_CLARITY.md` §3 |
-| 4 | Final checklist PDF rebuilt and checked | ❌ FAIL | Blocked by #3. `tools/build-checklist-pdf.js` must show *All checks passed* (300 ppi cover, all items, bloat note = guide). The vet then sees the final file |
+| 1 | Automated tests green | ✅ PASS | Re-run 2026-12-12 on the final wording: PHP 243/243 · browser 574/574 (incl. 6b connected state; stand-in removed; no browser request to kit.com) · preview checks (16 routes × 3 widths, 28 interactions, launch, form checks, axe 0 violations) · checklist PDF build *All checks passed* |
+| 2 | **Vet sign-off** on vaccines (CK-VAC), microchip (CK-CHIP), bloat (CK-GDV) and bloat guide claims (BG-01–08) | ⚠️ WAIVED BY OWNER | 2026-12-12: no veterinarian was available. The owner decided to publish the checklist and bloat guide as **general educational information without veterinary review**, with an explicit disclaimer on the guide and the PDF. No "Reviewed by" credit is shown anywhere. A vet review is still recommended; the sign-off sheet stays ready |
+| 3 | Final wording applied in `content.js`, bloat guide updated **first**, `noteFrom` set on the bloat item | ✅ PASS | Bloat guide = `BLOAT_GUIDE_REVIEW.md` revision + disclaimer; 16 checklist items with vaccine, microchip and vet-timing notes; `bloat` → `noteFrom: 'bloat-gdv-warning-signs'` (bold emergency note) |
+| 4 | Final checklist PDF rebuilt and checked | ✅ PASS | `tools/build-checklist-pdf.js`: *All checks passed*. Cover 300 ppi JPEG, 16/16 items, bloat note = guide, 0.24 MB, 2 pages, disclaimer footer. Previews reviewed |
 | 5 | **Kit:** account, 2FA, sender name, **postal address** | ❌ FAIL | Owner action: `KIT_SETUP.md` §1.1–1.2 |
 | 6 | **Kit:** both forms with **double opt-in** (incentive email ON, auto-confirm OFF), confirmation copy, tags, live test | ❌ FAIL | Owner action: §1.4–1.6 |
 | 7 | **Kit:** final PDF uploaded as the Starter Checklist download, download test passed | ❌ FAIL | Blocked by #4 and #6. §1.7 |

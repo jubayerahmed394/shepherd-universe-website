@@ -361,7 +361,7 @@
       var g = find(i.noteFrom), v = g && (g.body || []).filter(function (b) { return b && b.vet; })[0];
       text = v ? v.vet : text;
     }
-    return text ? '<p class="su-check__note">' + esc(text) + '</p>' : '';
+    return text ? '<p class="su-check__note' + (i.noteFrom ? ' su-check__note--alert' : '') + '">' + esc(text) + '</p>' : '';
   }
 
   function checklistView() {

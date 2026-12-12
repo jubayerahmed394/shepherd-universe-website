@@ -149,7 +149,7 @@ How to send it:
 > Shepherd Universe is for people who love German Shepherds, from first-week puppy owners to folks on their third GSD. Here's what you'll get from us:
 >
 > - **One email a week** with a true story, a training idea and a care note.
-> - **Plain English, no lectures.** Health topics are written to be checked by a veterinarian before they go out, and we'll always tell you when something means "call your vet now."
+> - **Plain English, no lectures.** Health topics are general information, not veterinary advice for your dog, and we'll always tell you when something means "call your vet now."
 > - **No spam, ever.** Unsubscribe in one click at the bottom of any email.
 >
 > **Three good places to start:**
@@ -166,7 +166,7 @@ How to send it:
 >
 > *[Your mailing address, added automatically by Kit]* · *[Unsubscribe]*
 
-Before sending, replace the bracketed links with live URLs. Only promise vet review if that review is actually in place (see `docs/vet-review/`).
+Before sending, replace the bracketed links with live URLs. Don't promise vet review unless a named veterinarian has actually reviewed the content (see `docs/vet-review/`).
 
 ### 3e. On-site messages (already in `content.js` → `site.forms.messages`)
 
