@@ -46,12 +46,37 @@ window.SU_CONTENT = {
     updated: '2026-12-12',
     /* Turn whole sections off for launch without deleting their content. */
     sections: { films: true, community: true },
-    /* Email forms. mode 'demo' validates and sends nothing (this preview).
-       mode 'post' submits to an email service's hosted form URL (Mailchimp,
-       Kit, Buttondown and similar): set the action URLs and the name the
-       service expects for the email field. On the WordPress site, use the
-       built-in Shepherd Core form instead. */
-    forms: { mode: 'demo', newsletterAction: '', checklistAction: '', emailField: 'email', successNote: 'Check your inbox to confirm your email. No confirmation, no emails.' },
+    /* Email forms (see docs/EMAIL_CAPTURE.md).
+       mode:
+         'demo'   validates and sends nothing (this preview).
+         'fetch'  posts in the page to the email service's form URL and shows
+                  success or error inline. Recommended for Kit.
+         'native' classic form post that opens the service's page in a new tab.
+         'proxy'  posts JSON { email, list, consent } to your own server
+                  endpoint (proxyUrl), which calls the service's API with a
+                  secret key. Use this if 'fetch' is blocked on your domain.
+       Kit form URLs look like https://app.kit.com/forms/1234567/subscriptions
+       and expect the email in a field named email_address. Form URLs are
+       public by design; API keys are NOT and must never go in this file. */
+    forms: {
+      mode: 'demo',
+      newsletterAction: '',
+      checklistAction: '',
+      emailField: 'email_address',
+      proxyUrl: '',
+      timeoutMs: 12000,
+      messages: {
+        sending: 'Sending…',
+        success: 'Almost there! Check your inbox for a confirmation email from Shepherd Universe and tap the button inside. No confirmation, no emails.',
+        checklistSuccess: 'Almost there! Check your inbox and confirm your email, and your Starter Checklist will be on its way.',
+        spamTip: 'Nothing after five minutes? Check your spam or Promotions tab.',
+        invalidEmail: 'Please enter a valid email address, like name@example.com.',
+        needConsent: 'Please tick the box so we know you want the emails.',
+        serviceError: 'Sorry, we couldn’t sign you up just now. Please try again in a minute.',
+        timeout: 'That took too long. Check your connection and try again.',
+        offline: 'You seem to be offline. Reconnect and try again.'
+      }
+    },
     newsletter: {
       title: 'Join the Pack',
       text: 'One email a week: the best Shepherd stories, a training idea you can try in ten minutes, and the gear notes we wish we’d had on day one. No spam, unsubscribe anytime.',

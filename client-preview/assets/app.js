@@ -179,19 +179,30 @@
   }
 
   /* ---------- shared blocks ---------- */
-  /* Email form. Demo mode validates and sends nothing. Post mode submits to
-     the email service URL in site.forms (opens in a new tab so the reader stays here). */
+  /* ---------- email forms ----------
+     One renderer for both forms. site.forms.mode decides what happens on submit:
+     demo (nothing sent), fetch (in-page POST to the service form URL), native
+     (classic POST in a new tab) or proxy (JSON to your own server endpoint).
+     'post' is kept as an alias of 'native' for older configs. */
+  var FM = F.messages || {};
+  function formMode() { return F.mode === 'post' ? 'native' : (F.mode || 'demo'); }
+  function formAction(list) { return list === 'checklist' ? F.checklistAction : F.newsletterAction; }
+  function isLive(list) {
+    var m = formMode();
+    return (m === 'proxy' && !!F.proxyUrl) || ((m === 'fetch' || m === 'native') && !!formAction(list));
+  }
+
   function signupForm(o) {
-    var id = 'su-email-' + (++uid);
-    var live = F.mode === 'post' && o.action;
-    return '<form class="su-signup ' + o.cls + '" novalidate data-success="' + esc(o.success) + '" data-note="' + esc(live ? F.successNote : o.note) + '"' +
-      (live ? ' method="post" action="' + esc(o.action) + '" target="_blank" data-live="1"' : '') + '>' +
+    var id = 'su-email-' + (++uid), live = isLive(o.list), mode = live ? formMode() : 'demo', action = formAction(o.list);
+    return '<form class="su-signup ' + o.cls + '" novalidate data-list="' + esc(o.list) + '" data-mode="' + mode + '" data-state="idle"' +
+      ' data-success="' + esc(o.success) + '" data-note="' + esc(o.note) + '"' +
+      (mode === 'fetch' || mode === 'native' ? ' method="post" action="' + esc(action) + '"' : '') + (mode === 'native' ? ' target="_blank"' : '') + '>' +
       '<label class="su-visually-hidden" for="' + id + '">Email address</label>' +
       '<div class="su-hp" aria-hidden="true"><label for="' + id + '-hp">Leave this empty</label><input id="' + id + '-hp" name="su_hp" tabindex="-1" autocomplete="off"></div>' +
-      '<div class="su-signup__row"><input id="' + id + '" type="email" name="' + esc(F.emailField || 'email') + '" autocomplete="email" placeholder="you@example.com" maxlength="120" required>' +
-      '<button type="submit">' + esc(o.button) + '</button></div>' +
+      '<div class="su-signup__row"><input id="' + id + '" type="email" name="' + esc(F.emailField || 'email_address') + '" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="120" required aria-describedby="' + id + '-msg">' +
+      '<button type="submit" data-label="' + esc(o.button) + '">' + esc(o.button) + '</button></div>' +
       '<label class="su-signup__consent"><input type="checkbox" name="consent" required> <span>' + esc(o.consent) + '</span></label>' +
-      '<p class="su-signup__msg" role="status" aria-live="polite"></p></form>';
+      '<p class="su-signup__msg" id="' + id + '-msg" role="status" aria-live="polite"></p></form>';
   }
 
   function joinBand() {
@@ -199,7 +210,7 @@
     return '<section class="su-join" aria-labelledby="join-title" id="join">' +
       '<div class="su-join__media">' + img('hero', { decorative: true, sizes: '(min-width: 1000px) 50vw, 100vw' }) + '</div>' +
       '<div class="su-join__body"><h2 id="join-title" class="su-join__title">' + esc(n.title) + '</h2><p>' + esc(n.text) + '</p>' +
-      signupForm({ cls: 'su-join__form', button: n.button, consent: n.consent, success: 'Welcome to the Pack! ', note: n.previewNote, action: F.newsletterAction }) +
+      signupForm({ cls: 'su-join__form', list: 'newsletter', button: n.button, consent: n.consent, success: 'Welcome to the Pack! ', note: n.previewNote }) +
       '</div></section>';
   }
 
@@ -209,7 +220,7 @@
     var k = C.site.checklist, id = 'strip-title-' + (++uid);
     return '<aside class="su-strip su-wrap" aria-labelledby="' + id + '"><div class="su-strip__inner">' +
       '<div class="su-strip__text"><h2 class="su-strip__title" id="' + id + '">' + esc(k.title) + '</h2><p>' + esc(k.strip) + ' <a href="#/checklist">' + esc(k.link) + '</a></p></div>' +
-      signupForm({ cls: 'su-strip__form', button: k.button, consent: k.consent, success: k.success, note: k.previewNote, action: F.checklistAction }) +
+      signupForm({ cls: 'su-strip__form', list: 'checklist', button: k.button, consent: k.consent, success: k.success, note: k.previewNote }) +
       '<button type="button" class="su-strip__close" data-hide-strip aria-label="' + esc(k.dismiss) + '"><span aria-hidden="true">×</span></button>' +
       '</div></aside>';
   }
@@ -347,7 +358,7 @@
         }).join('') + '</ul></section>';
       }).join('') +
       '<div class="su-checklist__mail"><h2 class="su-strip__title">Want it in your inbox?</h2>' +
-      signupForm({ cls: 'su-strip__form', button: k.button, consent: k.consent, success: k.success, note: k.previewNote, action: F.checklistAction }) + '</div>' +
+      signupForm({ cls: 'su-strip__form', list: 'checklist', button: k.button, consent: k.consent, success: k.success, note: k.previewNote }) + '</div>' +
       '</section>';
   }
 
@@ -525,22 +536,77 @@
     if (e.key === 'Escape' && header.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); }
   });
 
-  /* ---------- forms: newsletter and checklist (preview: nothing is sent) ---------- */
+  /* ---------- form submit: validate, send, show one clear state ---------- */
+  function formState(f, state, text) {
+    var btn = f.querySelector('button[type=submit]'), msg = f.querySelector('.su-signup__msg');
+    f.setAttribute('data-state', state);
+    f.classList.toggle('is-done', state === 'success');
+    f.setAttribute('aria-busy', state === 'sending' ? 'true' : 'false');
+    btn.disabled = state === 'sending';
+    btn.textContent = state === 'sending' ? (FM.sending || 'Sending…') : btn.getAttribute('data-label');
+    msg.textContent = text || '';
+  }
+
+  /* Resolves when the service accepted the address; rejects with { kind }. */
+  function sendSignup(f, email) {
+    var mode = f.getAttribute('data-mode'), list = f.getAttribute('data-list');
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, F.timeoutMs || 12000);
+    var opts = { method: 'POST', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined };
+    var url;
+    if (mode === 'proxy') {
+      url = F.proxyUrl;
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify({ email: email, list: list, consent: true });
+    } else {
+      url = f.getAttribute('action');
+      var body = new URLSearchParams();
+      body.set(F.emailField || 'email_address', email); /* a "simple" CORS request: no preflight */
+      opts.body = body;
+    }
+    return fetch(url, opts).then(function (res) {
+      clearTimeout(timer);
+      return res.text().then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (err) { /* not JSON: judge by status code */ }
+        if (!res.ok || (j && (j.status === 'failed' || j.ok === false || j.error))) throw { kind: 'service', status: res.status, detail: j };
+        return j;
+      });
+    }, function (err) {
+      clearTimeout(timer);
+      if (err && err.name === 'AbortError') throw { kind: 'timeout' };
+      if (navigator.onLine === false) throw { kind: 'offline' };
+      /* Network failure or a CORS block. If this happens on every try from
+         the live domain, switch site.forms.mode to 'native' or 'proxy'. */
+      if (window.console) console.warn('[signup] request failed: network or CORS. See docs/EMAIL_CAPTURE.md.');
+      throw { kind: 'network' };
+    });
+  }
+
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (!f.classList.contains('su-signup')) return;
     e.preventDefault();
-    var msg = f.querySelector('.su-signup__msg');
+    if (f.getAttribute('data-state') === 'sending') return; /* no double submits */
     var email = f.querySelector('input[type=email]');
     var consent = f.querySelector('input[name=consent]');
-    f.classList.remove('is-done');
-    if (!email.value || !email.checkValidity()) { msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
-    if (!consent.checked) { msg.textContent = 'Please tick the box to confirm you want the emails.'; consent.focus(); return; }
     var hp = f.querySelector('[name=su_hp]');
-    if (f.getAttribute('data-live') && !(hp && hp.value)) f.submit(); /* bots that fill the honeypot get the success message and nothing else */
-    msg.textContent = f.getAttribute('data-success') + f.getAttribute('data-note');
-    f.classList.add('is-done');
-    setTimeout(function () { f.reset(); }, 0);
+    var list = f.getAttribute('data-list'), mode = f.getAttribute('data-mode');
+    email.value = email.value.trim();
+    if (!email.value || !email.checkValidity()) { formState(f, 'error', FM.invalidEmail || 'Please enter a valid email address.'); email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
+    email.removeAttribute('aria-invalid');
+    if (!consent.checked) { formState(f, 'error', FM.needConsent || 'Please tick the box to confirm you want the emails.'); consent.focus(); return; }
+    var ok = (list === 'checklist' ? FM.checklistSuccess : FM.success) + ' ' + (FM.spamTip || '');
+    var done = function (text) { formState(f, 'success', text); f.reset(); };
+    if (hp && hp.value) { done(ok); return; } /* bots see success; nothing is sent */
+    if (mode === 'demo') { done(f.getAttribute('data-success') + f.getAttribute('data-note')); return; }
+    if (mode === 'native') { f.submit(); done(ok); return; }
+    formState(f, 'sending');
+    sendSignup(f, email.value).then(function () { done(ok); }, function (err) {
+      var text = err.kind === 'timeout' ? FM.timeout : err.kind === 'offline' ? FM.offline : FM.serviceError;
+      formState(f, 'error', text || 'Something went wrong. Please try again.');
+      email.focus();
+    });
   });
 
   /* ---------- copy link, with a fallback for older browsers ---------- */

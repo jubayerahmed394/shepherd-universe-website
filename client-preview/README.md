@@ -64,7 +64,7 @@ Tip: export photos as WebP (quality 75–80). Landscape 3:2 or 4:3 works best fo
 
 ## Going live: switches in `content.js`
 
-- **`site.forms`**: `mode: 'demo'` (default) sends nothing. For a static launch, set `mode: 'post'`, paste your email service's hosted form URL into `newsletterAction` (and `checklistAction`), and set `emailField` to the field name it expects (Mailchimp uses `EMAIL`). Turn on double opt-in in the service. Forms open the service's confirmation in a new tab and include a hidden spam trap.
+- **`site.forms`**: `mode: 'demo'` (default) sends nothing. To go live, paste each Kit form's URL (`https://app.kit.com/forms/{ID}/subscriptions`) into `newsletterAction` / `checklistAction` and set `mode: 'fetch'` (in-page, with Sending / success / error states). Use `'native'` (new-tab POST) if the CORS test fails, or `'proxy'` for your own server endpoint. A form without a URL stays in demo. Wording lives in `forms.messages`. Never put an API key here. Full setup, double opt-in steps and email copy: [`docs/EMAIL_CAPTURE.md`](../docs/EMAIL_CAPTURE.md).
 - **`site.sections`**: set `films: false` or `community: false` to hide a section that has no real content yet. Its home band, page and route disappear, and its content stays in the file.
 - **`site.updated`**, or `updated` on an article: the "Updated" date in the byline. Change it whenever you check or revise an article.
 - **`reviewedBy`** on an article (e.g. `'Jane Doe, DVM'`): shows "Reviewed by …" in the byline. Only add it after a real review.

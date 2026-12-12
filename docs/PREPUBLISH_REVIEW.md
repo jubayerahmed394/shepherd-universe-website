@@ -53,8 +53,10 @@ Scope: `client-preview/` as of this commit. Status: **not ready to publish yet.*
 - [ ] Decide whether saved stories should ever sync to an account. They are device-only now, as the Privacy page says.
 
 ### Email forms: demo to live
-- [x] Code path for live: set `site.forms.mode = 'post'` plus `newsletterAction` and `checklistAction` (an email service's hosted form URL) and `emailField` (the field name it expects, e.g. `EMAIL` for Mailchimp). Includes a honeypot for spam bots and a "check your inbox" success message.
-- [ ] Pick the provider and **turn on double opt-in** there.
+- [x] Code path for live: `site.forms` modes `fetch` (recommended), `native` and `proxy`, with clear Sending / success / error states, timeout, double-submit guard, honeypot and per-list URLs. See [`EMAIL_CAPTURE.md`](EMAIL_CAPTURE.md).
+- [x] Provider chosen: **Kit** (see `EMAIL_CAPTURE.md`). Confirmation and welcome copy written.
+- [ ] Owner creates the Kit account and **turns on double opt-in** (Incentive email on, auto-confirm off) on both forms.
+- [ ] Run the CORS test on the real domain, then set `mode: 'fetch'` (or `'native'`).
 - [ ] Make the checklist actually deliverable: a PDF or welcome email with the 16 items.
 - [ ] CAN-SPAM: a physical mailing address and an unsubscribe link in every email. (The provider handles the link; you supply the address.)
 - [ ] On the WordPress site, connect the same provider to Shepherd Core, which currently stores subscribers as unconfirmed and sends nothing.

@@ -387,6 +387,11 @@ main:focus, h1:focus { outline: none; }
 .su-strip__close:hover { background: rgba(23, 25, 24, 0.08); }
 .su-article + .su-strip { margin-top: 0; }
 .su-signup.is-done .su-signup__msg { color: #1E3D24; }
+.su-signup[data-state="error"] .su-signup__msg { color: #5E110A; }
+.su-signup[data-state="error"] .su-signup__msg::before { content: "⚠ "; }
+.su-signup[data-state="sending"] .su-signup__row button { opacity: 0.75; cursor: progress; }
+.su-signup .su-signup__row input[aria-invalid="true"] { border-color: #5E110A; }
+.su-signup__row button:disabled:hover { background: var(--ink); }
 
 /* Checklist page */
 .su-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-bottom: 2rem; }
