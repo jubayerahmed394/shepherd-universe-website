@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SU_THEME_VERSION', '0.6.0' );
+define( 'SU_THEME_VERSION', '0.6.1' );
 
 require_once __DIR__ . '/inc/editorial.php';
 

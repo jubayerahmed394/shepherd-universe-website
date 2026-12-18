@@ -110,7 +110,7 @@ for (const [label, [w, h]] of Object.entries(VIEWPORTS)) {
 	const p = await ctx.newPage();
 	await p.goto(BASE + '/', { waitUntil: 'networkidle' });
 	const openBtn = p.locator('header nav.su-primary-nav .wp-block-navigation__responsive-container-open');
-	const magLink = p.locator('header nav.su-primary-nav a', { hasText: /^Magazine$/ }).first();
+	const magLink = p.locator('header nav.su-primary-nav a', { hasText: /^Stories$/ }).first();
 
 	if (label === 'desktop') {
 		check('[desktop] menu links visible inline', await magLink.isVisible());

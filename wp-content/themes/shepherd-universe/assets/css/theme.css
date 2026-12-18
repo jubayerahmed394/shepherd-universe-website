@@ -3054,3 +3054,22 @@ a.su-read-more {
 .su-field--check label input { flex: 0 0 auto; }
 .su-form .su-btn { margin-top: 0.5rem; }
 .su-film-feature__body .su-eyebrow { color: var(--su-gold); }
+
+/* Article callouts written by the editors (paragraph block + class), e.g. imported
+   guides: "Good to know" tips and "When to call your vet" notes. */
+.su-callout {
+	padding: 1rem 1.25rem;
+	border-left: 4px solid var(--wp--preset--color--gold);
+	background: var(--wp--preset--color--warm);
+	border-radius: 0 6px 6px 0;
+}
+.su-callout-vet {
+	border-left-color: var(--wp--preset--color--terracotta);
+	color: var(--wp--preset--color--charcoal);
+}
+.su-disclaimer {
+	color: var(--su-slate-dark);
+	font-size: var(--wp--preset--font-size--sm);
+	border-top: 1px solid var(--wp--preset--color--hairline);
+	padding-top: 1rem;
+}

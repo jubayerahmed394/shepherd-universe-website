@@ -133,3 +133,17 @@ Approved by the owner: the design switch, new categories, breeds, shop features,
 - Pods and the separate Two Factor plugin not used (overlap with custom code / Wordfence 2FA).
 - MySQL/MariaDB, not SQLite, for local development.
 - Checkout disabled; WooCommerce External/Affiliate products only.
+
+## 0.6.1 (theme) + production content importer — 2026-12-18
+- **Navigation** follows the owner's structure: Stories, Breeds, Training, Wellness, Lifestyle, Shop, Academy, Club, About. Each has a dropdown; Films sits under Stories and the Pet Directory under Club. Shop sub-links use the 8 new store categories.
+- **Article callout styles** (`.su-callout`, `-tip`, `-vet`, `.su-disclaimer`) for paragraph blocks.
+- **`tools/import-production.php`**: an idempotent WP-CLI importer, with a `dry-run` mode, for:
+  - 20 articles as **Pending Review**, each with a featured image, alt text, CC0 credit caption, one category, Rank Math title and description, verified "Sources & references", and an educational disclaimer on health posts;
+  - 10 breed profiles, including a new Belgian Malinois profile (no photo yet);
+  - 8 WooCommerce product categories.
+
+  It never overwrites existing content or deletes anything.
+- **`tools/build-production-content.js`** builds `tools/data/articles.json` from `client-preview/content.js`. Every reference link was checked on 2026-12-18 (HTTP 200, matching title).
+- Breed data moved to `tools/data/breeds.php`, shared by the local seed and the production importer.
+- **`docs/BUSINESS_RESEARCH_BD.md`**: payment gateway, affiliate and supplier research for a Bangladesh-based operator.
+- Tests: PHP 243/243 · browser 574/574 (the e2e nav check now looks for "Stories").
