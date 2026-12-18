@@ -103,3 +103,10 @@ The API offers no shell, so read-only diagnostics run as one-off cron jobs. They
 | `FP5CE8UiYz` | `cd public_html; pwd; ls wp-content; wp --version` | only `wp: command not found` returned: WP-CLI is not on the cron `PATH`, and the panel captures only stderr | deleted (HTTP 200); job list afterwards: `[]` |
 
 No diagnostic files were written to the server: each command ran inline in the cron job, with no script on disk.
+
+### Release 0.6.0 switched in (2026-12-18; maintenance mode ON throughout)
+- **Backup first:** `~/su-bk/2026-12-18/db.sql`. mysqldump of 57 tables, 971,462 bytes, ends "Dump completed on 2026-12-18 17:55:26". SHA-256 `58320eac1bfb198bc8b2e991b9644143d1e4854a05d6cf8073f1062325259536`. `wp-config.php`, `.htaccess` and `link.log` (previous link target) are in the same folder (700/600). The Dec 11 backup is untouched.
+- **Deploy:** `git clone --depth 1 --branch claude/deploy-wp-content-rc` (commit `6f8cd4b`) into a new folder, `wp-content/shepherd-rc`. Hostinger Git auto-deploy was **not** used or enabled. The clone's `.git` was moved out of the web root to `~/su-releases/shepherd-rc.git`. 174 files: folders 755, files 644, none world-writable, `php -l` clean.
+- **Switch:** `shepherd-current → shepherd-rc`, done atomically (`ln -s` + `mv -T`). `shepherd-preview` (0.5.0) is untouched as the rollback target. WordPress reports shepherd-core 0.6.0, theme 0.6.0 and `su_core_content_version` 0.6.0.
+- **Smoke test** (admin session generated on the server, then destroyed; desktop + mobile UA): home, magazine, about, academy, courses, breeds, German Shepherd, community, join, directory, partners, films, shop, terms, community guidelines, saved articles, latest, sitemap and robots all returned 200. No PHP warnings, notices or fatals. Cart and checkout → 302 to shop (checkout still disabled), unknown URL → 404. Visitors still see "Coming Soon".
+- **Rollback (R3):** from `public_html/wp-content`, run `ln -s shepherd-preview shepherd-current.new && mv -T shepherd-current.new shepherd-current`
