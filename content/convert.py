@@ -86,7 +86,7 @@ def load(f):
         d['content'] = convert(body, slug); d['words'] = len(re.findall(r'\w+', body)); res.append(d)
     return res
 
-data = {'posts': load('articles-1.md') + load('articles-2.md'), 'breeds': load('breeds.md'), 'pages': load('pages.md')}
+data = {'posts': load('articles-1.md') + load('articles-2.md') + load('articles-3.md'), 'breeds': load('breeds.md'), 'pages': load('pages.md')}
 for d in data['posts'] + data['pages']:
     if len(d.get('seo', '')) > 62: print('long title', d['slug'], len(d['seo']))
     if not 110 <= len(d.get('desc', '')) <= 160: print('desc length', d['slug'], len(d.get('desc', '')))

@@ -2,8 +2,8 @@
 title: Safe Chews for German Shepherds (and What to Avoid)
 cats: wellness, german-shepherd
 tags: german-shepherd
-image: dog-red-toy
-alt: Black dog lying on grass with a red rubber toy
+image: gsd-chew
+alt: Young German Shepherd sitting on grass with a large chew in its mouth
 excerpt: Shepherds are power chewers, and not every chew sold in a pet store is a good idea. Two quick tests will rule out most of the risky ones.
 seo: Safe Chews for German Shepherds (and What to Avoid)
 desc: Which chews are safe for German Shepherds? Two quick tests, the chews to avoid, better options and what to do if your dog swallows something.
@@ -44,7 +44,7 @@ Our [toy guide](/best-toys-for-german-shepherds/) sorts them by chewing style.
 4. Give each dog their own chew in their own space.
 5. For puppies, choose softer versions. Baby teeth and new adult teeth are easily damaged.
 
-!! Call your vet straight away if | your dog has swallowed part of a chew, is gagging, choking or drooling, is vomiting, won’t eat, has a painful belly or stops passing stools. If your dog is struggling to breathe, go to the nearest emergency vet immediately.
+!! Call your vet right away if | your dog has swallowed part of a chew, is gagging, choking or drooling, is vomiting, won’t eat, has a painful belly or stops passing stools. If your dog is struggling to breathe, go to the nearest emergency vet immediately.
 
 ## What if my dog chews everything else?
 
@@ -54,8 +54,8 @@ Give them more of the right things and less access to the wrong ones. A young Sh
 title: Stop Leash Pulling in 5 Steps
 cats: training, german-shepherd
 tags: start-here, german-shepherd
-image: beagle-harness
-alt: Beagle wearing a green harness on a lawn, with a leash attached
+image: gsd-leash
+alt: German Shepherd walking ahead at the end of a tight leash
 excerpt: Your Shepherd isn’t trying to be in charge. Pulling simply works. Here’s how to make a loose leash work better.
 seo: How to Stop a German Shepherd Pulling on the Leash
 desc: Stop leash pulling in five clear steps. A reward-based plan for German Shepherds, with a two-week schedule and fixes for common setbacks.
@@ -111,7 +111,7 @@ Keep training sessions to about five minutes. On days when you just need to get 
 
 **“She ignores the treats.”** She’s too excited or worried. Move further from the distraction, and try something better, such as small pieces of cooked chicken.
 
-**“He lunges at dogs.”** That’s more than pulling. Keep your distance and get help from a qualified trainer or behaviour professional who uses reward-based methods.
+**“He lunges at dogs.”** That’s more than pulling. Keep your distance and get help from a qualified trainer or behavior professional who uses reward-based methods.
 
 **“It works for me but not for my partner.”** Dogs learn from each person. Everyone who holds the leash needs to use the same rules.
 
@@ -121,7 +121,7 @@ Build sniffing in as a reward. After twenty good steps, say “go sniff” and l
 
 === choosing-a-breeder
 title: 5 Questions to Ask a German Shepherd Breeder
-cats: breeds, german-shepherd
+cats: breeds, puppies, german-shepherd
 tags: start-here, german-shepherd
 image: gsd-puppy-grass
 alt: German Shepherd puppy lying on grass, looking at the camera
@@ -146,7 +146,7 @@ You’re looking at your puppy’s future. The mother should be relaxed with vis
 
 **Listen for:** “Of course.” The father may live elsewhere, which is normal, but you should be able to see his health results and learn about his temperament.
 
-**Be careful if:** there’s always a reason why you can’t see her, or the puppies are brought to a car park.
+**Be careful if:** there’s always a reason why you can’t see her, or the puppies are brought to a parking lot.
 
 ## 3. How are the puppies socialized before they go home?
 
@@ -177,7 +177,7 @@ A good breeder will ask about your home, your working hours, your experience and
 - Several breeds and litters always available
 - Puppies offered before eight weeks of age
 - Pressure to decide today
-- “Rare” colours or sizes at a premium price
+- “Rare” colors or sizes at a premium price
 - No questions about you at all
 
 ## Consider a rescue
@@ -194,8 +194,8 @@ Visit more than once if you can. Sleep on it. Then get ready for [the land-shark
 title: Hide-and-Seek Recall: The Game That Fixes “Come”
 cats: training, german-shepherd
 tags: german-shepherd
-image: collie-woods
-alt: Border Collie peeking out between birch trees
+image: gsd-garden-run
+alt: Long-coated German Shepherd running across a lawn
 excerpt: If “come” has started to mean “fun is over”, a game can fix it. All you need is a hiding place and something worth finding.
 seo: Hide-and-Seek Recall: The Game That Fixes “Come”
 desc: Teach a reliable recall with hide-and-seek. A step-by-step game for German Shepherds, with levels, rules and what to do if “come” is broken.
@@ -207,7 +207,7 @@ Hide-and-seek turns it around. Now the word means there’s a person to hunt dow
 
 ## You’ll need
 
-- Something your dog loves: chicken, cheese or a favourite toy
+- Something your dog loves: chicken, cheese or a favorite toy
 - A helper, or a dog who can hold a short stay
 - A safe, enclosed place
 
@@ -224,7 +224,7 @@ Three or four rounds is enough. Stop while they’re still begging for more.
 ## Levels
 
 | Level | Where | Hiding place |
-| 1 | One room | Behind the sofa, partly visible |
+| 1 | One room | Behind the couch, partly visible |
 | 2 | Whole home | Another room, door open |
 | 3 | Fenced yard | Behind a shed or a tree |
 | 4 | Quiet field, on a long line | Behind a tree when they’re sniffing |
@@ -243,7 +243,7 @@ Move up when your dog finds you quickly four times out of five.
 
 Choose a new word. “Here!”, “Close!” or a whistle all work. Start at level 1 as though your dog has never heard it, because they haven’t. A fresh word is often quicker than repairing an old one.
 
-!! Safety first | Keep a long line on, clipped to a harness, until your dog’s recall is reliable around distractions. Check local leash laws, and never practise near a road.
+!! Safety first | Keep a long line on, clipped to a harness, until your dog’s recall is reliable around distractions. Check local leash laws, and never practice near a road.
 
 ## Who should play?
 
@@ -263,7 +263,7 @@ seo: Best Brushes for German Shepherds: The Only 3 You Need
 desc: Undercoat rake, slicker brush or de-shedding tool? What each brush does for a German Shepherd’s double coat, how to choose and how to use them.
 kw: best brush for german shepherd
 
-Most brushes glide over the top of a Shepherd’s coat, collect a little fluff and leave the real problem underneath. The loose undercoat is what ends up on your sofa, so that’s what your tools need to reach.
+Most brushes glide over the top of a Shepherd’s coat, collect a little fluff and leave the real problem underneath. The loose undercoat is what ends up on your couch, so that’s what your tools need to reach.
 
 ## The short version
 
@@ -322,8 +322,8 @@ title: The Best Toys for German Shepherds, Sorted by Chewing Style
 root: best-toys-for-german-shepherds
 cats: product-reviews, lifestyle, german-shepherd
 tags: german-shepherd, editors-pick
-image: collie-play
-alt: Border Collie running across a lawn with a rope toy
+image: gsd-ball
+alt: German Shepherd carrying a yellow ball on a rope
 excerpt: Rest in peace to every squeaky toy that lasted four minutes. Work out what kind of player you live with, then buy fewer, better toys.
 seo: Best Toys for German Shepherds, by Chewing Style
 desc: Destroyer, tugger, fetch addict or thinker? The best types of toys for German Shepherds, with safety rules and what to look for before you buy.
@@ -382,8 +382,8 @@ These are types of toy we think suit the breed’s size, strength and habits, ch
 title: How Much Should You Feed a German Shepherd?
 cats: nutrition, german-shepherd
 tags: start-here, german-shepherd
-image: lab-lick
-alt: Chocolate Labrador licking its nose
+image: gsd-waiting
+alt: German Shepherd sitting and looking up at the camera
 excerpt: The chart on the bag is a starting point, not a rule. Here’s how to find the right amount for your dog, and keep it right.
 seo: How Much Should You Feed a German Shepherd?
 desc: How much to feed a German Shepherd puppy, adult or senior: meals per day, how to use the food label and a simple check for a healthy weight.
@@ -395,7 +395,7 @@ Two Shepherds of the same age and weight can need quite different amounts of foo
 
 Find the feeding guide on your dog’s food and look up their weight. For puppies, use expected adult weight if the chart asks for it. Weigh the food on a kitchen scale, because scoops are surprisingly inaccurate.
 
-Choose a food that’s labelled complete and balanced for your dog’s life stage. For Shepherd puppies, look for one suited to **large-breed growth**. The mineral balance and energy content matter while those long bones are developing.
+Choose a food that’s labeled complete and balanced for your dog’s life stage. For Shepherd puppies, look for one suited to **large-breed growth**. The mineral balance and energy content matter while those long bones are developing.
 
 ## Step 2: Check the body, not the bowl
 
@@ -403,7 +403,7 @@ Every two weeks, use your hands:
 
 - **Ribs:** you should feel them easily under a thin layer, like the back of your hand
 - **From above:** a visible waist behind the ribs
-- **From the side:** the belly tucks up towards the back legs
+- **From the side:** the belly tucks up toward the back legs
 
 With all that fur, looking isn’t enough. Feel.
 
@@ -445,8 +445,8 @@ And keep the list of [foods that are dangerous for dogs](/nutrition/dangerous-fo
 title: 9 Everyday Foods That Are Dangerous for Dogs
 cats: nutrition
 tags: start-here
-image: beagle-beach
-alt: Beagle on a leash sitting on sand
+image: gsd-patio
+alt: Older German Shepherd lying on a patio
 excerpt: Some of these are obvious. Some are hiding in your peanut butter. Know the list, and who to call if the worst happens.
 seo: 9 Everyday Foods That Are Dangerous for Dogs
 desc: Chocolate, grapes, xylitol, onions and more: nine common foods that can poison dogs, why they’re dangerous and who to call in an emergency.
@@ -516,11 +516,11 @@ Not sure how much food your dog needs in total? Start with [our feeding guide](/
 title: Living With a Big Dog in a Small Home
 cats: lifestyle
 tags: editors-pick
-image: dog-glasses
-alt: Dog resting with reading glasses on its nose
+image: gsd-indoors
+alt: German Shepherd relaxing indoors beside a staircase
 excerpt: A German Shepherd can be happy in an apartment. It has less to do with square feet than you’d expect, and more to do with your day.
 seo: Can a German Shepherd Live in an Apartment? Yes, If…
-desc: Living with a German Shepherd in an apartment or small home: daily routine, noise, space, neighbours and an honest look at who it suits.
+desc: Living with a German Shepherd in an apartment or small home: daily routine, noise, space, neighbors and an honest look at who it suits.
 kw: german shepherd in an apartment
 
 A big yard doesn’t raise a good dog. Plenty of dogs with half an acre spend the day lying by the back door, waiting for someone to come out. What a Shepherd really wants is you, something to do and a comfortable place to rest.
@@ -529,7 +529,7 @@ So yes, a small home can work. Here’s what makes the difference.
 
 ## Get out properly, every day
 
-Without a yard, every toilet trip is a walk. Plan for three or four outings: two short, and one or two that really count. Rain included. If your building has an elevator, practise sitting quietly in it when it’s empty first.
+Without a yard, every potty trip is a walk. Plan for three or four outings: two short, and one or two that really count. Rain included. If your building has an elevator, practice sitting quietly in it when it’s empty first.
 
 Indoors, use brain games to fill the gaps. Ten minutes on a snuffle mat, a hide-and-seek round or a short training session fits in any living room.
 
@@ -539,12 +539,12 @@ Dogs don’t need a room, but they do need a place where nobody steps over them.
 
 ## Keep the noise down
 
-Shepherds hear everything, including the neighbours’ keys.
+Shepherds hear everything, including the neighbors’ keys.
 
 - Move the bed away from the shared wall or hallway
 - Leave a fan or quiet radio on to soften sudden sounds
 - Reward your dog for noticing a noise and *not* answering it
-- Introduce yourself to your neighbours early, and give them your number
+- Introduce yourself to your neighbors early, and give them your number
 
 If your dog barks or cries when left alone, record a short video. Distress when alone is a welfare problem as well as a noise problem, and it’s worth getting professional help quickly.
 
@@ -552,7 +552,7 @@ If your dog barks or cries when left alone, record a short video. Distress when 
 
 - Store toys in one basket and rotate them
 - Use a wall hook for leashes and a tray for wet paws
-- Choose washable covers in a colour close to your dog’s fur. This is not a joke
+- Choose washable covers in a color close to your dog’s fur. This is not a joke
 - Vacuum little and often
 
 ## Check the paperwork
@@ -571,8 +571,8 @@ You’ll know every tree within a mile. You’ll meet people. And in the evening
 title: Road Trips With Your Dog: A Calm, Safe Plan
 cats: lifestyle
 tags: 
-image: dog-car-window
-alt: Dog leaning out of a car window in the sun
+image: gsd-stick-walk
+alt: German Shepherd carrying a long stick along a quiet road
 caption: It makes a lovely photo, but dogs are safer secured inside the car.
 excerpt: Whether it’s twenty minutes or two days, a good trip starts before you turn the key. Here’s how to travel with a big dog and still like each other.
 seo: Road Trips With Your Dog: A Calm, Safe Plan
@@ -587,7 +587,7 @@ A loose dog can be badly hurt in a crash, and can hurt you. Use a crash-tested h
 
 And the head out of the window? It’s a great picture, but grit and insects can injure eyes and ears, and a sudden stop is dangerous. Open the window a few inches instead.
 
-## Practise before the big day
+## Practice before the big day
 
 1. Sit together in the parked car with treats.
 2. Start the engine, treat, switch it off.
@@ -602,7 +602,7 @@ If every ride ends at the clinic, no wonder they’re suspicious.
 
 ## On the road
 
-**Stop every two to three hours** for water, a toilet break and a few minutes of sniffing. Put the leash on *before* you open the door.
+**Stop every two to three hours** for water, a potty break and a few minutes of sniffing. Put the leash on *before* you open the door.
 
 **Feed lightly.** A small meal three or four hours before you leave is better than breakfast on the ramp.
 

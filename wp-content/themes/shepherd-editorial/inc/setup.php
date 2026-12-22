@@ -36,17 +36,17 @@ add_action(
 
 		add_editor_style( array( 'assets/css/fonts.css', 'assets/css/editor.css' ) );
 
-		// Editorial colour palette in the block editor, so owners pick brand colours.
+		// Editorial color palette in the block editor, so owners pick brand colors.
 		add_theme_support(
 			'editor-color-palette',
 			array(
-				array( 'name' => __( 'Forest', 'shepherd-editorial' ), 'slug' => 'forest', 'color' => '#1d2a23' ),
-				array( 'name' => __( 'Parchment', 'shepherd-editorial' ), 'slug' => 'parchment', 'color' => '#f6f1e7' ),
-				array( 'name' => __( 'Sable', 'shepherd-editorial' ), 'slug' => 'sable', 'color' => '#b07a45' ),
-				array( 'name' => __( 'Ember', 'shepherd-editorial' ), 'slug' => 'ember', 'color' => '#b9532f' ),
-				array( 'name' => __( 'Moss', 'shepherd-editorial' ), 'slug' => 'moss', 'color' => '#56624a' ),
-				array( 'name' => __( 'Slate', 'shepherd-editorial' ), 'slug' => 'slate', 'color' => '#33454f' ),
-				array( 'name' => __( 'Ink', 'shepherd-editorial' ), 'slug' => 'ink', 'color' => '#151a17' ),
+				array( 'name' => __( 'Espresso', 'shepherd-editorial' ), 'slug' => 'espresso', 'color' => '#3b2618' ),
+				array( 'name' => __( 'Cream', 'shepherd-editorial' ), 'slug' => 'cream', 'color' => '#fffbf0' ),
+				array( 'name' => __( 'Oat', 'shepherd-editorial' ), 'slug' => 'oat', 'color' => '#f8eedb' ),
+				array( 'name' => __( 'Amber', 'shepherd-editorial' ), 'slug' => 'amber', 'color' => '#ffc94d' ),
+				array( 'name' => __( 'Olive', 'shepherd-editorial' ), 'slug' => 'olive', 'color' => '#bccf6e' ),
+				array( 'name' => __( 'Tomato', 'shepherd-editorial' ), 'slug' => 'tomato', 'color' => '#f0503c' ),
+				array( 'name' => __( 'Rust', 'shepherd-editorial' ), 'slug' => 'rust', 'color' => '#a8371b' ),
 				array( 'name' => __( 'White', 'shepherd-editorial' ), 'slug' => 'white', 'color' => '#ffffff' ),
 			)
 		);
@@ -54,9 +54,9 @@ add_action(
 		register_nav_menus(
 			array(
 				'primary'         => __( 'Primary navigation', 'shepherd-editorial' ),
-				'utility'         => __( 'Top bar links', 'shepherd-editorial' ),
+				'utility'         => __( 'Extra links (mobile menu)', 'shepherd-editorial' ),
 				'footer_explore'  => __( 'Footer: Explore', 'shepherd-editorial' ),
-				'footer_shop'     => __( 'Footer: Shop & Learn', 'shepherd-editorial' ),
+				'footer_shop'     => __( 'Footer: Learn', 'shepherd-editorial' ),
 				'footer_company'  => __( 'Footer: Company', 'shepherd-editorial' ),
 				'footer_legal'    => __( 'Footer: Legal', 'shepherd-editorial' ),
 			)

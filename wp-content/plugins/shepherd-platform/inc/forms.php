@@ -1,6 +1,6 @@
 <?php
 /**
- * Public form endpoint: newsletter, contact, partnership and Dog of the Week.
+ * Public form endpoint: newsletter, contact, partnership and Submit your story.
  *
  * Forms carry no nonce on purpose: pages are cached, visitors are anonymous, and nothing here
  * acts on a logged-in user's behalf. Spam control: honeypot and rate limits.
@@ -95,21 +95,42 @@ function sup_process_form( WP_REST_Request $req ) {
 
 	if ( 'dog' === $type ) {
 		if ( ! $req->get_param( 'permission' ) ) {
-			return new WP_Error( 'permission', __( 'Please tick the permission box so we’re allowed to share your photo.', 'shepherd-platform' ) );
+			return new WP_Error( 'permission', __( 'Please check the usage-rights box so we’re allowed to share your photo or video.', 'shepherd-platform' ) );
 		}
 		if ( '' === $get( 'dog' ) || '' === $name || '' === $long( 'message' ) ) {
 			return new WP_Error( 'fields', __( 'Please add your dog’s name, your first name and a short story.', 'shepherd-platform' ) );
 		}
-		$photo = sup_store_photo( $req->get_file_params()['photo'] ?? null );
+		$files = $req->get_file_params();
+		$sent  = static fn( $k ) => ! empty( $files[ $k ] ) && UPLOAD_ERR_NO_FILE !== (int) $files[ $k ]['error'];
+		$link  = esc_url_raw( $get( 'video_link', 500 ), array( 'https', 'http' ) );
+		if ( '' !== $get( 'video_link' ) && ! wp_http_validate_url( $link ) ) {
+			return new WP_Error( 'link', __( 'Please check the video link. It should start with https://', 'shepherd-platform' ) );
+		}
+		if ( ! $sent( 'photo' ) && ! $sent( 'video' ) && ! $link ) {
+			return new WP_Error( 'media', __( 'Please add a photo, a video clip or a link to your video.', 'shepherd-platform' ) );
+		}
+		$photo = $sent( 'photo' ) ? sup_store_photo( $files['photo'] ) : 0;
 		if ( is_wp_error( $photo ) ) {
 			return $photo;
 		}
-		$id = sup_save_message( 'Dog of the Week', $name, $email, array( 'Dog' => $get( 'dog' ), 'Age' => $get( 'age', 40 ), 'State or country' => $get( 'place' ), 'Permission to publish' => 'Yes, ' . current_time( 'Y-m-d H:i' ), 'Photo' => wp_get_attachment_url( $photo ), 'Story' => $long( 'message' ) ) );
-		set_post_thumbnail( $id, $photo );
-		if ( $req->get_param( 'subscribe' ) ) {
-			sup_save_lead( $email, $name, 'letter', 'dog-of-the-week', '' );
+		$video = $sent( 'video' ) ? sup_store_video( $files['video'] ) : 0;
+		if ( is_wp_error( $video ) ) {
+			if ( $photo ) {
+				wp_delete_attachment( $photo, true );
+			}
+			return $video;
 		}
-		return esc_html__( 'Thank you! Your dog is in the running. If we feature them, we’ll email you first.', 'shepherd-platform' );
+		$id = sup_save_message( 'Story', $name, $email, array_filter( array( 'Dog' => $get( 'dog' ), 'Age' => $get( 'age', 40 ), 'State or country' => $get( 'place' ), 'Permission to edit and publish' => 'Yes, ' . current_time( 'Y-m-d H:i' ), 'Photo' => $photo ? wp_get_attachment_url( $photo ) : '', 'Video clip' => $video ? wp_get_attachment_url( $video ) : '', 'Video link' => $link, 'Story' => $long( 'message' ) ) ) );
+		if ( $photo ) {
+			set_post_thumbnail( $id, $photo );
+		}
+		if ( $video ) {
+			update_post_meta( $id, '_su_video', $video );
+		}
+		if ( $req->get_param( 'subscribe' ) ) {
+			sup_save_lead( $email, $name, 'letter', 'submit-your-story', '' );
+		}
+		return esc_html__( 'Thank you! Your story is with us. If we feature your dog, we’ll email you first.', 'shepherd-platform' );
 	}
 	return new WP_Error( 'type', __( 'Something went wrong. Please reload the page and try again.', 'shepherd-platform' ) );
 }
@@ -144,9 +165,29 @@ function sup_store_photo( $file ) {
 		return new WP_Error( 'photo', __( 'We couldn’t save the photo. Please try again.', 'shepherd-platform' ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'Dog of the Week submission', 'post_status' => 'private' ), $up['file'] );
+	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'Story submission photo', 'post_status' => 'private' ), $up['file'] );
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $up['file'] ) );
 	return $id;
+}
+
+/** Save an uploaded clip: MP4 or MOV only, checked by content, under a name nobody can guess. */
+function sup_store_video( $file ) {
+	$bad = new WP_Error( 'video', sprintf( /* translators: %d: megabytes */ __( 'That clip can’t be used. Please send an MP4 or MOV up to %d MB, or paste a link to it instead.', 'shepherd-platform' ), floor( sup_video_limit() / MB_IN_BYTES ) ) );
+	if ( ! empty( $file['error'] ) || empty( $file['tmp_name'] ) || ! is_uploaded_file( $file['tmp_name'] ) || $file['size'] > sup_video_limit() ) {
+		return $bad;
+	}
+	$kind = (string) ( new finfo( FILEINFO_MIME_TYPE ) )->file( $file['tmp_name'] );
+	$ext  = array( 'video/mp4' => 'mp4', 'video/x-m4v' => 'mp4', 'video/quicktime' => 'mov' )[ $kind ] ?? '';
+	if ( ! $ext ) {
+		return $bad;
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$file['name'] = 'clip-' . strtolower( wp_generate_password( 20, false ) ) . '.' . $ext;
+	$up           = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => array( 'mp4' => 'video/mp4', 'mov' => 'video/quicktime' ) ) );
+	if ( ! empty( $up['error'] ) ) {
+		return $bad;
+	}
+	return wp_insert_attachment( array( 'post_mime_type' => $up['type'], 'post_title' => 'Story submission clip', 'post_status' => 'private' ), $up['file'] );
 }
 
 /** Create or update a subscriber. */
@@ -281,9 +322,8 @@ add_filter(
 			'callback'             => static function ( $email ) {
 				$n = 0;
 				foreach ( sup_person_posts( $email ) as $p ) {
-					$photo = get_post_thumbnail_id( $p );
-					if ( $photo ) {
-						wp_delete_attachment( $photo, true );
+					foreach ( array_filter( array( get_post_thumbnail_id( $p ), (int) get_post_meta( $p->ID, '_su_video', true ) ) ) as $file ) {
+						wp_delete_attachment( $file, true );
 					}
 					wp_delete_post( $p->ID, true );
 					++$n;

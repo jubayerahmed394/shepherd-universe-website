@@ -656,5 +656,301 @@
    1024,
    681
   ]
+ },
+ "gsd-lying-grass": {
+  "title": "German shepherd dog",
+  "creator": "Ronoli",
+  "creator_url": "https://www.flickr.com/photos/ronoli",
+  "foreign_landing_url": "https://www.flickr.com/photos/ronoli/19924112054",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd lying in long grass with ears up",
+  "size": [
+   1024,
+   683
+  ]
+ },
+ "gsd-resting": {
+  "title": "Sheba",
+  "creator": "Steve Glover",
+  "creator_url": "https://www.flickr.com/photos/sg2012",
+  "foreign_landing_url": "https://www.flickr.com/photos/sg2012/8123084026",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Long-coated black and tan German Shepherd stretched out on a lawn",
+  "size": [
+   1024,
+   683
+  ]
+ },
+ "gsd-snow": {
+  "title": "Sam, German Sheperd Dog",
+  "creator": "Martina Rathgens",
+  "creator_url": "https://www.flickr.com/photos/riviera2008",
+  "foreign_landing_url": "https://www.flickr.com/photos/riviera2008/3320027413",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd sitting in deep snow with flakes on its chest",
+  "size": [
+   602,
+   480
+  ],
+  "changes": "cropped"
+ },
+ "gsd-chew": {
+  "title": "german-shepherd-710174_1280",
+  "creator": "localpups",
+  "creator_url": "https://www.flickr.com/photos/133374862@N02",
+  "foreign_landing_url": "https://www.flickr.com/photos/133374862@N02/20317038670",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Young German Shepherd sitting on grass with a large chew in its mouth",
+  "size": [
+   658,
+   542
+  ],
+  "changes": "cropped"
+ },
+ "gsd-leash": {
+  "title": "3172-german-shepherd-leash",
+  "creator": "localpups",
+  "creator_url": "https://www.flickr.com/photos/133374862@N02",
+  "foreign_landing_url": "https://www.flickr.com/photos/133374862@N02/20314769869",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd walking ahead at the end of a tight leash",
+  "size": [
+   1024,
+   843
+  ]
+ },
+ "gsd-garden-run": {
+  "title": "IMG_0358",
+  "creator": "Perfect Zero",
+  "creator_url": "https://www.flickr.com/photos/perfectzero",
+  "foreign_landing_url": "https://www.flickr.com/photos/perfectzero/204668056",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Long-coated German Shepherd running across a lawn",
+  "size": [
+   800,
+   627
+  ]
+ },
+ "gsd-ball": {
+  "title": "DSC07030",
+  "creator": "sally9258",
+  "creator_url": "https://www.flickr.com/photos/9258photo",
+  "foreign_landing_url": "https://www.flickr.com/photos/9258photo/5156347997",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd carrying a yellow ball on a rope",
+  "size": [
+   1023,
+   741
+  ],
+  "changes": "cropped"
+ },
+ "gsd-waiting": {
+  "title": "113_1357",
+  "creator": "Perfect Zero",
+  "creator_url": "https://www.flickr.com/photos/perfectzero",
+  "foreign_landing_url": "https://www.flickr.com/photos/perfectzero/865732840",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd sitting and looking up at the camera",
+  "size": [
+   800,
+   601
+  ]
+ },
+ "gsd-patio": {
+  "title": "Anna, an 8-year old Alsatian",
+  "creator": "Ewen Roberts",
+  "creator_url": "https://www.flickr.com/photos/donabelandewen",
+  "foreign_landing_url": "https://www.flickr.com/photos/donabelandewen/601082256",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Older German Shepherd lying on a patio",
+  "size": [
+   1024,
+   683
+  ]
+ },
+ "gsd-indoors": {
+  "title": "German Shepherd Dog",
+  "creator": "Andrew Kelley",
+  "creator_url": "https://www.flickr.com/photos/akelley6",
+  "foreign_landing_url": "https://www.flickr.com/photos/akelley6/16809444902",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd relaxing indoors beside a staircase",
+  "size": [
+   1024,
+   683
+  ]
+ },
+ "gsd-stick-walk": {
+  "title": "Caesar",
+  "creator": "Dmitry Kalinin",
+  "creator_url": "https://www.flickr.com/photos/tree_leaf_clover",
+  "foreign_landing_url": "https://www.flickr.com/photos/tree_leaf_clover/5951764304",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd carrying a long stick along a quiet road",
+  "size": [
+   1024,
+   683
+  ]
+ },
+ "gsd-fluffy": {
+  "title": "Sheba",
+  "creator": "Steve Glover",
+  "creator_url": "https://www.flickr.com/photos/sg2012",
+  "foreign_landing_url": "https://www.flickr.com/photos/sg2012/8123067335",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Long-coated German Shepherd with a thick ruff lying on grass",
+  "size": [
+   1024,
+   779
+  ],
+  "changes": "cropped"
+ },
+ "gsd-puppy-ears": {
+  "title": "Contentment at it best!",
+  "creator": "Richard Probst -  Shot in a Frame",
+  "creator_url": "https://www.flickr.com/photos/shotinaframe",
+  "foreign_landing_url": "https://www.flickr.com/photos/shotinaframe/52781698046",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd puppy with soft, folded ears sitting on someone’s lap",
+  "size": [
+   683,
+   614
+  ],
+  "changes": "cropped"
+ },
+ "gsd-puppy-yard": {
+  "title": "Dora the German Shepherd Puppy",
+  "creator": "Rob Keating",
+  "creator_url": "https://www.flickr.com/photos/onemansportsnetwork",
+  "foreign_landing_url": "https://www.flickr.com/photos/onemansportsnetwork/4070328009",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Fluffy German Shepherd puppy standing in the sun with its tongue out",
+  "size": [
+   600,
+   464
+  ],
+  "changes": "cropped"
+ },
+ "gsd-friendly": {
+  "title": "Who's got shepherd face?",
+  "creator": "Liza",
+  "creator_url": "https://www.flickr.com/photos/lizadaly",
+  "foreign_landing_url": "https://www.flickr.com/photos/lizadaly/226760451",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Close view of a red and black German Shepherd with a soft expression",
+  "size": [
+   1024,
+   789
+  ],
+  "changes": "cropped"
+ },
+ "gsd-sitting": {
+  "title": "German Shepherd 'Clara' Deer Park (MD) July 2016",
+  "creator": "Ron Cogswell",
+  "creator_url": "https://www.flickr.com/photos/ronc-photography",
+  "foreign_landing_url": "https://www.flickr.com/photos/ronc-photography/29010500085",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd sitting on grass and watching the camera",
+  "size": [
+   1024,
+   748
+  ],
+  "changes": "cropped"
+ },
+ "gsd-leaves": {
+  "title": "german-shepherd-244936_1280",
+  "creator": "localpups",
+  "creator_url": "https://www.flickr.com/photos/133374862@N02",
+  "foreign_landing_url": "https://www.flickr.com/photos/133374862@N02/20511342081",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd resting on fall leaves",
+  "size": [
+   1024,
+   768
+  ]
+ },
+ "gsd-profile": {
+  "title": "Untitled",
+  "creator": "stevetulk",
+  "creator_url": "https://www.flickr.com/photos/epicsurfgt",
+  "foreign_landing_url": "https://www.flickr.com/photos/epicsurfgt/2098170093",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "Long-coated German Shepherd resting on a lawn in evening light, looking to the side",
+  "size": [
+   1024,
+   683
+  ]
  }
 }

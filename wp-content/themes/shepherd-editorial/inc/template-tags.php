@@ -107,13 +107,15 @@ function sue_kicker( $post = null, $link = true ) {
 	}
 }
 
-/** Accent colour name per section so each section is recognisable. */
+/** Accent color name per section so each section is recognisable. */
 function sue_cat_accent( $slug ) {
 	$map = array(
 		'german-shepherd' => 'sable',
 		'german-shepherds' => 'sable',
 		'training'        => 'moss',
-		'behaviour'       => 'moss',
+		'behavior'        => 'moss',
+		'puppies'         => 'ember',
+		'rescue'          => 'moss',
 		'wellness'        => 'slate',
 		'health'          => 'slate',
 		'nutrition'       => 'ember',
@@ -159,7 +161,7 @@ function sue_section_head( $id, $eyebrow, $title, $link = '', $link_text = '', $
 	printf( '<%1$s class="section-head__title" id="%3$s">%2$s</%1$s>', tag_escape( $tag ), wp_kses( $title, array( 'em' => array(), 'br' => array() ) ), esc_attr( $id ) );
 	echo '</div>';
 	if ( $link ) {
-		printf( '<a class="link-arrow" href="%s">%s<span aria-hidden="true">→</span></a>', esc_url( $link ), esc_html( $link_text ?: __( 'See all', 'shepherd-editorial' ) ) );
+		printf( '<a class="btn btn--line section-head__all" href="%s">%s<span aria-hidden="true">→</span></a>', esc_url( $link ), esc_html( $link_text ?: __( 'See all', 'shepherd-editorial' ) ) );
 	}
 	echo '</header>';
 }
@@ -262,12 +264,41 @@ function sue_icon( $name ) {
 		'tiktok'    => '<path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.2a7.6 7.6 0 0 1-4.2-1.3v6.4A5.8 5.8 0 1 1 10.8 9.6v3.3a2.6 2.6 0 1 0 2.5 2.6V3Z" fill="currentColor"/>',
 		'pinterest' => '<path d="M12 2.5a9.5 9.5 0 0 0-3.5 18.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.5-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.3-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.5 7.1-6.5 3.7 0 6.6 2.7 6.6 6.2 0 3.7-2.3 6.7-5.6 6.7-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A9.5 9.5 0 1 0 12 2.5Z" fill="currentColor"/>',
 		'check'     => '<path d="m5 12.5 4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+		'play'      => '<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.7-.5-1.6 0-1.6.8Z" fill="currentColor"/>',
+		'bone'      => '<path d="M17.2 3.6a2.9 2.9 0 0 0-2.8 3.7L7.3 14.4a2.9 2.9 0 1 0-2.6 4.9 2.9 2.9 0 1 0 4.9-2.6l7.1-7.1a2.9 2.9 0 1 0 2.6-4.9 2.9 2.9 0 0 0-2.1-1.1Z" fill="currentColor"/>',
+		'bowl'      => '<path d="M3 12h18l-1.7 6.2a2 2 0 0 1-1.9 1.5H6.6a2 2 0 0 1-1.9-1.5ZM7 9.5c0-1.5 1.2-2.7 2.7-2.7.5-1.1 1.4-1.8 2.6-1.8 1.4 0 2.6 1 2.8 2.4 1.1.1 1.9 1 1.9 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+		'heart'     => '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.700c0 5.4-7.5 10-7.5 10Z" fill="currentColor"/>',
+		'home'      => '<path d="M4 11.5 12 5l8 6.500V19a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+		'whistle'   => '<path d="M3.5 8.500h10l6.5-2v3.500h-4.200a5.8 5.8 0 1 1-10.6 2.700H3.500Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10.5" cy="13.5" r="1.8" fill="currentColor"/>',
+		'collar'    => '<ellipse cx="12" cy="9.5" rx="8.5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="2.6" fill="currentColor"/>',
+		'camera'    => '<path d="M4 8h3.500l1.3-2.300h6.400L16.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+		'book'      => '<path d="M12 6.500C10 5 7 4.7 4 5v13c3-.3 6 0 8 1.5 2-1.5 5-1.8 8-1.500V5c-3-.3-6 0-8 1.500Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 		'mail'      => '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 	);
 	if ( ! isset( $icons[ $name ] ) ) {
 		return '';
 	}
 	return '<svg class="icon icon--' . esc_attr( $name ) . '" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' . $icons[ $name ] . '</svg>';
+}
+
+/** Sixteen-point sticker badge with an icon in the middle. */
+function sue_burst( $icon ) {
+	$star = '';
+	foreach ( array( 0, 22.5, 45, 67.5 ) as $deg ) {
+		$star .= '<rect x="14" y="14" width="72" height="72" rx="4" transform="rotate(' . $deg . ' 50 50)"/>';
+	}
+	return '<svg class="burst" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="currentColor">' . $star . '</g></svg>' . sue_icon( $icon );
+}
+
+/** The paid guide: price, sales page, checkout address and whether that checkout is open. */
+function sue_guide() {
+	$url = function_exists( 'su_guide_url' ) ? su_guide_url() : '';
+	return array(
+		'price' => function_exists( 'su_setting' ) ? su_setting( 'guide_price', '$27' ) : '$27',
+		'page'  => sue_url( 'owners-guide' ),
+		'url'   => $url,
+		'live'  => $url && su_guide_live(),
+	);
 }
 
 /** Social profile links from the platform plugin settings (or Customizer). */
@@ -293,7 +324,7 @@ function sue_wordmark( $class = '' ) {
 		return;
 	}
 	printf(
-		'<a class="wordmark %1$s" href="%2$s" rel="home"><span class="wordmark__mark" aria-hidden="true">%3$s</span><span class="wordmark__text">Shepherd<em>Universe</em></span></a>',
+		'<a class="wordmark %1$s" href="%2$s" rel="home"><span class="wordmark__mark" aria-hidden="true">%3$s</span><span class="wordmark__text">Shepherd <em>Universe</em></span></a>',
 		esc_attr( $class ),
 		esc_url( home_url( '/' ) ),
 		sue_icon( 'paw' ) // phpcs:ignore WordPress.Security.EscapeOutput

@@ -31,7 +31,7 @@ if ( post_password_required() ) {
 	comment_form(
 		array(
 			'title_reply'  => __( 'Join the conversation', 'shepherd-editorial' ),
-			'class_submit' => 'btn btn--forest',
+			'class_submit' => 'btn',
 		)
 	);
 	?>

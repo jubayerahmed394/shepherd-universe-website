@@ -89,7 +89,7 @@ goodwith: Adults, gentle children
 bestfor: City homes and calm company
 excerpt: A big personality in a small, sturdy body, with health needs you must understand first.
 
-Frenchies descend from small English bulldogs that travelled to France with lace workers in the 19th century. They’re funny, affectionate and content with short walks.
+Frenchies descend from small English bulldogs that traveled to France with lace workers in the 19th century. They’re funny, affectionate and content with short walks.
 
 ## What they’re like to live with
 
@@ -220,7 +220,7 @@ Beagles were bred to hunt hare in packs, so they enjoy company and follow their 
 
 ## What they’re like to live with
 
-Merry, sociable and rarely grumpy. They also bay, a sound your neighbours should probably be warned about.
+Merry, sociable and rarely grumpy. They also bay, a sound your neighbors should probably be warned about.
 
 ## Know before you commit
 

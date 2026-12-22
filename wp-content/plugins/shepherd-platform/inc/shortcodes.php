@@ -7,6 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/** Largest video clip we accept, in bytes. */
+function sup_video_limit() {
+	return (int) min( 50 * MB_IN_BYTES, wp_max_upload_size() );
+}
+
 /** Opening form markup shared by every form. */
 function sup_form_open( $type, $class = '', $upload = false ) {
 	static $n = 0;
@@ -49,7 +54,7 @@ add_shortcode(
 			$html .= sup_field( __( 'First name (optional)', 'shepherd-platform' ), 'name', 'text', 'autocomplete="given-name"' );
 		}
 		$html .= '<div class="su-form__row">' . sup_field( __( 'Email address', 'shepherd-platform' ), 'email', 'email', 'required autocomplete="email" placeholder="you@example.com"' ) . '<button class="btn btn--sable" type="submit">' . esc_html( $a['button'] ) . '</button></div>';
-		return $html . '<p class="su-form__hint">' . esc_html__( 'You’ll also get our weekly email. Unsubscribe any time. See our', 'shepherd-platform' ) . ' ' . sup_privacy_link() . '.</p></form>';
+		return $html . '<p class="su-form__hint">' . ( 'letter' === $a['lead'] ? esc_html__( 'One email a week. Unsubscribe any time. See our', 'shepherd-platform' ) : esc_html__( 'You’ll also get our weekly email. Unsubscribe any time. See our', 'shepherd-platform' ) ) . ' ' . sup_privacy_link() . '.</p></form>';
 	}
 );
 
@@ -82,23 +87,51 @@ add_shortcode(
 		return sup_form_open( 'dog', '', true ) . '<div class="su-form__grid">' . sup_field( 'Dog’s name', 'dog', 'text', 'required' ) . sup_field( 'Dog’s age', 'age' )
 			. sup_field( 'Your first name', 'name', 'text', 'required autocomplete="given-name"' ) . sup_field( 'State or country', 'place' ) . '</div>'
 			. sup_field( 'Email address', 'email', 'email', 'required autocomplete="email"' )
-			. sup_field( 'Photo (JPG, PNG or WebP, up to 8 MB)', 'photo', 'file', 'required accept="image/jpeg,image/png,image/webp"' )
+			. '<fieldset class="su-media"><legend>Photo or video (add at least one)</legend><div class="su-form__grid">'
+			. sup_field( 'Photo (JPG, PNG or WebP, up to 8 MB)', 'photo', 'file', 'accept="image/jpeg,image/png,image/webp" data-max="' . ( 8 * MB_IN_BYTES ) . '"' )
+			. sup_field( sprintf( 'Video clip (MP4 or MOV, up to %d MB)', floor( sup_video_limit() / MB_IN_BYTES ) ), 'video', 'file', 'accept="video/mp4,video/quicktime,.mp4,.mov" data-max="' . sup_video_limit() . '"' ) . '</div>'
+			. sup_field( 'Or a link to your video', 'video_link', 'url', 'placeholder="https:// Facebook, Instagram, TikTok, YouTube or Google Drive"' ) . '</fieldset>'
 			. sup_field( 'Tell us about your dog', 'message', 'textarea', 'required placeholder="How you met, a funny habit, a hard time you got through together…"' )
-			. '<label class="su-check"><input type="checkbox" name="permission" value="1" required><span>I took this photo or have the right to share it, and Shepherd Universe may publish the photo and story on its website, newsletter and social pages with our first names.</span></label>'
+			. '<label class="su-check"><input type="checkbox" name="permission" value="1" required><span><strong>Usage rights:</strong> I took this photo or video, or have the right to share it. Shepherd Universe may edit and publish it with my story on its website, newsletter and social pages, using our first names. I can ask for it to be taken down at any time.</span></label>'
 			. '<label class="su-check"><input type="checkbox" name="subscribe" value="1"><span>Send me the free weekly email too (optional)</span></label><p></p>'
-			. '<button class="btn" type="submit">Send my dog’s story</button><p class="su-form__hint">We remove location data from your photo. See our ' . sup_privacy_link() . '.</p></form>';
+			. '<button class="btn" type="submit">Submit your story</button><p class="su-form__hint">We remove location data from photos and email you before anything is published. See our ' . sup_privacy_link() . '.</p></form>';
 	}
 );
 
-/** [su_gumroad]: buy button when the product exists, else a waitlist form. */
+/** [su_bundle]: price and buy button while the shop is open, else the price and a “tell me” form. */
+function sup_bundle_box() {
+	$price = su_setting( 'guide_price', '$27' );
+	$note  = su_setting( 'guide_price_note' );
+	$html  = '<div class="price-box" id="buy"><p class="price-box__price">' . esc_html( $price ) . '</p>' . ( $note ? '<p>' . esc_html( $note ) . '</p>' : '' );
+	if ( su_guide_live() ) {
+		return $html . '<a class="btn btn--olive" href="' . esc_url( su_guide_url() ) . '">Buy the bundle for ' . esc_html( $price ) . '</a><p class="su-form__hint">Secure checkout on our Shopify store. Your PDFs are ready right after payment, and we email them to you too.</p></div>';
+	}
+	return $html . '<p><strong>Checkout opens soon.</strong> Leave your email and we’ll send you the link the day it does.</p>' . do_shortcode( '[su_newsletter lead="guide-waitlist" source="owners-guide" style="stacked" button="Tell me when it opens"]' ) . '</div>';
+}
+add_shortcode( 'su_bundle', 'sup_bundle_box' );
+add_shortcode( 'su_gumroad', 'sup_bundle_box' ); // Older pages.
+
+/** Short credit line for a photo, or an empty string when none is stored. */
+function su_photo_credit( $attachment_id ) {
+	$c = json_decode( (string) get_post_meta( $attachment_id, '_su_image_credit', true ), true );
+	if ( ! is_array( $c ) || empty( $c['foreign_landing_url'] ) ) {
+		return '';
+	}
+	$names = array( 'by' => 'CC BY', 'by-sa' => 'CC BY-SA', 'cc0' => 'CC0', 'pdm' => 'Public domain' );
+	$lic   = ( $names[ $c['license'] ] ?? strtoupper( $c['license'] ) ) . ( in_array( $c['license'], array( 'by', 'by-sa' ), true ) ? ' ' . $c['license_version'] : '' );
+	return 'Photo: <a href="' . esc_url( $c['foreign_landing_url'] ) . '" rel="noopener">' . esc_html( ! empty( $c['creator'] ) ? $c['creator'] : ucfirst( (string) $c['source'] ) ) . '</a>, <a href="' . esc_url( $c['license_url'] ) . '" rel="license noopener">' . esc_html( $lic ) . '</a>' . ( ! empty( $c['changes'] ) ? ', ' . esc_html( $c['changes'] ) : '' );
+}
+
+/** [su_photo_credits]: every credited photo in the media library. */
 add_shortcode(
-	'su_gumroad',
+	'su_photo_credits',
 	static function () {
-		$url = su_setting( 'gumroad_url' );
-		if ( ! $url ) {
-			return '<div class="price-box"><p class="eyebrow">Coming soon</p><p>The guide isn’t on sale yet. Leave your email and you’ll hear first, with the early-bird price.</p>' . do_shortcode( '[su_newsletter lead="guide-waitlist" source="owners-guide" style="stacked" button="Join the waitlist"]' ) . '</div>';
+		$seen = array();
+		foreach ( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 300, 'meta_key' => '_su_image_credit', 'orderby' => 'title', 'order' => 'ASC' ) ) as $a ) { // phpcs:ignore WordPress.DB.SlowDBQuery
+			$c = json_decode( (string) get_post_meta( $a->ID, '_su_image_credit', true ), true );
+			$seen[ $c['foreign_landing_url'] ?? $a->ID ] = '<li>' . esc_html( ( $c['alt'] ?? '' ) ?: $a->post_title ) . '. ' . su_photo_credit( $a->ID ) . '</li>';
 		}
-		return '<div class="price-box"><p class="price-box__price">' . esc_html( su_setting( 'guide_price', '$14' ) ) . '</p>' . ( su_setting( 'guide_price_note' ) ? '<p>' . esc_html( su_setting( 'guide_price_note' ) ) . '</p>' : '' ) . '<a class="btn btn--sable" href="' . esc_url( $url ) . '">Buy the guide</a><p class="su-form__hint">Secure checkout and instant download on Gumroad.</p></div>';
+		return '<ul class="credits">' . implode( '', $seen ) . '</ul><p>Some pictures are cropped or cut out from their background to fit the page.</p>';
 	}
 );
 

@@ -31,16 +31,19 @@ function sup_fields() {
 			'mail_list_free-guide' => array( 'List ID: free guide', 'text', '' ),
 			'mail_list_reset'      => array( 'List ID: 30-Day Reset', 'text', '' ),
 			'mail_list_quiz'       => array( 'List ID: quiz', 'text', '' ),
-			'mail_list_guide-waitlist' => array( 'List ID: Owner’s Guide waitlist', 'text', '' ),
+			'mail_list_guide-waitlist' => array( 'List ID: guide bundle waitlist', 'text', '' ),
+			'mail_list_shop-waitlist'  => array( 'List ID: shop launch', 'text', '' ),
 		),
 		'Free downloads'        => array(
 			'file_free-guide' => array( 'Free guide PDF URL', 'url', 'Copy the file URL from the Media Library.' ),
 			'file_reset'      => array( '30-Day Reset calendar PDF URL', 'url', '' ),
 		),
-		'Owner’s Guide (Gumroad)' => array(
-			'gumroad_url'      => array( 'Gumroad product URL', 'url', 'Until this is filled in, the sales page shows a waitlist form instead of a buy button.' ),
-			'guide_price'      => array( 'Price now', 'text', 'For example $14' ),
-			'guide_price_note' => array( 'Price note', 'text', 'For example: Early-bird price until 2 February, then $19' ),
+		'Guide bundle and gear store' => array(
+			'guide_price'      => array( 'Bundle price', 'text', 'Must match the price in your shop. For example $27' ),
+			'guide_price_note' => array( 'Price note', 'text', 'Optional. For example: Launch price until February 2' ),
+			'guide_url'        => array( 'Bundle product page', 'url', 'Empty = the Shopify bundle page. The site checks it every hour and shows the buy button only while customers can open it. Remove the store password in Shopify to switch the button on.' ),
+			'guide_checkout'   => array( 'Direct checkout link', 'url', 'Empty = the Shopify checkout with one bundle in the cart.' ),
+			'store_url'        => array( 'LoyalPawCo store', 'url', 'Checked every hour too. While the store is closed, visitors are sent to the gear guides.' ),
 		),
 		'Affiliate programs'    => array(
 			'amazon_us' => array( 'Amazon.com tracking ID', 'text', 'Added automatically to every /go/ link that points to amazon.com.' ),
@@ -53,7 +56,7 @@ function sup_fields() {
 			'meta_pixel' => array( 'Meta Pixel ID', 'text', 'Numbers only' ),
 		),
 		'Store'                 => array(
-			'checkout_enabled' => array( 'Allow customers to buy physical products on this site', 'checkbox', 'Leave off until a payment provider has approved your account. While off, own products show “Coming soon”; affiliate and Gumroad products still work.' ),
+			'checkout_enabled' => array( 'Allow customers to buy physical products on this site', 'checkbox', 'Leave off until a payment provider has approved your account. While off, own products show “Coming soon”; affiliate links and the guide bundle still work.' ),
 		),
 	);
 }
@@ -157,7 +160,8 @@ function sup_checklist() {
 		array( 'Free guide PDF is linked', (bool) su_setting( 'file_free-guide' ), $set ),
 		array( 'Reset calendar PDF is linked', (bool) su_setting( 'file_reset' ), $set ),
 		array( 'Email platform connected', su_setting( 'mail_provider' ) && su_setting( 'mail_api_key' ), $set ),
-		array( 'Gumroad product URL added', (bool) su_setting( 'gumroad_url' ), $set ),
+		array( 'Guide bundle checkout is open to customers (Shopify store password removed)', su_guide_live(), $set ),
+		array( 'LoyalPawCo store is open to customers', su_link_live( su_setting( 'store_url', SUP_STORE ) ), $set ),
 		array( 'Amazon tracking ID added', (bool) su_setting( 'amazon_us' ), $set ),
 		array( 'Google Analytics 4 connected', (bool) su_setting( 'ga4_id' ), $set ),
 		array( 'Search engines allowed', '1' === (string) get_option( 'blog_public' ), admin_url( 'options-reading.php' ) ),
@@ -176,6 +180,7 @@ function sup_home_page() {
 		'Edit pages'                 => 'edit.php?post_type=page',
 		'Homepage & brand text'      => 'customize.php?autofocus[panel]=sue_panel',
 		'Menus'                      => 'nav-menus.php',
+		'Reels'                      => 'edit.php?post_type=su_reel',
 		'Breed profiles'             => 'edit.php?post_type=su_breed',
 		'Affiliate & campaign links' => 'edit.php?post_type=su_link',
 		'Products'                   => 'edit.php?post_type=product',

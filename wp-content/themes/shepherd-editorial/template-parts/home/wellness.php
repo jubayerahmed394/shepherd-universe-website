@@ -1,34 +1,38 @@
 <?php
 /**
- * Wellness & nutrition: two editorial columns.
+ * Wellness and nutrition.
  *
  * @package ShepherdEditorial
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$sue_cols = array(
-	'wellness'  => array( __( 'Wellness', 'shepherd-editorial' ), sue_posts( array( 'posts_per_page' => 3, 'category_name' => 'wellness' ) ) ),
-	'nutrition' => array( __( 'Nutrition', 'shepherd-editorial' ), sue_posts( array( 'posts_per_page' => 3, 'category_name' => 'nutrition' ) ) ),
-);
-if ( ! $sue_cols['wellness'][1] && ! $sue_cols['nutrition'][1] ) {
+$sue_well = sue_posts( array( 'posts_per_page' => 3, 'category_name' => 'wellness' ) );
+$sue_food = sue_posts( array( 'posts_per_page' => 2, 'category_name' => 'nutrition' ) );
+if ( ! $sue_well ) {
 	return;
 }
+$sue_lead = array_shift( $sue_well );
 ?>
 <section class="section" aria-labelledby="wellness-title">
 	<div class="container">
-		<?php sue_section_head( 'wellness-title', __( 'Wellness & nutrition', 'shepherd-editorial' ), __( 'A healthier dog, <em>season by season</em>', 'shepherd-editorial' ) ); ?>
-		<div class="columns-2">
-			<?php foreach ( $sue_cols as $sue_slug => $sue_col ) : ?>
-				<?php if ( ! $sue_col[1] ) { continue; } ?>
-				<div class="column-block">
-					<h3 class="column-block__title"><a href="<?php echo esc_url( sue_url( $sue_slug ) ); ?>"><?php echo esc_html( $sue_col[0] ); ?> <span aria-hidden="true">→</span></a></h3>
-					<?php sue_card( array_shift( $sue_col[1] ), 'card', array( 'size' => 'sue-wide', 'dek' => true ) ); ?>
-					<?php foreach ( $sue_col[1] as $sue_p ) : ?>
-						<?php sue_card( $sue_p, 'text', array( 'dek' => false ) ); ?>
+		<?php sue_section_head( 'wellness-title', __( 'Owner Care Guide', 'shepherd-editorial' ), __( 'Wellness for the <em>long haul</em>', 'shepherd-editorial' ), sue_url( 'wellness' ), __( 'View all Wellness', 'shepherd-editorial' ) ); ?>
+		<div class="care">
+			<div class="care__lead"><?php sue_card( $sue_lead, 'overlay', array( 'size' => 'sue-wide' ) ); ?></div>
+			<div class="care__col">
+				<?php foreach ( $sue_well as $sue_p ) : ?>
+					<?php sue_card( $sue_p, 'horizontal', array( 'dek' => false ) ); ?>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $sue_food ) : ?>
+				<div class="care__food">
+					<h3 class="care__food-title"><span class="dot-icon"><?php echo sue_icon( 'bowl' ); // phpcs:ignore ?></span><?php esc_html_e( 'Nutrition', 'shepherd-editorial' ); ?></h3>
+					<?php foreach ( $sue_food as $sue_p ) : ?>
+						<?php sue_card( $sue_p, 'card' ); ?>
 					<?php endforeach; ?>
+					<a class="link-line" href="<?php echo esc_url( sue_url( 'nutrition' ) ); ?>"><?php esc_html_e( 'View all Nutrition', 'shepherd-editorial' ); ?></a>
 				</div>
-			<?php endforeach; ?>
+			<?php endif; ?>
 		</div>
 		<p class="note"><?php esc_html_e( 'Health articles are general information, not veterinary advice. If your dog seems unwell, call your vet.', 'shepherd-editorial' ); ?></p>
 	</div>

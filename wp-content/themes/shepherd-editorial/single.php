@@ -12,7 +12,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$sue_reviewer = get_post_meta( get_the_ID(), 'su_reviewed_by', true );
-	$sue_medical  = has_category( array( 'wellness', 'health', 'nutrition' ) );
+	$sue_medical  = has_category( array( 'wellness', 'nutrition' ) );
 	$sue_caption  = get_post_meta( get_the_ID(), '_su_hero_caption', true ) ?: ( has_post_thumbnail() ? wp_get_attachment_caption( get_post_thumbnail_id() ) : '' );
 	$sue_content  = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$sue_toc      = sue_toc( $sue_content );
@@ -35,7 +35,7 @@ while ( have_posts() ) :
 			</div>
 			<?php if ( $sue_medical ) : ?>
 				<p class="review-note">
-					<?php echo sue_icon( 'check' ); // phpcs:ignore ?>
+					<?php if ( ! $sue_reviewer ) : ?><span class="pill-tag"><?php esc_html_e( 'Owner Care Guide', 'shepherd-editorial' ); ?></span><?php endif; ?>
 					<?php
 					if ( $sue_reviewer ) {
 						/* translators: %s: reviewer name and credentials */
@@ -51,7 +51,8 @@ while ( have_posts() ) :
 		<?php if ( has_post_thumbnail() ) : ?>
 			<figure class="article__hero container container--wide">
 				<?php the_post_thumbnail( 'sue-wide', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 1400px) 100vw, 1400px' ) ); ?>
-				<?php if ( $sue_caption ) : ?><figcaption><?php echo esc_html( $sue_caption ); ?></figcaption><?php endif; ?>
+				<?php $sue_credit = function_exists( 'su_photo_credit' ) ? su_photo_credit( get_post_thumbnail_id() ) : ''; ?>
+				<?php if ( $sue_caption || $sue_credit ) : ?><figcaption><?php echo esc_html( $sue_caption ) . ' ' . wp_kses_post( $sue_credit ); ?></figcaption><?php endif; ?>
 			</figure>
 		<?php endif; ?>
 
@@ -65,7 +66,7 @@ while ( have_posts() ) :
 				<?php endif; ?>
 				<div class="aside-cta">
 					<p class="aside-cta__title"><?php esc_html_e( 'Free: 10 Mistakes New Shepherd Owners Make', 'shepherd-editorial' ); ?></p>
-					<a class="btn btn--ember btn--sm" href="<?php echo esc_url( sue_url( 'free-guide' ) ); ?>"><?php esc_html_e( 'Get the PDF', 'shepherd-editorial' ); ?></a>
+					<a class="btn btn--sm" href="<?php echo esc_url( sue_url( 'free-guide' ) ); ?>"><?php esc_html_e( 'Get the PDF', 'shepherd-editorial' ); ?></a>
 				</div>
 			</aside>
 			<div class="article__body prose">

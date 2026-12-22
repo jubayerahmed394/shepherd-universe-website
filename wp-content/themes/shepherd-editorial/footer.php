@@ -9,6 +9,31 @@ defined( 'ABSPATH' ) || exit;
 ?>
 </main>
 
+<section class="standards" aria-labelledby="standards-title">
+	<div class="container">
+		<div class="standards__box">
+			<div class="standards__intro">
+				<h2 class="standards__title" id="standards-title"><?php esc_html_e( 'Editorial Standards & About', 'shepherd-editorial' ); ?></h2>
+				<p><?php esc_html_e( 'An independent magazine that grew out of a Facebook page for German Shepherd people.', 'shepherd-editorial' ); ?> <a href="<?php echo esc_url( sue_url( 'about' ) ); ?>"><?php esc_html_e( 'About us', 'shepherd-editorial' ); ?></a></p>
+			</div>
+			<ul class="standards__list">
+				<li><?php echo sue_icon( 'book' ); // phpcs:ignore ?><span><?php esc_html_e( 'Research-backed, and we say so when experts disagree', 'shepherd-editorial' ); ?></span></li>
+				<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Brands can’t buy a good review', 'shepherd-editorial' ); ?></span></li>
+				<li><?php echo sue_icon( 'heart' ); // phpcs:ignore ?><span><?php esc_html_e( 'Reader photos only with permission', 'shepherd-editorial' ); ?></span></li>
+			</ul>
+			<a class="btn btn--line" href="<?php echo esc_url( sue_url( 'editorial-policy' ) ); ?>"><?php esc_html_e( 'Read our standards', 'shepherd-editorial' ); ?></a>
+		</div>
+	</div>
+</section>
+
+<nav class="topic-strip" aria-label="<?php esc_attr_e( 'Popular topics', 'shepherd-editorial' ); ?>">
+	<ul class="container">
+		<?php foreach ( array( 'puppies' => array( __( 'Puppies', 'shepherd-editorial' ), 'paw' ), 'training' => array( __( 'Training', 'shepherd-editorial' ), 'whistle' ), 'wellness' => array( __( 'Wellness', 'shepherd-editorial' ), 'heart' ), 'nutrition' => array( __( 'Nutrition', 'shepherd-editorial' ), 'bowl' ), 'rescue' => array( __( 'Rescue', 'shepherd-editorial' ), 'home' ), 'product-reviews' => array( __( 'Gear', 'shepherd-editorial' ), 'collar' ) ) as $sue_slug => $sue_t ) : ?>
+			<li><a href="<?php echo esc_url( sue_url( $sue_slug ) ); ?>"><?php echo esc_html( $sue_t[0] ); ?><span class="dot-icon"><?php echo sue_icon( $sue_t[1] ); // phpcs:ignore ?></span></a></li>
+		<?php endforeach; ?>
+	</ul>
+</nav>
+
 <footer class="footer">
 	<div class="container footer__top">
 		<div class="footer__brand">
@@ -20,8 +45,8 @@ defined( 'ABSPATH' ) || exit;
 			<h2 class="footer__heading"><?php esc_html_e( 'Explore', 'shepherd-editorial' ); ?></h2>
 			<?php sue_menu( 'footer_explore', 'footer__menu' ); ?>
 		</nav>
-		<nav class="footer__col" aria-label="<?php esc_attr_e( 'Shop and learn', 'shepherd-editorial' ); ?>">
-			<h2 class="footer__heading"><?php esc_html_e( 'Shop & learn', 'shepherd-editorial' ); ?></h2>
+		<nav class="footer__col" aria-label="<?php esc_attr_e( 'Learn', 'shepherd-editorial' ); ?>">
+			<h2 class="footer__heading"><?php esc_html_e( 'Learn', 'shepherd-editorial' ); ?></h2>
 			<?php sue_menu( 'footer_shop', 'footer__menu' ); ?>
 		</nav>
 		<nav class="footer__col" aria-label="<?php esc_attr_e( 'Company', 'shepherd-editorial' ); ?>">

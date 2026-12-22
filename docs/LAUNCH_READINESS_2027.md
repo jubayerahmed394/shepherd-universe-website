@@ -12,7 +12,7 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Breed profiles | 10 |
 | Pages | Homepage, 8 topic hubs, Shop, Academy, Digital Products, Club, Partnerships, About, Contact, policies |
 | Campaign pages | Free guide, 30-Day Reset, quiz, Dog of the Week, brush and toy guides, Owner's Guide waitlist |
-| Shop | 10 gear picks (affiliate) and 3 digital guides. Cart and checkout are closed |
+| Shop | 10 gear picks (affiliate), 2 free downloads and the $27 bundle, which is sold on Shopify. Cart and checkout here are closed. Hidden from the menu until launch |
 | Downloads | “10 Mistakes” PDF (14 pages) and Reset calendar PDF (2 pages) |
 | Facebook links | 9 short links, `/fb/d02/` to `/fb/d29/`, with click counts |
 
@@ -31,14 +31,16 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Item | Where it goes | Without it |
 |---|---|---|
 | Email platform (MailerLite or Kit) API key | Shepherd Universe → Settings | Sign-ups are saved on the site, but no weekly or Reset emails go out |
-| Finished Owner's Guide PDF and its Gumroad link | Settings | The page stays a waitlist |
-| Payout check: can Gumroad pay you in Bangladesh, and through Payoneer? | Confirm with both companies | Don't start selling |
+| Shopify store “Shepherd Gear”: remove the storefront password | Shopify → Online Store → Preferences | The $27 button opens a waitlist. It switches to checkout by itself within an hour of the store opening |
+| LoyalPawCo store: open it, or give the right address | Settings → store address | The card says the store is getting ready |
+| Payout check: which Shopify payment provider can pay you in Bangladesh | Confirm with the provider | Don't start selling |
 | Amazon Associates ID | Settings | Links work but earn nothing |
 | Google Analytics 4 ID | Settings | No visitor statistics |
 | Contact email on the domain | Settings | Form messages go to the site administrator's email |
 | Vet or qualified reviewer | Health articles | Articles say “general information” and name no reviewer |
 
 ## Before opening: owner checks
+0. Confirm you may use the footage and covers of the four Reels on the homepage (Shepherd Universe → Reels).
 1. Read the bloat, dangerous foods, feeding and exercise articles. No vet has reviewed them.
 2. Read the privacy policy, terms and affiliate disclosure. They are plain-language drafts, not legal advice.
 3. The gear pages use drawings and link to Amazon searches, not specific products. Pick products you trust, then change them under Shepherd Universe → Links.

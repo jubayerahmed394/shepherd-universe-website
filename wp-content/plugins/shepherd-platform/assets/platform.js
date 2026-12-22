@@ -18,9 +18,16 @@
 		form.addEventListener( 'submit', function ( e ) {
 			e.preventDefault();
 			var btn = form.querySelector( '[type=submit]' );
+			var big = all( 'input[type=file][data-max]', form ).filter( function ( f ) { return f.files[ 0 ] && f.files[ 0 ].size > +f.dataset.max; } )[ 0 ];
+			if ( big ) {
+				notice( form, false, 'That file is too large. The limit is ' + Math.floor( big.dataset.max / 1048576 ) + ' MB. For a longer video, paste a link instead.' );
+				big.focus();
+				return;
+			}
 			var data = new FormData( form );
 			data.append( 'su_js', '1' );
 			btn.disabled = true;
+			if ( all( 'input[type=file]', form ).some( function ( f ) { return f.files.length; } ) ) { notice( form, true, 'Sending your files. Please keep this page open…' ); }
 			fetch( form.action, { method: 'POST', body: data, credentials: 'omit' } )
 				.then( function ( r ) { return r.json(); } )
 				.then( function ( r ) {

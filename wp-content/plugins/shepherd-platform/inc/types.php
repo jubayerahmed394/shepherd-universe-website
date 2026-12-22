@@ -30,6 +30,7 @@ function sup_register_types() {
 		'capabilities' => $admin,
 	);
 	register_post_type( 'su_link', array( 'labels' => array( 'name' => 'Links', 'singular_name' => 'Link', 'add_new_item' => 'Add link', 'edit_item' => 'Edit link' ), 'supports' => array( 'title', 'slug' ) ) + $private );
+	register_post_type( 'su_reel', array( 'labels' => array( 'name' => 'Reels', 'singular_name' => 'Reel', 'add_new_item' => 'Add Reel', 'edit_item' => 'Edit Reel', 'featured_image' => 'Reel cover (tall photo)' ), 'supports' => array( 'title', 'thumbnail', 'page-attributes' ) ) + $private );
 	$no_new                 = $private;
 	$no_new['capabilities'] = array( 'create_posts' => 'do_not_allow' ) + $admin;
 	register_post_type( 'su_lead', array( 'labels' => array( 'name' => 'Subscribers', 'singular_name' => 'Subscriber', 'edit_item' => 'Subscriber' ), 'supports' => array( 'title' ) ) + $no_new );
@@ -56,6 +57,7 @@ add_action(
 	'add_meta_boxes',
 	static function () {
 		add_meta_box( 'su_breed', 'Breed facts', 'sup_breed_box', 'su_breed', 'normal', 'high' );
+		add_meta_box( 'su_reel', 'Reel link', 'sup_reel_box', 'su_reel', 'normal', 'high' );
 		add_meta_box( 'su_article', 'Shepherd article options', 'sup_article_box', 'post', 'side' );
 	}
 );
@@ -68,10 +70,16 @@ function sup_breed_box( $post ) {
 	}
 }
 
+/** Reel link box. */
+function sup_reel_box( $post ) {
+	wp_nonce_field( 'sup_meta', 'sup_meta_nonce' );
+	echo '<p><label for="_su_reel_url"><strong>Address of the Reel on Facebook</strong></label><input class="widefat" type="url" id="_su_reel_url" name="_su_reel_url" placeholder="https://www.facebook.com/reel/…" value="' . esc_attr( get_post_meta( $post->ID, '_su_reel_url', true ) ) . '"><span class="description">The homepage shows the first four Reels with a link. “Order” decides which come first.</span></p>';
+}
+
 /** Article options box. */
 function sup_article_box( $post ) {
 	wp_nonce_field( 'sup_meta', 'sup_meta_nonce' );
-	echo '<p><label for="su_reviewed_by"><strong>Medically reviewed by</strong></label><input class="widefat" id="su_reviewed_by" name="su_reviewed_by" placeholder="Dr Jane Doe, DVM" value="' . esc_attr( get_post_meta( $post->ID, 'su_reviewed_by', true ) ) . '"><span class="description">Only a licensed vet who really reviewed the article.</span></p>';
+	echo '<p><label for="su_reviewed_by"><strong>Medically reviewed by</strong></label><input class="widefat" id="su_reviewed_by" name="su_reviewed_by" placeholder="Name, DVM" value="' . esc_attr( get_post_meta( $post->ID, 'su_reviewed_by', true ) ) . '"><span class="description">Only a licensed vet who really reviewed the article.</span></p>';
 	echo '<p><label for="_su_root_slug"><strong>Short top-level address</strong></label><input class="widefat" id="_su_root_slug" name="_su_root_slug" value="' . esc_attr( get_post_meta( $post->ID, '_su_root_slug', true ) ) . '"><span class="description">Optional. “best-brushes” makes the article live at /best-brushes/.</span></p>';
 }
 
@@ -79,6 +87,10 @@ add_action(
 	'save_post',
 	static function ( $post_id ) {
 		if ( ! isset( $_POST['sup_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['sup_meta_nonce'] ), 'sup_meta' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+		if ( 'su_reel' === get_post_type( $post_id ) ) {
+			update_post_meta( $post_id, '_su_reel_url', esc_url_raw( wp_unslash( $_POST['_su_reel_url'] ?? '' ), array( 'https' ) ) );
 			return;
 		}
 		$keys = 'su_breed' === get_post_type( $post_id ) ? array_keys( sup_breed_fields() ) : ( 'post' === get_post_type( $post_id ) ? array( 'su_reviewed_by', '_su_root_slug' ) : array() );
@@ -141,6 +153,16 @@ add_filter(
 	},
 	20,
 	3
+);
+
+/** The homepage and the article list don’t belong in search results. */
+add_action(
+	'pre_get_posts',
+	static function ( $q ) {
+		if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
+			$q->set( 'post__not_in', array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ) );
+		}
+	}
 );
 
 /** One address per article: send every other category path to the main one. */

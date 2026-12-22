@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-22: Warm redesign (theme 1.1.0, plugin 1.1.0)
+Safety branch: `backup/before-warm-redesign`. Site stays in maintenance mode.
+### Added
+- Cream, espresso, amber and olive design with Fredoka and Nunito Sans, on every page type, the PDFs and their covers.
+- Homepage: hero story button, topic tiles, Reels, Puppies, Rescue, Recommended Gear & Tools ($27 bundle, LoyalPawCo, launch waitlist), Editorial Standards & About band.
+- Puppies and Rescue hubs with 5 new articles; Photo Credits page; Reels editor in the admin.
+- Story form: video clip (up to 50 MB) or link, and a usage-rights checkbox.
+- Store check every hour: checkout and LoyalPawCo buttons appear only when those shops answer.
+### Removed
+- Shepherd Soul link, header social icons, Shop menu tab, "Vet-checked", follower counts, Gumroad wording, all placeholder strings.
+
 ## 2026-12-12: Editorial pass 2, de-templating (theme 0.6.0), awaiting owner review
 Not deployed. Maintenance mode and WooCommerce "coming soon" stay on; auto-deploy stays off.
 ### Changed

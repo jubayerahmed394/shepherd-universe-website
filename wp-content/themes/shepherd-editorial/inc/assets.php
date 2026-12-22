@@ -51,10 +51,10 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		foreach ( array( 'fraunces.woff2', 'manrope.woff2' ) as $font ) {
+		foreach ( array( 'fredoka.woff2', 'nunitosans.woff2' ) as $font ) {
 			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( SUE_URI . '/assets/fonts/' . $font ) );
 		}
-		echo '<meta name="theme-color" content="#1d2a23">' . "\n";
+		echo '<meta name="theme-color" content="#fffbf0">' . "\n";
 	},
 	1
 );

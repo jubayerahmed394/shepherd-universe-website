@@ -29,13 +29,13 @@ Clip on a longer line, find a safe patch of grass away from traffic, and let you
 
 ++ Long line safety | Use a line of 15 to 30 feet clipped to a harness, never to a collar, because a sudden stop at full speed can hurt your dog’s neck. Don’t wrap the line around your hand, and keep it clear of other people and dogs.
 
-## 3. Practise one skill on the move
+## 3. Practice one skill on the move
 
 Ask for one simple thing at regular points along the way, such as a sit at every corner. It takes five seconds and teaches your dog that listening to you is normal outdoors too, not just in the kitchen.
 
 Good choices for a walk:
 
-- A sit at every kerb
+- A sit at every curb
 - Eye contact before crossing the road
 - Ten steps of walking close beside you
 - “This way” and a cheerful change of direction
@@ -56,7 +56,7 @@ In hot weather, walk early or late, and test the pavement with the back of your 
 
 ## The printable walk checklist
 
-++ Before, during and after | ☐ Leash, waste bags, treats and water  ☐ A route we haven’t done in the last few days  ☐ Five minutes of free sniffing  ☐ One skill, practised at every corner  ☐ Two calm minutes before going inside  ☐ Quick paw and tick check at home
+++ Before, during and after | ☐ Leash, waste bags, treats and water  ☐ A route we haven’t done in the last few days  ☐ Five minutes of free sniffing  ☐ One skill, practiced at every corner  ☐ Two calm minutes before going inside  ☐ Quick paw and tick check at home
 
 Print this page and stick the list by the door. After two weeks, you probably won’t need it.
 
@@ -64,14 +64,14 @@ Print this page and stick the list by the door. After two weeks, you probably wo
 title: Are German Shepherds Aggressive? The Truth About Temperament
 cats: breeds, german-shepherd
 tags: start-here, german-shepherd
-image: gsd-portrait
-alt: German Shepherd smiling in front of a wooden fence
+image: gsd-profile
+alt: Long-coated German Shepherd resting on a lawn in evening light, looking to the side
 excerpt: Every owner has heard the question. Here’s what really shapes a Shepherd’s temperament, how to read it, and when to ask for help.
 seo: Are German Shepherds Aggressive? The Truth About Temperament
 desc: German Shepherds are alert and protective, not aggressive by nature. Learn what shapes temperament, what normal looks like and when to get help.
 kw: are german shepherds aggressive
 
-People cross the street. A visitor asks, “Does he bite?” before saying hello. If you live with a German Shepherd, you’ve met the reputation before you’ve met the neighbours.
+People cross the street. A visitor asks, “Does he bite?” before saying hello. If you live with a German Shepherd, you’ve met the reputation before you’ve met the neighbors.
 
 The short answer: German Shepherds aren’t aggressive by nature. They are alert, protective and quick to notice change, and they need an owner who understands what that means.
 
@@ -85,7 +85,7 @@ Aggression is different. It’s growling, snapping, lunging or biting, and most 
 
 ### Genetics
 
-Nervous parents are more likely to have nervous puppies. If you’re buying, meeting the mother tells you more than any advert. Our [breeder questions](/breeds/choosing-a-breeder/) will help you spot someone who breeds for steady dogs.
+Nervous parents are more likely to have nervous puppies. If you’re buying, meeting the mother tells you more than any ad. Our [breeder questions](/breeds/choosing-a-breeder/) will help you spot someone who breeds for steady dogs.
 
 ### Early socialization
 
@@ -99,7 +99,7 @@ A Shepherd with nothing to do will find a job, and you may not like the one they
 
 ### Health
 
-Pain changes behaviour. If a friendly dog becomes grumpy, especially when touched or asked to move, start with the vet rather than the trainer.
+Pain changes behavior. If a friendly dog becomes grumpy, especially when touched or asked to move, start with the vet rather than the trainer.
 
 > A well-raised Shepherd is calm with guests and steady in public. That is the breed at its best.
 
@@ -113,9 +113,9 @@ Pain changes behaviour. If a friendly dog becomes grumpy, especially when touche
 
 ## When to get help
 
-Speak to your vet and a qualified behaviour professional if your dog growls at family members, guards food or furniture, lunges at people or dogs, has bitten, or seems frightened most of the time. Until you have advice, manage the situation: use a leash, a closed door or a baby gate, and never leave a dog like this alone with children.
+Speak to your vet and a qualified behavior professional if your dog growls at family members, guards food or furniture, lunges at people or dogs, has bitten, or seems frightened most of the time. Until you have advice, manage the situation: use a leash, a closed door or a baby gate, and never leave a dog like this alone with children.
 
-Look for someone who uses reward-based methods and holds a recognised qualification. Be careful with anyone who promises a fix in one session.
+Look for someone who uses reward-based methods and holds a recognized qualification. Be careful with anyone who promises a fix in one session.
 
 ## How to answer the question on the street
 
@@ -173,7 +173,7 @@ His fame also had a cost. Demand for German Shepherds soared, and careless breed
 
 Strip away the fame and what remains is simple. A lonely young man found a dog in a terrible place, decided he was worth saving, and never stopped believing in him.
 
-Plenty of Shepherd owners will recognise that. If your dog came to you in an unlikely way, [we’d love to hear about it](/dog-of-the-week/).
+Plenty of Shepherd owners will recognize that. If your dog came to you in an unlikely way, [we’d love to hear about it](/dog-of-the-week/).
 
 ++ Sources and further reading | Susan Orlean’s book *Rin Tin Tin: The Life and the Legend* (2011) is the best full account, and it separates what is documented from what Duncan told reporters over the years.
 
@@ -232,7 +232,7 @@ Older dogs still need to go out. Movement helps to keep muscle, and muscle suppo
 
 - Slow sniffing walks with no destination
 - Easy scent games at nose height
-- Old favourites from training, with better treats
+- Old favorites from training, with better treats
 
 Stiffness, slowing down or reluctance to use stairs isn’t “just age”. Ask your vet, because pain in older dogs can often be treated.
 
@@ -258,8 +258,8 @@ Want the next step? [Four ways to make a walk count](/training/better-walks/) wi
 title: Bloat in German Shepherds: The Signs Every Owner Must Know
 cats: wellness, german-shepherd
 tags: start-here, german-shepherd
-image: rottweiler-stand
-alt: Rottweiler standing side-on, showing a deep chest
+image: gsd-lying-grass
+alt: German Shepherd lying in long grass with ears up
 caption: Large, deep-chested breeds, such as Rottweilers and German Shepherds, are more prone to bloat.
 excerpt: Bloat is uncommon, but it’s an emergency, and big, deep-chested dogs like Shepherds are more prone to it. Learn the signs now, while everything is fine.
 seo: Bloat in German Shepherds: Signs and What to Do
@@ -355,7 +355,7 @@ The medal belonged to all of them, and Apollo stood for them.
 
 Apollo had joined the NYPD’s canine unit years before 2001 and had trained for urban search and rescue. He worked at other emergencies besides this one. He died in 2006.
 
-Not every Shepherd is a search dog, and yours may have no greater ambition than guarding the sofa. But the qualities are familiar: noticing everything, staying close, and trying again because you asked.
+Not every Shepherd is a search dog, and yours may have no greater ambition than guarding the couch. But the qualities are familiar: noticing everything, staying close, and trying again because you asked.
 
 ## Remembering
 
@@ -367,8 +367,8 @@ You may also like the story of [Rin Tin Tin](/stories/rin-tin-tin/), another She
 title: How to Teach Your Shepherd to Settle on a Mat
 cats: training, german-shepherd
 tags: start-here, german-shepherd
-image: dachshund-sofa
-alt: Dachshund resting on a cream sofa
+image: gsd-resting
+alt: Long-coated black and tan German Shepherd stretched out on a lawn
 excerpt: Dinner, guests, phone calls, quiet evenings. One simple skill makes all of them easier, and it only takes five minutes a day.
 seo: How to Teach a German Shepherd to Settle on a Mat
 desc: A calm dog on cue in five minutes a day. Teach your German Shepherd to settle on a mat in four steps, with fixes for the most common problems.
@@ -384,7 +384,7 @@ A settle isn’t a strict stay. It’s an invitation: here is your spot, nothing
 - Small, soft treats, about twenty per session
 - A quiet room and five minutes
 
-Practise when your dog is already fairly calm, after a walk rather than before one.
+Practice when your dog is already fairly calm, after a walk rather than before one.
 
 ## Step 1: Make the mat worth visiting
 
@@ -416,9 +416,9 @@ When your dog can manage two or three minutes, begin adding real life: stand up,
 
 **My dog stares at me for food.** Use less exciting treats and place them on the mat without eye contact. A long-lasting chew can help too. See [which chews are safe](/wellness/safe-chews/).
 
-**It works until the doorbell rings.** That’s normal. Practise the bell on its own: play a doorbell sound very quietly, reward on the mat, then slowly raise the volume.
+**It works until the doorbell rings.** That’s normal. Practice the bell on its own: play a doorbell sound very quietly, reward on the mat, then slowly raise the volume.
 
-**My dog whines or can’t switch off at all.** Check the basics first. Are they getting enough sleep? Do they need the toilet? Constant restlessness can also be a sign of pain, so mention it to your vet.
+**My dog whines or can’t switch off at all.** Check the basics first. Are they getting enough sleep? Do they need to go out? Constant restlessness can also be a sign of pain, so mention it to your vet.
 
 ## How long does it take?
 
@@ -430,8 +430,8 @@ This is one of the first skills in [the 30-Day Shepherd Reset](/reset/), our fre
 title: Why You Should Never Shave a German Shepherd
 cats: wellness, german-shepherd
 tags: german-shepherd
-image: gsd-longcoat
-alt: Long-coated shepherd-type dog with soft tan fur
+image: gsd-fluffy
+alt: Long-coated German Shepherd with a thick ruff lying on grass
 excerpt: It looks like a kindness in summer. In a double-coated dog, it usually isn’t. Here’s how the coat works and what really helps in the heat.
 seo: Why You Should Never Shave a German Shepherd
 desc: Shaving a German Shepherd’s double coat can do more harm than good. How the coat works, what helps in summer and the exceptions to know.
@@ -469,7 +469,7 @@ Trimming is fine too: the hair between the paw pads, and a tidy-up around the fe
 4. **Give them somewhere cool to lie.** Tiles, a cooling mat or a damp towel to lie on.
 5. **Let them paddle.** A shallow pool in the shade is hard to beat.
 
-!! Heatstroke is an emergency | Heavy panting that doesn’t ease, drooling, bright red or pale gums, wobbling, vomiting or collapse mean your dog needs help now. Move them into the shade, start cooling them with cool water and airflow, and get to a vet straight away. Never leave a dog in a parked car.
+!! Heatstroke is an emergency | Heavy panting that doesn’t ease, drooling, bright red or pale gums, wobbling, vomiting or collapse mean your dog needs help now. Move them into the shade, start cooling them with cool water and airflow, and get to a vet right away. Never leave a dog in a parked car.
 
 ## But the fur is everywhere
 
@@ -479,10 +479,10 @@ We know. Shaving won’t fix that either, because short hairs still fall out and
 title: Why German Shepherds Shed So Much: The Coat Cycle Explained
 cats: wellness, german-shepherd
 tags: german-shepherd
-image: husky-snow
-alt: Double-coated Siberian Husky in a snowy landscape
+image: gsd-snow
+alt: German Shepherd sitting in deep snow with flakes on its chest
 caption: Huskies, like Shepherds, have a double coat that sheds in cycles.
-excerpt: “German Shedder” is a nickname for a reason. Here’s what is happening under all that fur, and a simple routine that keeps it off your sofa.
+excerpt: “German Shedder” is a nickname for a reason. Here’s what is happening under all that fur, and a simple routine that keeps it off your couch.
 seo: Why Do German Shepherds Shed So Much? The Coat Cycle
 desc: German Shepherds shed all year and blow their coat about twice a year. Learn why, what’s normal and a simple brushing routine that works.
 kw: why do german shepherds shed so much
@@ -516,7 +516,7 @@ Only when needed. A bath followed by a thorough dry and brush loosens a lot of u
 ## What else helps
 
 - **A complete, balanced diet.** Skin and coat depend on protein and essential fats. Ask your vet before adding supplements, including fish oil.
-- **Washable covers** on the sofa and in the car
+- **Washable covers** on the couch and in the car
 - **A rubber glove**, slightly damp, for upholstery
 - **Changing the air filter** more often in shedding season
 
@@ -539,7 +539,7 @@ The right tools make the job much shorter. Here are [the only three you need](/b
 
 === puppy-biting
 title: The Land-Shark Phase: How to Stop German Shepherd Puppy Biting
-cats: training, german-shepherd
+cats: training, puppies, german-shepherd
 tags: start-here, german-shepherd, editors-pick
 image: gsd-puppy-deck
 alt: German Shepherd puppy lying on a stone patio
@@ -554,7 +554,7 @@ Take a breath. Almost every Shepherd owner has been here, and it’s not a sign 
 
 ## Why Shepherd puppies bite so much
 
-Puppies explore with their mouths and play with their teeth. Herding breeds are also quick to chase and grab things that move, which includes trouser legs and running children. Add teething, roughly from three to six months, and there’s a lot going on in that little head.
+Puppies explore with their mouths and play with their teeth. Herding breeds are also quick to chase and grab things that move, which includes pant legs and running children. Add teething, roughly from three to six months, and there’s a lot going on in that little head.
 
 Then there’s tiredness. Young puppies need a great deal of sleep, often around 18 to 20 hours a day. When they don’t get it, they behave like toddlers at the end of a birthday party.
 
