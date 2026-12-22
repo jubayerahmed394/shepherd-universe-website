@@ -243,9 +243,19 @@ foreach ( array( 'd02' => 'free-guide', 'd05' => 'reset', 'd08' => 'reset', 'd12
 
 /* ---------- Shop ---------- */
 $pcat = array();
-foreach ( array( 'Grooming', 'Toys & enrichment', 'Training & walks', 'Feeding', 'Digital guides' ) as $name ) {
+$pdesc = array(
+	'Grooming'          => 'Rakes, brushes and de-shedding tools for double-coated dogs, with clear advice on what each one does and how often to use it.',
+	'Toys & enrichment' => 'Tough toys, tugs and brain games for German Shepherds and other large dogs, sorted by how your dog likes to play.',
+	'Training & walks'  => 'Long lines, harnesses and other walking gear that support kind, reward-based training for strong dogs.',
+	'Feeding'           => 'Slow feeders and mealtime gear for large dogs, with advice on what to look for before you buy.',
+	'Digital guides'    => 'Practical guides and printables from Shepherd Universe, including free downloads for new German Shepherd owners.',
+);
+foreach ( array_keys( $pdesc ) as $name ) {
 	$t             = get_term_by( 'name', esc_html( $name ), 'product_cat' ) ?: get_term_by( 'slug', sanitize_title( $name ), 'product_cat' );
 	$pcat[ $name ] = $t ? $t->term_id : wp_insert_term( $name, 'product_cat', array( 'slug' => sanitize_title( $name ) ) )['term_id'];
+	if ( ! term_description( $pcat[ $name ] ) ) {
+		wp_update_term( $pcat[ $name ], 'product_cat', array( 'description' => $pdesc[ $name ] ) );
+	}
 }
 $product = static function ( $slug, $name, $category, $short, $long, $url, $button, $img, $order, $tags = array(), $badge = '', $desc = '' ) use ( $pcat, &$log ) {
 	$old = get_posts( array( 'post_type' => 'product', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
@@ -329,6 +339,7 @@ $t = array_merge(
 		'social_url_facebook'     => $set['social_facebook'],
 		'disable_author_archives' => 'on',
 		'disable_date_archives'   => 'on',
+		'tax_product_cat_description' => '%term_description%',
 		'pt_post_title'           => '%title%',
 		'pt_page_title'           => '%title% %sep% %sitename%',
 		'pt_post_default_article_type' => 'BlogPosting',
@@ -350,7 +361,8 @@ $g = get_option( 'rank-math-options-general', array() );
 $g['breadcrumbs'] = 'off';
 $g['usage_tracking'] = 'off';
 update_option( 'rank-math-options-general', $g );
-update_option( 'rank_math_modules', array_values( array_unique( array_merge( (array) get_option( 'rank_math_modules', array() ), array( 'sitemap', 'rich-snippet', 'link-counter' ) ) ) ) );
+update_option( 'rank_math_modules', array( 'link-counter', 'sitemap', 'rich-snippet', 'woocommerce' ) );
+update_option( 'rank_math_registration_skip', 1 ); // Same as choosing “Skip” in the setup wizard: no Rank Math account needed.
 update_option( 'rank_math_is_configured', true );
 update_option( 'rank_math_wizard_completed', true );
 

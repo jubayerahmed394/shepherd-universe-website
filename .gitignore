@@ -15,8 +15,10 @@ wp-config.php
 /wp-content/updraft/
 /wp-content/plugins/*
 !/wp-content/plugins/shepherd-core/
+!/wp-content/plugins/shepherd-platform/
 /wp-content/themes/*
 !/wp-content/themes/shepherd-universe/
+!/wp-content/themes/shepherd-editorial/
 
 # Tooling
 node_modules/

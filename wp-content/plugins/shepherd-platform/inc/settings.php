@@ -1,0 +1,194 @@
+<?php
+/**
+ * Owner settings, launch checklist and dashboard widget.
+ *
+ * @package ShepherdPlatform
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Read one setting. */
+function su_setting( $key, $default = '' ) {
+	$all = get_option( 'su_settings', array() );
+	return isset( $all[ $key ] ) && '' !== $all[ $key ] ? $all[ $key ] : $default;
+}
+
+/** Field definitions: section => fields (key => label, type, help). */
+function sup_fields() {
+	return array(
+		'Contact & social'      => array(
+			'contact_email'    => array( 'Email that receives form messages', 'email', 'Empty = the site administrator email.' ),
+			'social_facebook'  => array( 'Facebook URL', 'url', '' ),
+			'social_instagram' => array( 'Instagram URL', 'url', '' ),
+			'social_youtube'   => array( 'YouTube URL', 'url', '' ),
+			'social_tiktok'    => array( 'TikTok URL', 'url', '' ),
+			'social_pinterest' => array( 'Pinterest URL', 'url', '' ),
+		),
+		'Email platform'        => array(
+			'mail_provider' => array( 'Send new subscribers to', 'select', 'Sign-ups are always saved on this site too, so nothing is lost before you connect one.', array( '' => 'Not connected (save here only)', 'mailerlite' => 'MailerLite', 'kit' => 'Kit' ) ),
+			'mail_api_key'  => array( 'API key', 'secret', 'MailerLite: Integrations → API. Kit: Settings → Developer → V4 key.' ),
+			'mail_list_id'  => array( 'MailerLite group ID or Kit form ID', 'text', 'Used when a list below is empty.' ),
+			'mail_list_free-guide' => array( 'List ID: free guide', 'text', '' ),
+			'mail_list_reset'      => array( 'List ID: 30-Day Reset', 'text', '' ),
+			'mail_list_quiz'       => array( 'List ID: quiz', 'text', '' ),
+			'mail_list_guide-waitlist' => array( 'List ID: Owner’s Guide waitlist', 'text', '' ),
+		),
+		'Free downloads'        => array(
+			'file_free-guide' => array( 'Free guide PDF URL', 'url', 'Copy the file URL from the Media Library.' ),
+			'file_reset'      => array( '30-Day Reset calendar PDF URL', 'url', '' ),
+		),
+		'Owner’s Guide (Gumroad)' => array(
+			'gumroad_url'      => array( 'Gumroad product URL', 'url', 'Until this is filled in, the sales page shows a waitlist form instead of a buy button.' ),
+			'guide_price'      => array( 'Price now', 'text', 'For example $14' ),
+			'guide_price_note' => array( 'Price note', 'text', 'For example: Early-bird price until 2 February, then $19' ),
+		),
+		'Affiliate programs'    => array(
+			'amazon_us' => array( 'Amazon.com tracking ID', 'text', 'Added automatically to every /go/ link that points to amazon.com.' ),
+			'amazon_uk' => array( 'Amazon.co.uk tracking ID', 'text', '' ),
+			'amazon_ca' => array( 'Amazon.ca tracking ID', 'text', '' ),
+			'amazon_au' => array( 'Amazon.com.au tracking ID', 'text', '' ),
+		),
+		'Analytics (loads only after cookie consent)' => array(
+			'ga4_id'     => array( 'Google Analytics 4 ID', 'text', 'Starts with G-' ),
+			'meta_pixel' => array( 'Meta Pixel ID', 'text', 'Numbers only' ),
+		),
+		'Store'                 => array(
+			'checkout_enabled' => array( 'Allow customers to buy physical products on this site', 'checkbox', 'Leave off until a payment provider has approved your account. While off, own products show “Coming soon”; affiliate and Gumroad products still work.' ),
+		),
+	);
+}
+
+add_action(
+	'admin_menu',
+	static function () {
+		add_menu_page( 'Shepherd Universe', 'Shepherd Universe', 'manage_options', 'su-home', 'sup_home_page', 'dashicons-pets', 3 );
+		add_submenu_page( 'su-home', 'Overview', 'Overview', 'manage_options', 'su-home', 'sup_home_page', 0 );
+		add_submenu_page( 'su-home', 'Settings', 'Settings', 'manage_options', 'su-settings', 'sup_settings_page', 99 );
+	}
+);
+
+add_action(
+	'admin_init',
+	static function () {
+		register_setting( 'su_settings', 'su_settings', array( 'type' => 'array', 'sanitize_callback' => 'sup_sanitize', 'autoload' => true ) );
+	}
+);
+
+/** Sanitize settings; an empty secret keeps the saved one. */
+function sup_sanitize( $input ) {
+	$old = get_option( 'su_settings', array() );
+	$out = is_array( $old ) ? $old : array();
+	foreach ( sup_fields() as $fields ) {
+		foreach ( $fields as $key => $f ) {
+			$raw = isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
+			switch ( $f[1] ) {
+				case 'email':
+					$out[ $key ] = sanitize_email( $raw );
+					break;
+				case 'url':
+					$out[ $key ] = esc_url_raw( $raw, array( 'https', 'http' ) );
+					break;
+				case 'checkbox':
+					$out[ $key ] = $raw ? '1' : '';
+					break;
+				case 'select':
+					$out[ $key ] = isset( $f[3][ $raw ] ) ? $raw : '';
+					break;
+				case 'secret':
+					if ( '' !== $raw ) {
+						$out[ $key ] = sanitize_text_field( $raw );
+					}
+					if ( ! empty( $input[ $key . '_clear' ] ) ) {
+						$out[ $key ] = '';
+					}
+					break;
+				default:
+					$out[ $key ] = sanitize_text_field( $raw );
+			}
+		}
+	}
+	return $out;
+}
+
+/** Settings screen. */
+function sup_settings_page() {
+	echo '<div class="wrap"><h1>Shepherd Universe settings</h1><form method="post" action="options.php">';
+	settings_errors();
+	settings_fields( 'su_settings' );
+	foreach ( sup_fields() as $title => $fields ) {
+		echo '<h2>' . esc_html( $title ) . '</h2><table class="form-table" role="presentation">';
+		foreach ( $fields as $key => $f ) {
+			$id   = 'su-' . $key;
+			$name = 'su_settings[' . $key . ']';
+			$val  = su_setting( $key );
+			echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $f[0] ) . '</label></th><td>';
+			if ( 'select' === $f[1] ) {
+				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
+				foreach ( $f[3] as $k => $label ) {
+					echo '<option value="' . esc_attr( $k ) . '"' . selected( $val, $k, false ) . '>' . esc_html( $label ) . '</option>';
+				}
+				echo '</select>';
+			} elseif ( 'checkbox' === $f[1] ) {
+				echo '<input type="checkbox" value="1" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '"' . checked( $val, '1', false ) . '>';
+			} elseif ( 'secret' === $f[1] ) {
+				echo '<input type="password" class="regular-text" autocomplete="new-password" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" placeholder="' . ( $val ? 'Saved. Type a new key to replace it' : '' ) . '">';
+				if ( $val ) {
+					echo ' <label><input type="checkbox" value="1" name="su_settings[' . esc_attr( $key ) . '_clear]"> Remove</label>';
+				}
+			} else {
+				echo '<input type="' . esc_attr( $f[1] ) . '" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $val ) . '">';
+			}
+			if ( $f[2] ) {
+				echo '<p class="description">' . esc_html( $f[2] ) . '</p>';
+			}
+			echo '</td></tr>';
+		}
+		echo '</table>';
+	}
+	submit_button();
+	echo '</form></div>';
+}
+
+/** Launch checklist: label, done?, link. */
+function sup_checklist() {
+	$set  = admin_url( 'admin.php?page=su-settings' );
+	$host = get_option( 'hostinger_tools', array() );
+	return array(
+		array( 'Free guide PDF is linked', (bool) su_setting( 'file_free-guide' ), $set ),
+		array( 'Reset calendar PDF is linked', (bool) su_setting( 'file_reset' ), $set ),
+		array( 'Email platform connected', su_setting( 'mail_provider' ) && su_setting( 'mail_api_key' ), $set ),
+		array( 'Gumroad product URL added', (bool) su_setting( 'gumroad_url' ), $set ),
+		array( 'Amazon tracking ID added', (bool) su_setting( 'amazon_us' ), $set ),
+		array( 'Google Analytics 4 connected', (bool) su_setting( 'ga4_id' ), $set ),
+		array( 'Search engines allowed', '1' === (string) get_option( 'blog_public' ), admin_url( 'options-reading.php' ) ),
+		array( 'Maintenance mode switched off (only when you are ready to go public)', empty( $host['maintenance_mode'] ), admin_url( 'admin.php?page=hostinger-tools' ) ),
+	);
+}
+
+/** Overview screen. */
+function sup_home_page() {
+	$count = static function ( $type ) {
+		$c = (array) wp_count_posts( $type );
+		return (int) ( $c['private'] ?? 0 ) + (int) ( $c['publish'] ?? 0 );
+	};
+	$links = array(
+		'Write an article'           => 'post-new.php',
+		'Edit pages'                 => 'edit.php?post_type=page',
+		'Homepage & brand text'      => 'customize.php?autofocus[panel]=sue_panel',
+		'Menus'                      => 'nav-menus.php',
+		'Breed profiles'             => 'edit.php?post_type=su_breed',
+		'Affiliate & campaign links' => 'edit.php?post_type=su_link',
+		'Products'                   => 'edit.php?post_type=product',
+	);
+	echo '<div class="wrap"><h1>Shepherd Universe</h1>';
+	echo '<p style="font-size:15px">Subscribers: <a href="edit.php?post_type=su_lead"><strong>' . esc_html( number_format_i18n( $count( 'su_lead' ) ) ) . '</strong></a> &nbsp; Messages: <a href="edit.php?post_type=su_message"><strong>' . esc_html( number_format_i18n( $count( 'su_message' ) ) ) . '</strong></a></p>';
+	echo '<h2>Everyday tasks</h2><p>';
+	foreach ( $links as $label => $href ) {
+		echo '<a class="button" style="margin:0 6px 6px 0" href="' . esc_url( admin_url( $href ) ) . '">' . esc_html( $label ) . '</a>';
+	}
+	echo '</p><h2>Launch checklist</h2><table class="widefat striped" style="max-width:760px"><tbody>';
+	foreach ( sup_checklist() as $row ) {
+		echo '<tr><td style="width:90px"><strong style="color:' . ( $row[1] ? '#1a7f37' : '#9a5b00' ) . '">' . ( $row[1] ? 'Done' : 'To do' ) . '</strong></td><td><a href="' . esc_url( $row[2] ) . '">' . esc_html( $row[0] ) . '</a></td></tr>';
+	}
+	echo '</tbody></table></div>';
+}
