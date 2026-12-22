@@ -27,7 +27,7 @@ Sniffing is how dogs read the world. For a Shepherd, whose nose is a serious pie
 
 Clip on a longer line, find a safe patch of grass away from traffic, and let your dog lead for five minutes. No commands, no hurrying. If they want to study one bush for ninety seconds, let them.
 
-++ Long line safety | Use a line of 15 to 30 feet clipped to a harness, never to a collar, because a sudden stop at full speed can hurt your dog’s neck. Don’t wrap the line around your hand, and keep it clear of other people and dogs.
+++ Long line safety | Use a line of 15 to 30 feet (5 to 9 meters) clipped to a harness, never to a collar, because a sudden stop at full speed can hurt your dog’s neck. Don’t wrap the line around your hand, and keep it clear of other people and dogs.
 
 ## 3. Practice one skill on the move
 
@@ -52,7 +52,7 @@ Then walk in calmly. Follow it with water, a rest or [a settle on the mat](/trai
 
 It depends on age, health and weather. Healthy adult Shepherds usually do well with one to two hours of activity a day in total, split between walks, play and training. Puppies and seniors need less. Our guide to [exercise by age](/training/exercise-by-age/) covers each stage.
 
-In hot weather, walk early or late, and test the pavement with the back of your hand. If it’s too hot for you to hold it there for several seconds, it’s too hot for paws.
+In hot weather, walk early or late, and test the sidewalk with the back of your hand. If it’s too hot for you to hold it there for several seconds, it’s too hot for paws.
 
 ## The printable walk checklist
 
@@ -199,9 +199,9 @@ These are starting points. Your vet’s advice for your own dog comes first, esp
 
 ## Puppies: protect growing joints
 
-A common rule of thumb is about five minutes of structured walking per month of age, up to twice a day. A four-month-old would get around twenty minutes per walk. It’s a guide rather than a scientific law, but it stops most people from overdoing it.
+You’ll often hear “five minutes of walking per month of age”. There’s no scientific evidence behind that number, and it doesn’t suit every puppy. What vets do agree on is the shape of the day: several short, gentle outings instead of one long march. Watch your puppy, stop before they’re tired, and ask your vet what’s right for their size and build.
 
-Free play on grass, where the puppy can stop and rest at will, is on top of that. Avoid repeated jumping, long runs beside a bike and lots of stairs while your puppy is still growing. Large breeds take longer to mature, often until 18 months or so.
+Free play on grass, where the puppy can stop and rest at will, is good exercise too. Avoid repeated jumping, long runs beside a bike and lots of stairs while your puppy is still growing. Large breeds take longer to mature, often until 18 months or so.
 
 **Brain games for puppies**
 
@@ -254,6 +254,12 @@ Stiffness, slowing down or reluctance to use stairs isn’t “just age”. Ask 
 
 Want the next step? [Four ways to make a walk count](/training/better-walks/) will improve whatever time you have.
 
+## Sources
+
+- [Exercising your puppy](https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/exercising-your-puppy), PDSA
+- [How much exercise does a puppy need?](https://www.akc.org/expert-advice/health/puppies-how-much-exercise/), American Kennel Club
+- [Gastric dilatation volvulus (GDV) or “bloat”](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/gastric-dilatation-volvulus-gdv-or-bloat), Cornell University College of Veterinary Medicine
+
 === bloat
 title: Bloat in German Shepherds: The Signs Every Owner Must Know
 cats: wellness, german-shepherd
@@ -291,6 +297,7 @@ There is no safe home treatment. Don’t give food, water or medicine on the way
 - Older dogs, as the risk tends to rise with age
 - Dogs with a parent or sibling who has had bloat
 - Dogs who gulp their food or eat one large meal a day
+- Dogs who eat from a raised bowl, according to some studies
 - Anxious or easily stressed dogs
 
 None of these means your dog will bloat, and dogs with none of them still can. That’s why knowing the signs matters more than any single precaution.
@@ -303,15 +310,20 @@ The team will usually check your dog quickly, take X-rays to see whether the sto
 
 No routine removes the risk completely. These are sensible topics to raise with your vet:
 
-- Is my dog a good candidate for a preventive gastropexy? It’s often done at the same time as spay or neuter.
+- Is my dog a good candidate for a preventive gastropexy? The surgeon attaches the stomach to the body wall. It doesn’t stop gas building up, but it greatly lowers the risk of a twist. It’s often done at the same time as spay or neuter.
 - How should I split and time meals, and would a slow-feeder bowl help?
-- Should I avoid a raised food bowl?
+- Does my dog have a medical reason to use a raised food bowl? If not, the floor is the safer choice.
 - How long should my dog rest before and after hard exercise around meals?
 - Does my dog’s age or family history change any of this?
 
 ## Do this today
 
 ++ Five minutes that could matter | Save your nearest 24-hour emergency vet’s number and address in your phone. Check how long the drive takes. Note a backup clinic in case the first one is full. Then tell everyone in your home what the signs are.
+
+## Sources
+
+- [Gastric dilatation volvulus (GDV) or “bloat”](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/gastric-dilatation-volvulus-gdv-or-bloat), Cornell University College of Veterinary Medicine
+- [Gastric dilatation-volvulus](https://www.acvs.org/small-animal/gastric-dilatation-volvulus/), American College of Veterinary Surgeons
 
 === apollo
 title: Apollo: The Search Dog of Ground Zero
@@ -347,7 +359,7 @@ Handlers sometimes spoke of how hard it was on dogs who had been trained to find
 
 The Dickin Medal was created in Britain in 1943 by Maria Dickin, founder of the animal charity PDSA. It’s often called the animal Victoria Cross. In its first years it went to messenger pigeons, dogs and horses who had served in war.
 
-In March 2002, Apollo received the medal on behalf of all the search and rescue dogs who had worked at the World Trade Center and the Pentagon. Two guide dogs, Salty and Roselle, were honoured too, for leading their blind owners down from the towers.
+In March 2002, Apollo received the medal on behalf of all the search and rescue dogs who had worked at the World Trade Center and the Pentagon. Two guide dogs, Salty and Roselle, were honored too, for leading their blind owners down from the towers.
 
 The medal belonged to all of them, and Apollo stood for them.
 
@@ -437,7 +449,7 @@ seo: Why You Should Never Shave a German Shepherd
 desc: Shaving a German Shepherd’s double coat can do more harm than good. How the coat works, what helps in summer and the exceptions to know.
 kw: shave german shepherd
 
-It’s ninety degrees, your Shepherd is panting under the table and the clippers are in the drawer. It’s a kind thought. Please put them back.
+It’s 90°F (32°C), your Shepherd is panting under the table and the clippers are in the drawer. It’s a kind thought. Please put them back.
 
 ## Two coats, two jobs
 
@@ -469,11 +481,18 @@ Trimming is fine too: the hair between the paw pads, and a tidy-up around the fe
 4. **Give them somewhere cool to lie.** Tiles, a cooling mat or a damp towel to lie on.
 5. **Let them paddle.** A shallow pool in the shade is hard to beat.
 
-!! Heatstroke is an emergency | Heavy panting that doesn’t ease, drooling, bright red or pale gums, wobbling, vomiting or collapse mean your dog needs help now. Move them into the shade, start cooling them with cool water and airflow, and get to a vet right away. Never leave a dog in a parked car.
+!! Heatstroke is an emergency | Heavy panting that doesn’t ease, drooling, bright red or pale gums, wobbling, vomiting or collapse mean your dog needs help now. Cool first, then travel. Move them into the shade, pour cold tap water over their body, keep it out of their nose and mouth, and use a fan or breeze. Don’t drape a wet towel over them, because it can trap heat. Call a vet while you cool, then go straight there. Never leave a dog in a parked car.
 
 ## But the fur is everywhere
 
 We know. Shaving won’t fix that either, because short hairs still fall out and they’re harder to pick up. The real answer is a routine. [Why German Shepherds shed so much](/wellness/shedding/) explains the cycle and how to stay ahead of it.
+
+## Sources
+
+- [How to groom a double-coated dog](https://www.akc.org/expert-advice/grooming/how-to-groom-a-double-coated-dog/), American Kennel Club
+- [Structure of the skin in dogs](https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/structure-of-the-skin-in-dogs), Merck Veterinary Manual
+- [Cool first, transport second](https://www.rvc.ac.uk/vetcompass/news/the-rvc-urges-owners-of-hot-dogs-to-cool-first-transport-second), Royal Veterinary College
+- [Heatstroke in dogs](https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs), PDSA
 
 === shedding
 title: Why German Shepherds Shed So Much: The Coat Cycle Explained
@@ -481,7 +500,7 @@ cats: wellness, german-shepherd
 tags: german-shepherd
 image: gsd-snow
 alt: German Shepherd sitting in deep snow with flakes on its chest
-caption: Huskies, like Shepherds, have a double coat that sheds in cycles.
+caption: A Shepherd’s double coat is built for cold weather, and it sheds in cycles.
 excerpt: “German Shedder” is a nickname for a reason. Here’s what is happening under all that fur, and a simple routine that keeps it off your couch.
 seo: Why Do German Shepherds Shed So Much? The Coat Cycle
 desc: German Shepherds shed all year and blow their coat about twice a year. Learn why, what’s normal and a simple brushing routine that works.
@@ -536,6 +555,11 @@ Fleas, allergies, infections and hormone problems can all show up in the coat, a
 No. Long coats, short coats, black, sable or white: they all shed. If a seller tells you otherwise, be careful.
 
 The right tools make the job much shorter. Here are [the only three you need](/best-brushes-for-german-shepherds/).
+
+## Sources
+
+- [Structure of the skin in dogs](https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/structure-of-the-skin-in-dogs), Merck Veterinary Manual
+- [How to groom a double-coated dog](https://www.akc.org/expert-advice/grooming/how-to-groom-a-double-coated-dog/), American Kennel Club
 
 === puppy-biting
 title: The Land-Shark Phase: How to Stop German Shepherd Puppy Biting
@@ -595,4 +619,9 @@ For most puppies, biting eases a lot once the adult teeth are in, at around six 
 
 Talk to your vet or a qualified trainer if your puppy stiffens, growls and guards food or toys, bites hard with no sign of play, or isn’t improving after several consistent weeks.
 
-This phase feels endless while you’re in it. One day soon you’ll notice it’s been a week. Until then, wear old trousers.
+This phase feels endless while you’re in it. One day soon you’ll notice it’s been a week. Until then, wear old jeans.
+
+## Sources
+
+- [How to stop puppy biting](https://www.akc.org/expert-advice/training/stop-puppy-biting/), American Kennel Club
+- [Destructive chewing](https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/destructive-chewing), ASPCA

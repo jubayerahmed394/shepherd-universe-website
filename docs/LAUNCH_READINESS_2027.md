@@ -31,8 +31,7 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Item | Where it goes | Without it |
 |---|---|---|
 | Email platform (MailerLite or Kit) API key | Shepherd Universe → Settings | Sign-ups are saved on the site, but no weekly or Reset emails go out |
-| Shopify store “Shepherd Gear”: remove the storefront password | Shopify → Online Store → Preferences | The $27 button opens a waitlist. It switches to checkout by itself within an hour of the store opening |
-| LoyalPawCo store: open it, or give the right address | Settings → store address | The card says the store is getting ready |
+| ShepherdGear store: remove the storefront password, **only after a payment provider is confirmed** | Shopify → Online Store → Preferences | The $27 button opens a waitlist. It switches to checkout by itself within an hour of the store opening |
 | Payout check: which Shopify payment provider can pay you in Bangladesh | Confirm with the provider | Don't start selling |
 | Amazon Associates ID | Settings | Links work but earn nothing |
 | Google Analytics 4 ID | Settings | No visitor statistics |
@@ -40,7 +39,7 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Vet or qualified reviewer | Health articles | Articles say “general information” and name no reviewer |
 
 ## Before opening: owner checks
-0. Confirm you may use the footage and covers of the four Reels on the homepage (Shepherd Universe → Reels).
+0. Confirm the rights for the four homepage Reels. See `MEDIA_RIGHTS_AUDIT.md`.
 1. Read the bloat, dangerous foods, feeding and exercise articles. No vet has reviewed them.
 2. Read the privacy policy, terms and affiliate disclosure. They are plain-language drafts, not legal advice.
 3. The gear pages use drawings and link to Amazon searches, not specific products. Pick products you trust, then change them under Shepherd Universe → Links.

@@ -12,10 +12,11 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$sue_reviewer = get_post_meta( get_the_ID(), 'su_reviewed_by', true );
-	$sue_medical  = has_category( array( 'wellness', 'nutrition' ) );
 	$sue_caption  = get_post_meta( get_the_ID(), '_su_hero_caption', true ) ?: ( has_post_thumbnail() ? wp_get_attachment_caption( get_post_thumbnail_id() ) : '' );
 	$sue_content  = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$sue_toc      = sue_toc( $sue_content );
+	$sue_sourced  = (bool) preg_match( '/<h2[^>]*>Sources<\/h2>/', $sue_content );
+	$sue_medical  = $sue_sourced || has_category( array( 'wellness', 'nutrition', 'puppies' ) );
 	?>
 	<article <?php post_class( 'article' ); ?>>
 		<header class="article__header container container--narrow">
@@ -41,7 +42,8 @@ while ( have_posts() ) :
 						/* translators: %s: reviewer name and credentials */
 						printf( esc_html__( 'Medically reviewed by %s.', 'shepherd-editorial' ), esc_html( $sue_reviewer ) );
 					} else {
-						esc_html_e( 'Educational information, not veterinary advice. If you are worried about your dog, call your vet.', 'shepherd-editorial' );
+						echo esc_html( $sue_sourced ? __( 'A research-backed care guide for owners, not a substitute for veterinary advice.', 'shepherd-editorial' ) : __( 'A care guide for owners, not a substitute for veterinary advice.', 'shepherd-editorial' ) );
+						echo ' ' . esc_html__( 'No vet has reviewed this article. If you’re worried about your dog, call your vet.', 'shepherd-editorial' );
 					}
 					?>
 				</p>

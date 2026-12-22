@@ -3,8 +3,8 @@ title: German Shepherd
 image: gsd-hero
 group: Herding group
 size: Large
-height: 22–26 in
-weight: 50–90 lb
+height: 22–26 in (56–66 cm)
+weight: 50–90 lb (23–41 kg)
 life: 9–13 years
 energy: High
 coat: Double, heavy shedding
@@ -30,8 +30,8 @@ title: Labrador Retriever
 image: lab-heather
 group: Sporting group
 size: Large
-height: 21.5–24.5 in
-weight: 55–80 lb
+height: 21.5–24.5 in (55–62 cm)
+weight: 55–80 lb (25–36 kg)
 life: 11–13 years
 energy: High
 coat: Short, dense, sheds
@@ -55,8 +55,8 @@ title: Golden Retriever
 image: golden-grass
 group: Sporting group
 size: Large
-height: 21.5–24 in
-weight: 55–75 lb
+height: 21.5–24 in (55–61 cm)
+weight: 55–75 lb (25–34 kg)
 life: 10–12 years
 energy: High
 coat: Long, double, sheds
@@ -80,8 +80,8 @@ title: French Bulldog
 image: frenchie-lifevest
 group: Non-sporting group
 size: Small
-height: 11–13 in
-weight: Under 28 lb
+height: 11–13 in (28–33 cm)
+weight: Under 28 lb (13 kg)
 life: 10–12 years
 energy: Low to moderate
 coat: Short, light shedding
@@ -106,8 +106,8 @@ title: Siberian Husky
 image: husky-blue
 group: Working group
 size: Medium
-height: 20–23.5 in
-weight: 35–60 lb
+height: 20–23.5 in (51–60 cm)
+weight: 35–60 lb (16–27 kg)
 life: 12–14 years
 energy: Very high
 coat: Thick, double, heavy seasonal shedding
@@ -132,8 +132,8 @@ title: Border Collie
 image: collie-play
 group: Herding group
 size: Medium
-height: 18–22 in
-weight: 30–55 lb
+height: 18–22 in (46–56 cm)
+weight: 30–55 lb (14–25 kg)
 life: 12–15 years
 energy: Very high
 coat: Rough or smooth, sheds
@@ -157,8 +157,8 @@ title: Rottweiler
 image: rottweiler-face
 group: Working group
 size: Large
-height: 22–27 in
-weight: 80–135 lb
+height: 22–27 in (56–69 cm)
+weight: 80–135 lb (36–61 kg)
 life: 9–10 years
 energy: Moderate to high
 coat: Short, double, moderate shedding
@@ -182,8 +182,8 @@ title: Dachshund
 image: dachshund-look
 group: Hound group
 size: Small
-height: 5–9 in
-weight: Under 32 lb, by size
+height: 5–9 in (13–23 cm)
+weight: Under 32 lb (15 kg), by size
 life: 12–16 years
 energy: Moderate
 coat: Smooth, long or wire
@@ -207,8 +207,8 @@ title: Beagle
 image: beagle-grass
 group: Hound group
 size: Small to medium
-height: 13–15 in
-weight: 20–30 lb
+height: 13–15 in (33–38 cm)
+weight: 20–30 lb (9–14 kg)
 life: 10–15 years
 energy: High
 coat: Short, dense, sheds
@@ -225,15 +225,15 @@ Merry, sociable and rarely grumpy. They also bay, a sound your neighbors should 
 ## Know before you commit
 
 - A good smell beats your voice. Keep them on a leash or in a fenced area
-- They’ll eat anything, so watch their weight and your bin
+- They’ll eat anything, so watch their weight and your trash can
 - Ask breeders about epilepsy and hip testing
 === goldendoodle
 title: Goldendoodle
 image: goldendoodle-field
 group: Crossbreed
 size: Small to large
-height: 13–25 in
-weight: 15–90 lb, by size
+height: 13–25 in (33–64 cm)
+weight: 15–90 lb (7–41 kg), by size
 life: 10–15 years
 energy: Moderate to high
 coat: Wavy or curly, high maintenance

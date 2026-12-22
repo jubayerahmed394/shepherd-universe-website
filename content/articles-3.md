@@ -56,6 +56,10 @@ Soft ears aren’t a health problem. These signs are worth a visit:
 
 Some German Shepherds keep one or two soft ears for life. In the show ring it counts as a fault. On your couch it counts as a feature. They hear the cheese drawer just as well.
 
+## Sources
+
+- [Feeding growing puppies](https://vcahospitals.com/know-your-pet/feeding-growing-puppies), VCA Animal Hospitals
+
 === puppy-first-week
 title: Your German Shepherd Puppy’s First Week Home
 cats: puppies, german-shepherd
@@ -102,7 +106,7 @@ Young puppies sleep around 18 to 20 hours a day. Aim for about an hour awake, th
 
 ## Days 5 to 7: the world, in small pieces
 
-The weeks up to about 14 weeks of age matter a lot for social development. That doesn’t mean meeting everyone. It means calm, happy experiences.
+The first three months or so matter a lot for social development. That doesn’t mean meeting everyone. It means calm, happy experiences.
 
 - Sit on a bench and watch traffic from a distance
 - Let your puppy hear the vacuum in another room while they eat
@@ -127,6 +131,11 @@ Call sooner if your puppy won’t eat, vomits repeatedly, has bloody diarrhea or
 Long walks, running beside a bike, stairs all day long, perfect obedience. Your puppy has years for those. Our [exercise by age guide](/training/exercise-by-age/) shows how to build up slowly.
 
 If you go to bed on day seven tired, with a sleeping puppy beside you and only a few wet paper towels to show for it, it went well.
+
+## Sources
+
+- [Vaccinations](https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations), American Veterinary Medical Association
+- [Position statements, including puppy socialization](https://avsab.org/resources/position-statements/), American Veterinary Society of Animal Behavior
 
 === adopting-a-rescue-shepherd
 title: Adopting a Rescue German Shepherd: 10 Questions to Ask First

@@ -1,6 +1,6 @@
 <?php
 /**
- * Outside shops: the guide bundle checkout and the LoyalPawCo store.
+ * Outside shops: the guide bundle checkout and the ShepherdGear store.
  *
  * A shop that is closed (password page, unavailable) never gets a buy button. The address is
  * checked every hour, so buttons switch on by themselves once the shop opens.
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 const SUP_GUIDE_PAGE     = 'https://dooglike.myshopify.com/products/bundle';
 const SUP_GUIDE_CHECKOUT = 'https://dooglike.myshopify.com/cart/51330588606603:1';
-const SUP_STORE          = 'https://loyalpawco.myshopify.com';
+const SUP_STORE          = 'https://dooglike.myshopify.com';
 
 /** Is this outside address open to customers, as of the last check? */
 function su_link_live( $url ) {

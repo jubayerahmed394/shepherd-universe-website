@@ -1,13 +1,21 @@
 # Changelog
 
+## 2026-12-22: Launch checks (plugin 1.1.1)
+Site stays in maintenance mode.
+- The gear store is now ShepherdGear (dooglike.myshopify.com) everywhere. The old store was deleted.
+- Health articles: corrected puppy exercise (no “five minutes per month” rule), heatstroke first aid (cool first, then travel), raised bowls, poison line hours. Source lists on 11 articles. “Owner Care Guide, not a substitute for veterinary advice” note on Wellness, Nutrition, Puppies and every sourced article.
+- American spelling throughout, metric sizes next to pounds and inches, shorter lines in articles on desktop.
+- Emails can go through a mailbox on the domain (login in wp-config.php).
+- Image and video rights audit: `docs/MEDIA_RIGHTS_AUDIT.md`.
+
 ## 2026-12-22: Warm redesign (theme 1.1.0, plugin 1.1.0)
 Safety branch: `backup/before-warm-redesign`. Site stays in maintenance mode.
 ### Added
 - Cream, espresso, amber and olive design with Fredoka and Nunito Sans, on every page type, the PDFs and their covers.
-- Homepage: hero story button, topic tiles, Reels, Puppies, Rescue, Recommended Gear & Tools ($27 bundle, LoyalPawCo, launch waitlist), Editorial Standards & About band.
+- Homepage: hero story button, topic tiles, Reels, Puppies, Rescue, Recommended Gear & Tools ($27 bundle, gear store, launch waitlist), Editorial Standards & About band.
 - Puppies and Rescue hubs with 5 new articles; Photo Credits page; Reels editor in the admin.
 - Story form: video clip (up to 50 MB) or link, and a usage-rights checkbox.
-- Store check every hour: checkout and LoyalPawCo buttons appear only when those shops answer.
+- Store check every hour: checkout and store buttons appear only when those shops answer.
 ### Removed
 - Shepherd Soul link, header social icons, Shop menu tab, "Vet-checked", follower counts, Gumroad wording, all placeholder strings.
 

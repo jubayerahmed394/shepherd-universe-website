@@ -48,7 +48,12 @@ Our [toy guide](/best-toys-for-german-shepherds/) sorts them by chewing style.
 
 ## What if my dog chews everything else?
 
-Give them more of the right things and less access to the wrong ones. A young Shepherd who eats the skirting board is usually bored, teething or under-slept. Look at [exercise by age](/training/exercise-by-age/), then add a daily chew at the time of day when trouble usually starts.
+Give them more of the right things and less access to the wrong ones. A young Shepherd who eats the baseboard is usually bored, teething or under-slept. Look at [exercise by age](/training/exercise-by-age/), then add a daily chew at the time of day when trouble usually starts.
+
+## Sources
+
+- [Accepted dental products](https://vohc.org/), Veterinary Oral Health Council
+- [Destructive chewing](https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/destructive-chewing), ASPCA
 
 === leash-pulling
 title: Stop Leash Pulling in 5 Steps
@@ -437,9 +442,15 @@ Do it over seven to ten days, mixing in a little more of the new food each day. 
 - Add calcium or other supplements to a puppy’s food. Too much can harm growing bones.
 - Put an overweight or senior dog on a diet.
 
-See a vet promptly if your dog has ongoing diarrhoea, vomiting, a poor appetite or is losing weight while eating well.
+See a vet promptly if your dog has ongoing diarrhea, vomiting, a poor appetite or is losing weight while eating well.
 
 And keep the list of [foods that are dangerous for dogs](/nutrition/dangerous-foods/) somewhere everyone in the house can see it.
+
+## Sources
+
+- [Global nutrition guidelines](https://wsava.org/global-guidelines/global-nutrition-guidelines/), World Small Animal Veterinary Association
+- [Feeding growing puppies](https://vcahospitals.com/know-your-pet/feeding-growing-puppies), VCA Animal Hospitals
+- [Gastric dilatation volvulus (GDV) or “bloat”](https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/gastric-dilatation-volvulus-gdv-or-bloat), Cornell University College of Veterinary Medicine
 
 === dangerous-foods
 title: 9 Everyday Foods That Are Dangerous for Dogs
@@ -458,7 +469,7 @@ kw: foods dangerous for dogs
 
 ### 1. Xylitol, also called birch sugar
 
-A sweetener in sugar-free gum, sweets, some baked goods, toothpaste and some peanut butters. It can cause a dangerous drop in blood sugar and liver damage, sometimes from a small amount. Always check the label before you share peanut butter.
+A sweetener in sugar-free gum, candy, some baked goods, toothpaste and some peanut butters. It can cause a dangerous drop in blood sugar and liver damage, sometimes from a small amount. Always check the label before you share peanut butter. In the UK, Europe and Australia it may be listed as E967 or 967.
 
 ### 2. Grapes, raisins, sultanas and currants
 
@@ -470,7 +481,7 @@ The darker it is, the more dangerous. Cocoa powder and baking chocolate are the 
 
 ### 4. Onions, garlic, leeks and chives
 
-Raw, cooked or powdered. They can damage red blood cells, and signs may take several days to appear. Watch out for gravy, soup and takeaway leftovers.
+Raw, cooked or powdered. They can damage red blood cells, and signs may take several days to appear. Watch out for gravy, soup and takeout leftovers.
 
 ### 5. Macadamia nuts
 
@@ -494,7 +505,7 @@ Bones can splinter. A sudden load of fat can lead to pancreatitis, which is pain
 
 ## Signs of poisoning
 
-Vomiting, diarrhoea, drooling, wobbling, tremors, unusual sleepiness or excitement, a racing heart, pale gums or collapse. Some poisons show no signs for hours or days, so don’t wait for symptoms before you call.
+Vomiting, diarrhea, drooling, wobbling, tremors, unusual sleepiness or excitement, a racing heart, pale gums or collapse. Some poisons show no signs for hours or days, so don’t wait for symptoms before you call.
 
 ## Who to call
 
@@ -504,13 +515,19 @@ Vomiting, diarrhoea, drooling, wobbling, tremors, unusual sleepiness or exciteme
 | UK | Animal PoisonLine | 01202 509000 |
 | Australia | Animal Poisons Helpline | 1300 869 738 |
 
-A fee may apply. Save the number for your country in your phone today, next to your nearest emergency vet.
+Fees and opening hours differ, and some lines aren’t open overnight. If you can’t get through, call the nearest emergency vet. Save the number for your country in your phone today, next to your nearest emergency vet.
 
 ## Safer things to share
 
 Small amounts, plain and unseasoned: carrot, green beans, cooked pumpkin, blueberries, apple without the core and seeds, or cooked chicken without skin or bone. Keep extras to about ten percent of the day’s food.
 
 Not sure how much food your dog needs in total? Start with [our feeding guide](/nutrition/how-much-to-feed/).
+
+## Sources
+
+- [People foods to avoid feeding your pets](https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets), ASPCA
+- [Pet Poison Helpline](https://www.petpoisonhelpline.com/)
+- [Animal PoisonLine](https://www.pdsa.org.uk/get-involved/our-campaigns/pet-survivor/apl), PDSA
 
 === big-dog-small-home
 title: Living With a Big Dog in a Small Home
@@ -561,7 +578,7 @@ Before you bring a big dog home, look at your lease and building rules. Some hav
 
 ## Who shouldn’t do it?
 
-Be honest if you’re out for ten hours a day, if you don’t enjoy walking in bad weather, or if nobody can help when you’re ill. That’s not a small-home problem. It would be just as hard in a house.
+Be honest if you’re out for ten hours a day, if you don’t enjoy walking in bad weather, or if nobody can help when you’re sick. That’s not a small-home problem. It would be just as hard in a house.
 
 ## The upside
 
@@ -585,13 +602,13 @@ Every dog has a face for the car. For some it’s pure joy. For others it’s th
 
 A loose dog can be badly hurt in a crash, and can hurt you. Use a crash-tested harness, a secured crate or a proper barrier in the load area. In several places, including the UK and some US states, dogs are legally required to be suitably restrained.
 
-And the head out of the window? It’s a great picture, but grit and insects can injure eyes and ears, and a sudden stop is dangerous. Open the window a few inches instead.
+And the head out of the window? It’s a great picture, but grit and insects can injure eyes and ears, and a sudden stop is dangerous. Open the window a few inches (a hand’s width) instead.
 
 ## Practice before the big day
 
 1. Sit together in the parked car with treats.
 2. Start the engine, treat, switch it off.
-3. Drive round the block.
+3. Drive around the block.
 4. Drive ten minutes to somewhere fun.
 
 If every ride ends at the clinic, no wonder they’re suspicious.
@@ -625,3 +642,7 @@ Look up the nearest emergency vet before you need one.
 Rules change. Between countries, and sometimes between US states or into Hawaii, you may need vaccinations, a health certificate or months of preparation. Check official government pages early.
 
 Then pick a good playlist. We’re told Shepherds prefer to sing along.
+
+## Sources
+
+- [Pets in vehicles](https://www.avma.org/resources-tools/animal-health-and-welfare/pets-vehicles), American Veterinary Medical Association

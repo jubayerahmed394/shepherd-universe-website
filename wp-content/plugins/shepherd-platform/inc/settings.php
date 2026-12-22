@@ -43,7 +43,7 @@ function sup_fields() {
 			'guide_price_note' => array( 'Price note', 'text', 'Optional. For example: Launch price until February 2' ),
 			'guide_url'        => array( 'Bundle product page', 'url', 'Empty = the Shopify bundle page. The site checks it every hour and shows the buy button only while customers can open it. Remove the store password in Shopify to switch the button on.' ),
 			'guide_checkout'   => array( 'Direct checkout link', 'url', 'Empty = the Shopify checkout with one bundle in the cart.' ),
-			'store_url'        => array( 'LoyalPawCo store', 'url', 'Checked every hour too. While the store is closed, visitors are sent to the gear guides.' ),
+			'store_url'        => array( 'ShepherdGear store', 'url', 'Checked every hour too. While the store is closed, visitors are sent to the gear guides.' ),
 		),
 		'Affiliate programs'    => array(
 			'amazon_us' => array( 'Amazon.com tracking ID', 'text', 'Added automatically to every /go/ link that points to amazon.com.' ),
@@ -161,7 +161,7 @@ function sup_checklist() {
 		array( 'Reset calendar PDF is linked', (bool) su_setting( 'file_reset' ), $set ),
 		array( 'Email platform connected', su_setting( 'mail_provider' ) && su_setting( 'mail_api_key' ), $set ),
 		array( 'Guide bundle checkout is open to customers (Shopify store password removed)', su_guide_live(), $set ),
-		array( 'LoyalPawCo store is open to customers', su_link_live( su_setting( 'store_url', SUP_STORE ) ), $set ),
+		array( 'ShepherdGear store is open to customers', su_link_live( su_setting( 'store_url', SUP_STORE ) ), $set ),
 		array( 'Amazon tracking ID added', (bool) su_setting( 'amazon_us' ), $set ),
 		array( 'Google Analytics 4 connected', (bool) su_setting( 'ga4_id' ), $set ),
 		array( 'Search engines allowed', '1' === (string) get_option( 'blog_public' ), admin_url( 'options-reading.php' ) ),
