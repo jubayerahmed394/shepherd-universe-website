@@ -19,11 +19,11 @@ The website is built, installed and tested. It can open as a free magazine with 
 ## Test results
 | Test | Result |
 |---|---|
-| Links | 226 addresses checked on the live site, 0 broken |
-| Speed (Lighthouse) | 99–100 on phone and desktop for the home, article and free-guide pages |
-| Accessibility | 100 in Lighthouse on those pages. A separate check of 15 page types found one contrast problem, now fixed |
+| Links | 230 pages and 10 shop links checked on the live site, 0 broken |
+| Speed (Lighthouse) | 100 on phone and desktop for the home page, 100 on phone for an article (22 December, new design). SEO shows 61 only because maintenance mode blocks search engines |
+| Accessibility | 100 in Lighthouse on those pages. A separate check of 20 page types is clean after one contrast fix |
 | Layout | 11 screen widths from 320 to 1920 px, no sideways scrolling |
-| Forms | Live: contact and newsletter. Test copy: all forms, including photo upload, fake-file rejection and spam trap |
+| Forms | Live: story form with a video clip. Test copy: all forms, including photo, video clip and link, fake and oversized files, missing usage rights and the spam trap |
 | SEO | Titles, descriptions, sharing images, structured data and sitemap in place |
 | **Not verified** | Whether emails sent by the site reach inboxes; real purchases; each email platform with a real key |
 
@@ -51,7 +51,7 @@ The website is built, installed and tested. It can open as a free magazine with 
 Hostinger → Tools → Maintenance mode → off. The search-engine block and the hidden sitemap lift by themselves. Then submit `sitemap_index.xml` in Google Search Console.
 
 ## Undo
-The old theme and plugin are still installed but switched off. A database backup and a copy of the old theme and plugin from before the redesign are in the hosting account, outside the public folder, in `su-backups`.
+The old theme and plugin are still installed but switched off. A database backup and a copy of the old theme and plugin from before the redesign are in the hosting account, outside the public folder, in `su-backups`. The version just before the warm redesign is there too (`db-before-warm.sql.gz`, `theme-plugin-before-warm.tgz`).
 
 ## Updating
 Code lives on the branch `claude/premium-redesign-2027`. On the server, `su-update.sh` pulls it and copies the theme and plugin into place. `tools/seed-editorial.php` adds content and leaves alone anything the owner has edited.
