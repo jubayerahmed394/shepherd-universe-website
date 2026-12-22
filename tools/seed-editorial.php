@@ -33,6 +33,10 @@ update_option( 'blogdescription', 'Stories, training and honest gear advice for 
 update_option( 'comment_moderation', 1 );
 update_option( 'permalink_structure', '/%category%/%postname%/' );
 $GLOBALS['wp_rewrite']->set_permalink_structure( '/%category%/%postname%/' );
+update_option( 'category_base', '' );
+update_option( 'tag_base', '' );
+$GLOBALS['wp_rewrite']->set_category_base( '' );
+$GLOBALS['wp_rewrite']->set_tag_base( '' );
 wp_update_user( array( 'ID' => $user->ID, 'nickname' => 'Editorial Team', 'display_name' => 'Shepherd Universe Editorial Team', 'user_nicename' => 'editorial-team' ) );
 
 /* ---------- Media ---------- */

@@ -18,7 +18,7 @@ define( 'SUP_VERSION', '1.0.0' );
 define( 'SUP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SUP_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'settings', 'types', 'links', 'providers', 'forms', 'shortcodes', 'quiz', 'consent', 'shop' ) as $sup_file ) {
+foreach ( array( 'settings', 'types', 'links', 'providers', 'forms', 'shortcodes', 'quiz', 'consent', 'shop', 'launch' ) as $sup_file ) {
 	require_once SUP_DIR . 'inc/' . $sup_file . '.php';
 }
 
