@@ -55,21 +55,21 @@ Source files: `tools/sample-media/licensed/` (originals, max 2400 px) with machi
 | `goldendoodle-puppy` | Goldendoodle puppy on a bench | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5963654/free-public-domain-cc0-photo) | CC0 1.0 |
 | `rottweiler-face` | Rottweiler portrait | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/6040709/rottweiler-face-free-public-domain-cc0-photo) | CC0 1.0 |
 | `rottweiler-stand` | Rottweiler standing in autumn leaves | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5919643/photo-image-background-public-domain-dog) | CC0 1.0 |
-| `gsd-lying-grass` | German Shepherd lying in long grass with ears up | Ronoli | flickr | [source]() | by |
-| `gsd-resting` | Long-coated black and tan German Shepherd stretched out on a lawn | Steve Glover | flickr | [source]() | by |
-| `gsd-snow` | German Shepherd sitting in deep snow with flakes on its chest | Martina Rathgens | flickr | [source]() | by |
-| `gsd-chew` | Young German Shepherd sitting on grass with a large chew in its mouth | localpups | flickr | [source]() | by |
-| `gsd-leash` | German Shepherd walking ahead at the end of a tight leash | localpups | flickr | [source]() | by |
-| `gsd-garden-run` | Long-coated German Shepherd running across a lawn | Perfect Zero | flickr | [source]() | by |
-| `gsd-ball` | German Shepherd carrying a yellow ball on a rope | sally9258 | flickr | [source]() | by |
-| `gsd-waiting` | German Shepherd sitting and looking up at the camera | Perfect Zero | flickr | [source]() | by |
-| `gsd-patio` | Older German Shepherd lying on a patio | Ewen Roberts | flickr | [source]() | by |
-| `gsd-indoors` | German Shepherd relaxing indoors beside a staircase | Andrew Kelley | flickr | [source]() | by |
-| `gsd-stick-walk` | German Shepherd carrying a long stick along a quiet road | Dmitry Kalinin | flickr | [source]() | by |
-| `gsd-fluffy` | Long-coated German Shepherd with a thick ruff lying on grass | Steve Glover | flickr | [source]() | by |
-| `gsd-puppy-ears` | German Shepherd puppy with soft, folded ears sitting on someone’s lap | Richard Probst -  Shot in a Frame | flickr | [source]() | by |
-| `gsd-puppy-yard` | Fluffy German Shepherd puppy standing in the sun with its tongue out | Rob Keating | flickr | [source]() | by |
-| `gsd-friendly` | Close view of a red and black German Shepherd with a soft expression | Liza | flickr | [source]() | by |
-| `gsd-sitting` | German Shepherd sitting on grass and watching the camera | Ron Cogswell | flickr | [source]() | by |
-| `gsd-leaves` | German Shepherd resting on fall leaves | localpups | flickr | [source]() | by |
-| `gsd-profile` | Long-coated German Shepherd resting on a lawn in evening light, looking to the side | stevetulk | flickr | [source]() | by |
+| `gsd-lying-grass` | German Shepherd lying in long grass with ears up | Ronoli | Flickr | [source](https://www.flickr.com/photos/ronoli/19924112054) | CC BY 2.0 |
+| `gsd-resting` | Long-coated black and tan German Shepherd stretched out on a lawn | Steve Glover | Flickr | [source](https://www.flickr.com/photos/sg2012/8123084026) | CC BY 2.0 |
+| `gsd-snow` | German Shepherd sitting in deep snow with flakes on its chest | Martina Rathgens | Flickr | [source](https://www.flickr.com/photos/riviera2008/3320027413) | CC BY 2.0 |
+| `gsd-chew` | Young German Shepherd sitting on grass with a large chew in its mouth | localpups | Flickr | [source](https://www.flickr.com/photos/133374862@N02/20317038670) | CC BY 2.0 |
+| `gsd-leash` | German Shepherd walking ahead at the end of a tight leash | localpups | Flickr | [source](https://www.flickr.com/photos/133374862@N02/20314769869) | CC BY 2.0 |
+| `gsd-garden-run` | Long-coated German Shepherd running across a lawn | Perfect Zero | Flickr | [source](https://www.flickr.com/photos/perfectzero/204668056) | CC BY 2.0 |
+| `gsd-ball` | German Shepherd carrying a yellow ball on a rope | sally9258 | Flickr | [source](https://www.flickr.com/photos/9258photo/5156347997) | CC BY 2.0 |
+| `gsd-waiting` | German Shepherd sitting and looking up at the camera | Perfect Zero | Flickr | [source](https://www.flickr.com/photos/perfectzero/865732840) | CC BY 2.0 |
+| `gsd-patio` | Older German Shepherd lying on a patio | Ewen Roberts | Flickr | [source](https://www.flickr.com/photos/donabelandewen/601082256) | CC BY 2.0 |
+| `gsd-indoors` | German Shepherd relaxing indoors beside a staircase | Andrew Kelley | Flickr | [source](https://www.flickr.com/photos/akelley6/16809444902) | CC BY 2.0 |
+| `gsd-stick-walk` | German Shepherd carrying a long stick along a quiet road | Dmitry Kalinin | Flickr | [source](https://www.flickr.com/photos/tree_leaf_clover/5951764304) | CC BY 2.0 |
+| `gsd-fluffy` | Long-coated German Shepherd with a thick ruff lying on grass | Steve Glover | Flickr | [source](https://www.flickr.com/photos/sg2012/8123067335) | CC BY 2.0 |
+| `gsd-puppy-ears` | German Shepherd puppy with soft, folded ears sitting on someone’s lap | Richard Probst -  Shot in a Frame | Flickr | [source](https://www.flickr.com/photos/shotinaframe/52781698046) | CC BY 2.0 |
+| `gsd-puppy-yard` | Fluffy German Shepherd puppy standing in the sun with its tongue out | Rob Keating | Flickr | [source](https://www.flickr.com/photos/onemansportsnetwork/4070328009) | CC BY 2.0 |
+| `gsd-friendly` | Close view of a red and black German Shepherd with a soft expression | Liza | Flickr | [source](https://www.flickr.com/photos/lizadaly/226760451) | CC BY 2.0 |
+| `gsd-sitting` | German Shepherd sitting on grass and watching the camera | Ron Cogswell | Flickr | [source](https://www.flickr.com/photos/ronc-photography/29010500085) | CC BY 2.0 |
+| `gsd-leaves` | German Shepherd resting on fall leaves | localpups | Flickr | [source](https://www.flickr.com/photos/133374862@N02/20511342081) | CC BY 2.0 |
+| `gsd-profile` | Long-coated German Shepherd resting on a lawn in evening light, looking to the side | stevetulk | Flickr | [source](https://www.flickr.com/photos/epicsurfgt/2098170093) | CC BY 2.0 |
