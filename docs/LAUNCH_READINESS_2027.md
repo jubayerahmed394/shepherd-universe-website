@@ -1,0 +1,55 @@
+# Shepherd Universe: launch-readiness report
+
+Checked 22 December 2026 on shepherduniverse.com, behind maintenance mode. The public sees only “Coming Soon”.
+
+## Verdict
+The website is built, installed and tested. It can open as a free magazine with email sign-ups. It can't earn money yet: the Owner's Guide isn't on sale and the affiliate links carry no tracking ID.
+
+## What is live behind maintenance mode
+| Part | Content |
+|---|---|
+| Articles | 20, in Stories, Breeds, German Shepherd, Training, Wellness, Nutrition, Lifestyle and Product Reviews |
+| Breed profiles | 10 |
+| Pages | Homepage, 8 topic hubs, Shop, Academy, Digital Products, Club, Partnerships, About, Contact, policies |
+| Campaign pages | Free guide, 30-Day Reset, quiz, Dog of the Week, brush and toy guides, Owner's Guide waitlist |
+| Shop | 10 gear picks (affiliate) and 3 digital guides. Cart and checkout are closed |
+| Downloads | “10 Mistakes” PDF (14 pages) and Reset calendar PDF (2 pages) |
+| Facebook links | 9 short links, `/fb/d02/` to `/fb/d29/`, with click counts |
+
+## Test results
+| Test | Result |
+|---|---|
+| Links | 226 addresses checked on the live site, 0 broken |
+| Speed (Lighthouse) | 99–100 on phone and desktop for the home, article and free-guide pages |
+| Accessibility | 100 in Lighthouse on those pages. A separate check of 15 page types found one contrast problem, now fixed |
+| Layout | 11 screen widths from 320 to 1920 px, no sideways scrolling |
+| Forms | Live: contact and newsletter. Test copy: all forms, including photo upload, fake-file rejection and spam trap |
+| SEO | Titles, descriptions, sharing images, structured data and sitemap in place |
+| **Not verified** | Whether emails sent by the site reach inboxes; real purchases; each email platform with a real key |
+
+## Needed from the owner
+| Item | Where it goes | Without it |
+|---|---|---|
+| Email platform (MailerLite or Kit) API key | Shepherd Universe → Settings | Sign-ups are saved on the site, but no weekly or Reset emails go out |
+| Finished Owner's Guide PDF and its Gumroad link | Settings | The page stays a waitlist |
+| Payout check: can Gumroad pay you in Bangladesh, and through Payoneer? | Confirm with both companies | Don't start selling |
+| Amazon Associates ID | Settings | Links work but earn nothing |
+| Google Analytics 4 ID | Settings | No visitor statistics |
+| Contact email on the domain | Settings | Form messages go to the site administrator's email |
+| Vet or qualified reviewer | Health articles | Articles say “general information” and name no reviewer |
+
+## Before opening: owner checks
+1. Read the bloat, dangerous foods, feeding and exercise articles. No vet has reviewed them.
+2. Read the privacy policy, terms and affiliate disclosure. They are plain-language drafts, not legal advice.
+3. The gear pages use drawings and link to Amazon searches, not specific products. Pick products you trust, then change them under Shepherd Universe → Links.
+4. The site describes the 30-Day Reset as starting 11 January. Change the date if the plan moves.
+5. The quiz offers “just show my result” without an email. The content calendar says the result comes after sign-up.
+
+## Going public
+Hostinger → Tools → Maintenance mode → off. The search-engine block and the hidden sitemap lift by themselves. Then submit `sitemap_index.xml` in Google Search Console.
+
+## Undo
+The old theme and plugin are still installed but switched off. A database backup and a copy of the old theme and plugin from before the redesign are in the hosting account, outside the public folder, in `su-backups`.
+
+## Updating
+Code lives on the branch `claude/premium-redesign-2027`. On the server, `su-update.sh` pulls it and copies the theme and plugin into place. `tools/seed-editorial.php` adds content and leaves alone anything the owner has edited.
