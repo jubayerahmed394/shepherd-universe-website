@@ -1,0 +1,362 @@
+<?php
+/**
+ * Fills the site with its pages, articles, breeds, products, links, menus and SEO settings.
+ *
+ *   wp eval-file tools/seed-editorial.php
+ *
+ * Safe to run again: content the owner has edited since the last run is left alone.
+ * Nothing is deleted. Unused old pages are only switched to draft.
+ *
+ * @package ShepherdUniverse
+ */
+
+if ( ! defined( 'WP_CLI' ) ) {
+	exit;
+}
+require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+kses_remove_filters();
+if ( ! function_exists( 'sup_rebuild_roots' ) || ! function_exists( 'wc_get_product' ) ) {
+	WP_CLI::error( 'Activate Shepherd Platform and WooCommerce first.' );
+}
+
+$root = dirname( __DIR__ );
+$data = json_decode( file_get_contents( $root . '/content/seed.json' ), true );
+$user = get_users( array( 'role' => 'administrator', 'number' => 1, 'orderby' => 'ID' ) )[0];
+wp_set_current_user( $user->ID );
+$log = array( 'created' => 0, 'updated' => 0, 'kept' => 0 );
+
+/* ---------- Settings ---------- */
+update_option( 'blogname', 'Shepherd Universe' );
+update_option( 'blogdescription', 'Stories, training and honest gear advice for life with dogs' );
+update_option( 'comment_moderation', 1 );
+update_option( 'permalink_structure', '/%category%/%postname%/' );
+$GLOBALS['wp_rewrite']->set_permalink_structure( '/%category%/%postname%/' );
+wp_update_user( array( 'ID' => $user->ID, 'nickname' => 'Editorial Team', 'display_name' => 'Shepherd Universe Editorial Team', 'user_nicename' => 'editorial-team' ) );
+
+/* ---------- Media ---------- */
+$credits = json_decode( (string) file_get_contents( $root . '/tools/sample-media/licensed/credits.json' ), true ) ?: array();
+$media   = array();
+/** Import a file once and remember it by name. */
+$import = static function ( $file, $alt = '', $title = '' ) use ( &$media, $credits ) {
+	$name = pathinfo( $file, PATHINFO_FILENAME );
+	if ( isset( $media[ $name ] ) ) {
+		return $media[ $name ];
+	}
+	$hash  = md5_file( $file );
+	$found = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'fields' => 'ids', 'meta_key' => '_su_seed_file', 'meta_value' => $name . ':' . $hash ) );
+	if ( $found && file_exists( get_attached_file( $found[0] ) ) ) {
+		return $media[ $name ] = $found[0];
+	}
+	$tmp = wp_tempnam( $name );
+	copy( $file, $tmp );
+	$id = media_handle_sideload( array( 'name' => basename( $file ), 'tmp_name' => $tmp ), 0, $title ?: ucfirst( str_replace( '-', ' ', $name ) ) );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::error( $name . ': ' . $id->get_error_message() );
+	}
+	update_post_meta( $id, '_su_seed_file', $name . ':' . $hash );
+	update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+	foreach ( $credits as $key => $c ) {
+		if ( is_array( $c ) && ( $key === $name || pathinfo( (string) ( $c['file'] ?? '' ), PATHINFO_FILENAME ) === $name ) ) {
+			update_post_meta( $id, '_su_image_credit', wp_json_encode( $c ) );
+		}
+	}
+	return $media[ $name ] = $id;
+};
+$photo = static fn( $name, $alt = '' ) => $import( $root . '/tools/sample-media/licensed/' . $name . '.jpg', $alt );
+foreach ( glob( $root . '/content/products/*.jpg' ) as $f ) {
+	$n = pathinfo( $f, PATHINFO_FILENAME );
+	$import( $f, 'Illustration of a ' . str_replace( '-', ' ', $n ) );
+}
+$import( $root . '/content/pdf/cover-free-guide.jpg', 'Cover of the free guide, 10 Mistakes New Shepherd Owners Make' );
+$import( $root . '/content/pdf/cover-reset.jpg', 'Printable 30-day calendar for the Shepherd Reset' );
+$import( $root . '/content/pdf/cover-owners-guide.jpg', 'Cover of The German Shepherd Owner’s Guide' );
+
+/** Replace {{home}} and {{img:name:id|url}} tokens. */
+$fill = static function ( $html ) use ( &$media, $photo ) {
+	$html = str_replace( '{{home}}', untrailingslashit( home_url() ), $html );
+	$html = preg_replace_callback( '/\[su_product link="([a-z-]+)"/', static fn( $m ) => $m[0] . ( isset( $media[ $m[1] ] ) ? ' image="' . $media[ $m[1] ] . '"' : '' ), $html );
+	return preg_replace_callback(
+		'/\{\{img:([a-z0-9-]+):(id|url)\}\}/',
+		static function ( $m ) use ( &$media, $photo ) {
+			$id = $media[ $m[1] ] ?? $photo( $m[1] );
+			return 'id' === $m[2] ? $id : wp_get_attachment_url( $id );
+		},
+		$html
+	);
+};
+
+/** Create or update one item unless the owner changed it. */
+$save = static function ( $type, $slug, $args, $meta = array(), $thumb = 0 ) use ( &$log ) {
+	$old = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 1, 'post_parent' => 0 ) );
+	$old = $old[0] ?? null;
+	if ( $old && ( $seeded = get_post_meta( $old->ID, '_su_seed_hash', true ) ) && md5( $old->post_title . $old->post_content . $old->post_excerpt ) !== $seeded ) {
+		++$log['kept'];
+		return $old->ID;
+	}
+	$args = array( 'post_type' => $type, 'post_name' => $slug, 'post_status' => 'publish' ) + $args;
+	if ( $old ) {
+		unset( $args['post_date'], $args['post_date_gmt'] );
+	}
+	$id = $old ? wp_update_post( wp_slash( array( 'ID' => $old->ID ) + $args ), true ) : wp_insert_post( wp_slash( $args ), true );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::error( $slug . ': ' . $id->get_error_message() );
+	}
+	foreach ( $meta as $k => $v ) {
+		update_post_meta( $id, $k, wp_slash( $v ) );
+	}
+	if ( $thumb ) {
+		set_post_thumbnail( $id, $thumb );
+	}
+	$p = get_post( $id );
+	update_post_meta( $id, '_su_seed_hash', md5( $p->post_title . $p->post_content . $p->post_excerpt ) );
+	++$log[ $old ? 'updated' : 'created' ];
+	return $id;
+};
+$seo = static fn( $d ) => array_filter( array( 'rank_math_title' => $d['seo'] ?? '', 'rank_math_description' => $d['desc'] ?? '', 'rank_math_focus_keyword' => $d['kw'] ?? '' ) );
+
+/* ---------- Categories ---------- */
+$cats = array(
+	'german-shepherd' => array( 'German Shepherd', 'Everything about living well with a German Shepherd.' ),
+	'training'        => array( 'Training', 'Kind, clear training that fits into ten minutes a day.' ),
+	'wellness'        => array( 'Wellness', 'Coat, teeth, joints and the warning signs worth knowing.' ),
+	'nutrition'       => array( 'Nutrition', 'How much, how often and what never to share.' ),
+	'lifestyle'       => array( 'Lifestyle', 'Homes, travel and everyday life with a dog.' ),
+	'stories'         => array( 'Stories', 'Famous dogs, working dogs and yours.' ),
+	'breeds'          => array( 'Breeds', 'Breed advice, temperament and how to choose.' ),
+	'product-reviews' => array( 'Product Reviews', 'What to buy, what to skip and how to choose.' ),
+);
+$cat = array();
+foreach ( $cats as $slug => $c ) {
+	$t = get_term_by( 'slug', $slug, 'category' );
+	$r = $t ? wp_update_term( $t->term_id, 'category', array( 'name' => $c[0], 'description' => $c[1] ) ) : wp_insert_term( $c[0], 'category', array( 'slug' => $slug, 'description' => $c[1] ) );
+	if ( is_wp_error( $r ) ) {
+		WP_CLI::error( $slug . ': ' . $r->get_error_message() );
+	}
+	$cat[ $slug ] = (int) $r['term_id'];
+}
+foreach ( array( 'editors-pick' => 'Editor’s pick', 'start-here' => 'Start here', 'dog-of-the-week' => 'Dog of the Week', 'german-shepherd' => 'German Shepherd' ) as $slug => $name ) {
+	if ( ! get_term_by( 'slug', $slug, 'post_tag' ) ) {
+		wp_insert_term( $name, 'post_tag', array( 'slug' => $slug ) );
+	}
+}
+
+/* ---------- Articles ---------- */
+$slugs = array( 'best-brushes' => 'best-brushes-for-german-shepherds', 'best-toys' => 'best-toys-for-german-shepherds' );
+foreach ( $data['posts'] as $i => $d ) {
+	$list  = array_map( 'trim', explode( ',', $d['cats'] ) );
+	$time  = time() - 3600 * ( $i + 1 );
+	$thumb = $photo( $d['image'], $d['alt'] );
+	$id = $save(
+		'post',
+		$slugs[ $d['slug'] ] ?? $d['slug'],
+		array(
+			'post_title'    => $d['title'],
+			'post_content'  => $fill( $d['content'] ),
+			'post_excerpt'  => $d['excerpt'],
+			'post_author'   => $user->ID,
+			'post_category' => array_map( static fn( $s ) => $cat[ $s ], $list ),
+			'post_date'     => wp_date( 'Y-m-d H:i:s', $time ),
+			'post_date_gmt' => gmdate( 'Y-m-d H:i:s', $time ),
+			'comment_status' => 'open',
+		),
+		$seo( $d ) + array( 'rank_math_primary_category' => $cat[ $list[0] ], '_su_root_slug' => $d['root'] ?? '', '_su_hero_caption' => $d['caption'] ?? '' ),
+		$thumb
+	);
+	wp_set_post_terms( $id, array_filter( array_map( static fn( $s ) => ( $t = get_term_by( 'slug', trim( $s ), 'post_tag' ) ) ? $t->term_id : 0, explode( ',', $d['tags'] ) ) ), 'post_tag' );
+}
+
+/* ---------- Breeds ---------- */
+foreach ( $data['breeds'] as $i => $d ) {
+	$meta = array();
+	foreach ( array( 'group', 'size', 'height', 'weight', 'life', 'energy', 'coat', 'goodwith', 'bestfor' ) as $f ) {
+		$meta[ 'su_breed_' . $f ] = $d[ $f ];
+	}
+	$meta += array( 'rank_math_title' => $d['title'] . ' Breed Profile: Temperament, Size & Care', 'rank_math_description' => wp_html_excerpt( $d['title'] . ' breed profile: ' . lcfirst( $d['energy'] ) . ' energy, ' . $d['weight'] . ', ' . $d['life'] . '. What they’re like to live with, who they suit and what to know first.', 158 ), 'rank_math_focus_keyword' => strtolower( $d['title'] ) );
+	$save( 'su_breed', $d['slug'], array( 'post_title' => $d['title'], 'post_content' => $fill( $d['content'] ), 'post_excerpt' => $d['excerpt'], 'menu_order' => $i + 1 ), $meta, $photo( $d['image'], $d['title'] ) );
+}
+
+/* ---------- Pages ---------- */
+$page = array();
+foreach ( $data['pages'] as $d ) {
+	$meta = $seo( $d ) + array( '_sue_subtitle' => $d['subtitle'] ?? '', '_sue_hub_category' => $d['hub'] ?? '' );
+	$tpl  = array( 'hub' => 'page-templates/hub.php', 'landing' => 'page-templates/landing.php' )[ $d['template'] ?? '' ] ?? 'default';
+	$page[ $d['slug'] ] = $save( 'page', $d['slug'], array( 'post_title' => $d['title'], 'post_content' => $fill( $d['content'] ), 'post_excerpt' => $d['desc'], 'comment_status' => 'closed' ), $meta + array( '_wp_page_template' => $tpl ), empty( $d['image'] ) ? 0 : $photo( $d['image'] ) );
+}
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $page['home'] );
+update_option( 'page_for_posts', $page['magazine'] );
+update_option( 'wp_page_for_privacy_policy', $page['privacy-policy'] );
+foreach ( array( 'directory', 'saved-articles', 'join', 'hello-world', 'sample-page', 'refund_returns' ) as $slug ) {
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'post' ), 'name' => $slug, 'post_status' => 'publish', 'posts_per_page' => 5 ) ) as $p ) {
+		wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
+		WP_CLI::log( "Switched to draft: $slug" );
+	}
+}
+
+/* ---------- Downloads and platform settings ---------- */
+$up = wp_upload_dir();
+wp_mkdir_p( $up['basedir'] . '/guides' );
+$set = get_option( 'su_settings', array() );
+foreach ( array( 'free-guide' => '10-mistakes-new-shepherd-owners-make.pdf', 'reset-calendar' => '30-day-shepherd-reset-calendar.pdf' ) as $src => $dst ) {
+	copy( "$root/content/pdf/$src.pdf", $up['basedir'] . '/guides/' . $dst );
+	$key = 'reset-calendar' === $src ? 'file_reset' : 'file_free-guide';
+	if ( empty( $set[ $key ] ) || false !== strpos( $set[ $key ], '/guides/' ) ) {
+		$set[ $key ] = $up['baseurl'] . '/guides/' . $dst;
+	}
+}
+$set += array( 'social_facebook' => 'https://www.facebook.com/share/19zCbAqksg/', 'guide_price' => '$14' );
+update_option( 'su_settings', $set );
+
+/* ---------- Links ---------- */
+$amazon = static fn( $q ) => 'https://www.amazon.com/s?k=' . rawurlencode( $q );
+$gear   = array(
+	'undercoat-rake'     => array( 'Undercoat Rake', 'Grooming', 'undercoat rake for large dogs', 'Lifts out loose undercoat before it reaches the sofa.', 'The one grooming tool every German Shepherd home needs. Look for rounded metal teeth about an inch long and a comfortable handle. Use short strokes in the direction the hair grows, two to four times a week.', '/best-brushes-for-german-shepherds/', 'Start here' ),
+	'slicker-brush'      => array( 'Slicker Brush', 'Grooming', 'slicker brush large dog', 'Removes tangles and leaves a tidy finish.', 'Fine bent wires pick up loose hair and separate small tangles behind the ears, on the tail and around the back legs. Choose a large, slightly curved head with some flex, and brush gently.', '/best-brushes-for-german-shepherds/', '' ),
+	'deshedding-tool'    => array( 'De-shedding Tool', 'Grooming', 'deshedding tool large dog long hair', 'For the weeks when the whole coat comes out at once.', 'Clears heavy shedding quickly during the spring and fall coat blow. Use it on a dry, tangle-free coat for ten minutes at most, once a week in season. Stop if the skin looks pink.', '/best-brushes-for-german-shepherds/', '' ),
+	'tough-rubber-toy'   => array( 'Stuffable Rubber Toy', 'Toys & enrichment', 'extra large tough rubber stuffable dog toy', 'Fill it, freeze it, enjoy the silence.', 'A strong rubber toy for dogs who take things apart. Choose the toughest rubber in a size for large or extra-large dogs, fill it with part of dinner and freeze it. Check it for damage every week.', '/best-toys-for-german-shepherds/', '' ),
+	'tug-toy'            => array( 'Long Tug Toy', 'Toys & enrichment', 'long tug toy large dogs', 'A rainy-day workout that needs two of you.', 'A long, soft tug keeps your hands away from teeth and gives strong dogs a good game indoors. Teach “drop it” first, and keep it for playing together.', '/best-toys-for-german-shepherds/', '' ),
+	'flirt-pole'         => array( 'Flirt Pole', 'Toys & enrichment', 'flirt pole for large dogs', 'Big energy, small yard.', 'A lure on a rope and pole. A few minutes of chasing with sits and “leave it” in between is a serious workout. Keep the lure low, and wait until puppies have finished growing.', '/best-toys-for-german-shepherds/', '' ),
+	'snuffle-mat'        => array( 'Snuffle Mat', 'Toys & enrichment', 'snuffle mat large dogs', 'Ten minutes of sniffing, one tired dog.', 'Scatter dry food in the fabric and let the nose do the work. Good for rainy days, older dogs and dogs who eat too fast. Wash it often and supervise dogs who chew fabric.', '/best-toys-for-german-shepherds/', '' ),
+	'long-line'          => array( 'Long Training Line', 'Training & walks', '30 ft long line dog training leash', 'Freedom to sniff, with a safety net.', 'A line of 15 to 30 feet lets your dog explore while you practise recall. Clip it to a harness, never to a collar, and keep it away from other people and dogs.', '/training/better-walks/', '' ),
+	'front-clip-harness' => array( 'Front-Clip Harness', 'Training & walks', 'front clip dog harness large', 'Helps strong dogs learn to walk beside you.', 'A well-fitted harness lets the shoulders move freely, and a front clip can help while you’re teaching a loose leash. Measure the chest at its widest point before you order.', '/training/leash-pulling/', '' ),
+	'slow-feeder'        => array( 'Slow-Feeder Bowl', 'Feeding', 'slow feeder bowl large dog', 'For dogs who inhale dinner.', 'Ridges make fast eaters work a little harder for each bite. Pick a stable, dishwasher-safe bowl with ridges wide enough for a Shepherd’s nose. Ask your vet about bloat risk and meal routines.', '/nutrition/how-much-to-feed/', '' ),
+);
+$link = static function ( $base, $slug, $title, $target ) use ( &$log ) {
+	$old = get_posts( array( 'post_type' => 'su_link', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1, 'meta_key' => '_su_base', 'meta_value' => $base ) );
+	if ( $old ) {
+		++$log['kept'];
+		return;
+	}
+	$id = wp_insert_post( array( 'post_type' => 'su_link', 'post_name' => $slug, 'post_title' => $title, 'post_status' => 'publish' ) );
+	update_post_meta( $id, '_su_base', $base );
+	update_post_meta( $id, '_su_target', $target );
+	++$log['created'];
+};
+foreach ( $gear as $slug => $g ) {
+	$link( 'go', $slug, $g[0], $amazon( $g[2] ) );
+}
+foreach ( array( 'd02' => 'free-guide', 'd05' => 'reset', 'd08' => 'reset', 'd12' => 'dog-of-the-week', 'd16' => 'best-brushes-for-german-shepherds', 'd19' => 'quiz', 'd22' => 'best-toys-for-german-shepherds', 'd25' => 'owners-guide', 'd29' => 'owners-guide' ) as $day => $to ) {
+	$link( 'fb', $day, 'Facebook day ' . (int) substr( $day, 1 ) . ': ' . $to, home_url( "/$to/?utm_source=facebook&utm_medium=social&utm_campaign=jan27&utm_content=$day" ) );
+}
+
+/* ---------- Shop ---------- */
+$pcat = array();
+foreach ( array( 'Grooming', 'Toys & enrichment', 'Training & walks', 'Feeding', 'Digital guides' ) as $name ) {
+	$t             = get_term_by( 'name', esc_html( $name ), 'product_cat' ) ?: get_term_by( 'slug', sanitize_title( $name ), 'product_cat' );
+	$pcat[ $name ] = $t ? $t->term_id : wp_insert_term( $name, 'product_cat', array( 'slug' => sanitize_title( $name ) ) )['term_id'];
+}
+$product = static function ( $slug, $name, $category, $short, $long, $url, $button, $img, $order, $tags = array(), $badge = '', $desc = '' ) use ( $pcat, &$log ) {
+	$old = get_posts( array( 'post_type' => 'product', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
+	if ( $old ) {
+		++$log['kept'];
+		return $old[0]->ID;
+	}
+	$p = new WC_Product_External();
+	$p->set_name( $name );
+	$p->set_slug( $slug );
+	$p->set_short_description( $short );
+	$p->set_description( $long );
+	$p->set_product_url( $url );
+	$p->set_button_text( $button );
+	$p->set_category_ids( array( $pcat[ $category ] ) );
+	$p->set_image_id( $img );
+	$p->set_menu_order( $order );
+	$p->set_reviews_allowed( false );
+	$id = $p->save();
+	wp_set_object_terms( $id, $tags, 'product_tag' );
+	update_post_meta( $id, '_su_badge', $badge );
+	update_post_meta( $id, 'rank_math_title', $desc ? $name . ' | Shepherd Universe' : $name . ' for Large Dogs: What to Look For' );
+	update_post_meta( $id, 'rank_math_description', wp_html_excerpt( wp_strip_all_tags( $short . ' ' . $long ), 155, '…' ) );
+	++$log['created'];
+	return $id;
+};
+$h = untrailingslashit( home_url() );
+$o = 10;
+foreach ( $gear as $slug => $g ) {
+	$product( $slug, $g[0], $g[1], $g[3], '<p>' . $g[4] . '</p><p>Read more: <a href="' . $h . $g[5] . '">our full guide</a>.</p><p>We recommend this type of product. The button opens current options on Amazon so that you can compare size, price and reviews.</p>', "$h/go/$slug/", 'See options', $media[ $slug ], $o++, in_array( $slug, array( 'undercoat-rake', 'tough-rubber-toy', 'long-line', 'slow-feeder' ), true ) ? array( 'recommended' ) : array(), $g[6] );
+}
+$product( 'german-shepherd-owners-guide', 'The German Shepherd Owner’s Guide', 'Digital guides', 'From the first week home to the senior years, in one practical PDF.', '<p>Training, exercise by age, grooming, feeding, warning signs and printable planners.</p>', "$h/owners-guide/", 'See the guide', $media['cover-owners-guide'], 1, array(), 'Digital guide', 'x' );
+$product( 'free-guide-10-mistakes', '10 Mistakes New Shepherd Owners Make', 'Digital guides', 'Free PDF: the ten most common mistakes and how to fix each one.', '<p>A short, practical guide with a printable checklist.</p>', "$h/free-guide/", 'Get it free', $media['cover-free-guide'], 2, array(), 'Free', 'x' );
+$product( 'reset-calendar', '30-Day Shepherd Reset Calendar', 'Digital guides', 'Free printable calendar: one small task a day for 30 days.', '<p>Better walks, calmer evenings and a stronger recall.</p>', "$h/reset/", 'Join free', $media['cover-reset'], 3, array(), 'Free', 'x' );
+$shop = wc_get_page_id( 'shop' );
+if ( $shop > 0 ) {
+	update_post_meta( $shop, 'rank_math_title', 'Shop: Dog Gear and Guides We’d Recommend' );
+	update_post_meta( $shop, 'rank_math_description', 'Grooming tools, toys, walking gear and digital guides chosen for German Shepherds and other large dogs, with clear advice on what to look for.' );
+}
+foreach ( array( 'cart', 'checkout', 'myaccount' ) as $w ) {
+	if ( ( $id = wc_get_page_id( $w ) ) > 0 ) {
+		update_post_meta( $id, 'rank_math_robots', array( 'noindex' ) );
+	}
+}
+update_option( 'woocommerce_coming_soon', 'no' );
+update_option( 'woocommerce_currency', 'USD' );
+
+/* ---------- Menus ---------- */
+$locations = get_theme_mod( 'nav_menu_locations', array() );
+$names     = array( 'primary' => 'Main menu', 'utility' => 'Top bar', 'footer_explore' => 'Footer: Explore', 'footer_shop' => 'Footer: Shop', 'footer_company' => 'Footer: Company', 'footer_legal' => 'Footer: Legal' );
+foreach ( $names as $loc => $name ) {
+	if ( wp_get_nav_menu_object( $name ) ) {
+		$locations[ $loc ] = wp_get_nav_menu_object( $name )->term_id;
+		continue;
+	}
+	$menu = wp_create_nav_menu( $name );
+	foreach ( sue_default_menu( $loc ) as $slug => $label ) {
+		$pid = 'shop' === $slug ? $shop : ( $page[ $slug ] ?? 0 );
+		if ( ! $pid ) {
+			WP_CLI::warning( "Menu item without page: $slug" );
+			continue;
+		}
+		wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $label, 'menu-item-object' => 'page', 'menu-item-object-id' => $pid, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+	}
+	$locations[ $loc ] = $menu;
+}
+set_theme_mod( 'nav_menu_locations', $locations );
+
+/* ---------- Search engines (Rank Math) ---------- */
+$t = get_option( 'rank-math-options-titles', array() );
+$t = array_merge(
+	$t,
+	array(
+		'title_separator'         => '|',
+		'knowledgegraph_type'     => 'company',
+		'knowledgegraph_name'     => 'Shepherd Universe',
+		'website_name'            => 'Shepherd Universe',
+		'open_graph_image'        => wp_get_attachment_url( $media['gsd-hero'] ),
+		'open_graph_image_id'     => $media['gsd-hero'],
+		'twitter_card_type'       => 'summary_large_image',
+		'social_url_facebook'     => $set['social_facebook'],
+		'disable_author_archives' => 'on',
+		'disable_date_archives'   => 'on',
+		'pt_post_title'           => '%title%',
+		'pt_page_title'           => '%title% %sep% %sitename%',
+		'pt_post_default_article_type' => 'BlogPosting',
+		'pt_page_default_rich_snippet' => 'off',
+		'pt_product_default_rich_snippet' => 'off',
+		'tax_post_tag_custom_robots' => 'on',
+		'tax_post_tag_robots'     => array( 'noindex' ),
+		'tax_category_custom_robots' => 'on',
+		'tax_category_robots'     => array( 'noindex' ),
+		'tax_product_tag_custom_robots' => 'on',
+		'tax_product_tag_robots'  => array( 'noindex' ),
+	)
+);
+update_option( 'rank-math-options-titles', $t );
+$s = get_option( 'rank-math-options-sitemap', array() );
+$s = array_merge( $s, array( 'pt_post_sitemap' => 'on', 'pt_page_sitemap' => 'on', 'pt_product_sitemap' => 'on', 'pt_su_breed_sitemap' => 'on', 'pt_attachment_sitemap' => 'off', 'tax_category_sitemap' => 'off', 'tax_post_tag_sitemap' => 'off', 'authors_sitemap' => 'off' ) );
+update_option( 'rank-math-options-sitemap', $s );
+$g = get_option( 'rank-math-options-general', array() );
+$g['breadcrumbs'] = 'off';
+$g['usage_tracking'] = 'off';
+update_option( 'rank-math-options-general', $g );
+update_option( 'rank_math_modules', array_values( array_unique( array_merge( (array) get_option( 'rank_math_modules', array() ), array( 'sitemap', 'rich-snippet', 'link-counter' ) ) ) ) );
+update_option( 'rank_math_is_configured', true );
+update_option( 'rank_math_wizard_completed', true );
+
+sup_rebuild_roots();
+sup_link_rules();
+sup_root_rules();
+update_option( 'rewrite_rules', '' );
+wp_cache_flush();
+WP_CLI::success( sprintf( 'Created %d, updated %d, left alone %d. Images: %d.', $log['created'], $log['updated'], $log['kept'], count( $media ) ) );
