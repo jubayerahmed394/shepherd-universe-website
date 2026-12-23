@@ -150,7 +150,7 @@ a.spot__box:hover{border-color:var(--espresso)}
 a.spot__box:hover .spot__btn{background:var(--espresso-3)}
 .spot--house .spot__box{background:var(--oat)}
 .spot__media{display:block;align-self:stretch;min-width:0;background:var(--oat)}
-.spot__media img{width:100%;height:100%;object-fit:cover}
+.spot__media img{width:100%;height:100%;object-fit:cover}.spot__media img[src*="promo-bundle"]{object-position:35% 20%}.spot__media img[src*="promo-advertise"]{object-position:23% 50%}
 .spot__media--cutout{background:var(--olive);display:grid;place-items:end center;padding:1.25rem 1.25rem 0}.spot__media--cutout img{width:min(100%,19rem);height:auto;object-fit:contain}
 .spot__ph{display:grid;place-items:center;height:100%;min-height:11rem;padding:1rem;text-align:center;font-weight:700;color:var(--muted)}
 .spot__body{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-width:0;overflow-wrap:break-word}
@@ -401,6 +401,8 @@ a.spot__box:hover .spot__btn{background:var(--espresso-3)}
 .review-note .icon{color:var(--olive-ink);margin-top:.1rem}
 .article__hero{margin-top:clamp(1.75rem,4vw,3rem)}
 .article__hero img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg)}
+/* Close-up portraits get a taller frame so ears and chins stay in the picture. */
+.article__hero img.is-tight{aspect-ratio:4/3;max-width:54rem;margin-inline:auto;display:block}.card--lead .card__media img.is-tight,.care__col .card--horizontal .card__media img.is-tight{aspect-ratio:4/3}
 .article__hero figcaption,.prose figcaption{font-size:.85rem;color:var(--muted);margin-top:.7rem}
 .article__layout{display:grid;grid-template-columns:16rem minmax(0,39rem) 1fr;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2rem,5vw,4rem)}
 .article__aside{position:sticky;top:7rem;align-self:start}
@@ -538,7 +540,7 @@ a.spot__box:hover .spot__btn{background:var(--espresso-3)}
   .breed-grid{grid-template-columns:repeat(3,1fr)}
   .care{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.care__food{grid-column:1/-1}.care__food{display:grid;grid-template-columns:1fr 1fr}.care__food-title,.care__food .link-line{grid-column:1/-1;justify-self:start}
   .gear{grid-template-columns:1fr 1fr}.bundle{grid-column:1/-1;grid-row:auto}
-  .story-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.story-grid__steps{border-right:0}.story-grid__media{grid-column:1/-1;min-height:18rem;border-top:2px solid var(--espresso)}.story-grid__quiz img{object-position:50% 25%}
+  .story-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.story-grid__steps{border-right:0}.story-grid__media{grid-column:1/-1;min-height:18rem;border-top:2px solid var(--espresso)}.story-grid__quiz img{object-position:57% 14%}
   .standards__box{grid-template-columns:1fr 1fr}.standards__box>.btn{justify-self:start}
 }
 @media (max-width:900px){
@@ -570,7 +572,8 @@ a.spot__box:hover .spot__btn{background:var(--espresso-3)}
   .product-grid{gap:.8rem}.product-card__body{padding:.9rem}.product-card__text{display:none}.product-card__title{font-size:1.12rem;margin-bottom:.8rem}
   .breed-grid{grid-template-columns:repeat(2,1fr)}
   .card--horizontal{grid-template-columns:7.5rem 1fr;gap:1rem}.card--horizontal .card__title{font-size:1.15rem}.card--horizontal .card__dek{display:none}
-  .card--overlay{min-height:27rem}.card--overlay .card__media::after{background:linear-gradient(to top,rgba(46,28,17,.97) 0,rgba(46,28,17,.88) 52%,rgba(46,28,17,0) 82%)}
+  .card--overlay{min-height:0;flex-direction:column}.card--overlay .card__media{position:relative;inset:auto}.card--overlay .card__media img{height:auto;aspect-ratio:4/3}.card--overlay .card__media::after{background:linear-gradient(to top,var(--espresso) 0,rgba(46,28,17,0) 22%)}.card--overlay .card__body{align-self:stretch;padding-top:.75rem}
+  .story-grid__quiz{min-height:27rem}.story-grid__quiz img{bottom:auto;height:calc(100% - 5.5rem);object-position:57% 20%}.story-grid__quiz{background:var(--amber)}.story-grid__quiz-text{left:0;right:0;bottom:0;border-radius:0;min-height:5.5rem}
   .home .section .grid-3{gap:1.5rem}.home .grid-3 .card--card+.card--card{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center}.home .grid-3 .card--card+.card--card .card__body{padding:0}.home .grid-3 .card--card+.card--card .card__media img{aspect-ratio:1}.home .grid-3 .card--card+.card--card .card__dek{display:none}.home .grid-3 .card--card+.card--card .card__title{font-size:1.15rem}
   .topics{gap:.7rem}.topic__art{border-radius:1rem;aspect-ratio:3/4}.topic__art img{top:14%!important}.topic__name{font-size:1.1rem;margin-top:.7rem}.topic__text{display:none}
   .topic--olive .topic__art img{width:76%}.topic--tomato .topic__art img{width:116%}.topic--amber .topic__art img{width:104%;max-width:none}

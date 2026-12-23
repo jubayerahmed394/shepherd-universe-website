@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23: Final design and content check
+- Photo framing: every photo has a head box in the theme (`inc/focus.php`), so ears and faces stay in view at any crop. Cards and heroes now load the whole photo instead of a copy already cut around its middle. New photos: Media Library > Head position.
+- Phones: text no longer covers the dog on the wellness lead card and the quiz banner.
+- Ads: the empty billboard and article card now say “Sponsor Shepherd Universe / Your brand here” and link to /advertise/. Change either under Shepherd Universe > Settings.
+- Three unfinished duplicate pages under /about/ (contact, editorial policy, affiliate disclosure) are drafts and redirect to the finished pages. /partnerships/, /sponsor/, /gear/, /privacy/ and /newsletter/ redirect too.
+
 ## 2026-12-23: Amazon Associates connected
 - The US tracking ID is saved in Shepherd Universe > Settings and added to every /go/ link to amazon.com. Links and articles did not need editing.
 - The affiliate disclosure page carries Amazon's required statement. UK, Canada and Australia need their own IDs.

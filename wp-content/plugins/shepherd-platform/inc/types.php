@@ -180,3 +180,27 @@ add_action(
 		}
 	}
 );
+
+/** Old and commonly guessed addresses go to the finished page. */
+add_action(
+	'template_redirect',
+	static function () {
+		$path = trim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$to   = array(
+			'about/contact'              => 'contact',
+			'about/editorial-policy'     => 'editorial-policy',
+			'about/affiliate-disclosure' => 'affiliate-disclosure',
+			'partnerships'               => 'partners',
+			'partnership'                => 'partners',
+			'sponsor'                    => 'advertise',
+			'gear'                       => 'product-reviews',
+			'privacy'                    => 'privacy-policy',
+			'newsletter'                 => 'free-guide',
+		)[ $path ] ?? '';
+		if ( $to && ! is_preview() ) {
+			wp_safe_redirect( home_url( '/' . $to . '/' ), 301 );
+			exit;
+		}
+	},
+	1
+);

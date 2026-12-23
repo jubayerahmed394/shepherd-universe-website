@@ -86,7 +86,7 @@ function sup_ad_for( $slot ) {
 function sup_house_promos() {
 	$img = get_theme_file_uri( 'assets/img/' );
 	return array(
-		'advertise' => array( 'headline' => 'Feature your dog brand here', 'text' => 'One clearly labeled place, in front of people who live with dogs.', 'button' => 'Advertise with us', 'url' => home_url( '/advertise/' ), 'img' => $img . 'promo-advertise.jpg', 'size' => array( 1024, 683 ), 'art' => 'photo' ),
+		'advertise' => array( 'headline' => 'Sponsor Shepherd Universe', 'text' => 'Your brand here: one clearly labeled place, in front of people who live with dogs.', 'button' => 'Become a sponsor', 'url' => home_url( '/advertise/' ), 'img' => $img . 'promo-advertise.jpg', 'size' => array( 1024, 683 ), 'art' => 'photo' ),
 		'bundle'    => array( 'headline' => 'Two training plans, one bundle', 'text' => 'Land Shark to Best Friend and Calm on the Leash: step-by-step PDF guides for ' . su_setting( 'guide_price', '$27' ) . '.', 'button' => 'See what’s inside', 'url' => home_url( '/owners-guide/' ), 'img' => $img . 'promo-bundle.jpg', 'size' => array( 658, 542 ), 'art' => 'photo' ),
 		'quiz'      => array( 'headline' => 'What kind of Shepherd do you have?', 'text' => 'Guardian, Velcro Dog, Athlete or Clown? Find out in 60 seconds.', 'button' => 'Take the quiz', 'url' => home_url( '/quiz/' ), 'img' => $img . 'dotw.jpg', 'size' => array( 640, 820 ), 'art' => 'photo' ),
 	);
@@ -111,7 +111,7 @@ function su_spot( $slot ) {
 		$ad = sup_ad( $id );
 		return sup_spot_html( $slot, array( 'paid' => true, 'label' => in_array( $ad['label'], sup_ad_labels(), true ) ? $ad['label'] : 'Sponsored', 'url' => home_url( '/visit/' . $id . '/' ), 'media' => get_the_post_thumbnail( $id, 'billboard' === $slot ? 'large' : 'sue-card', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(max-width: 900px) 92vw, ' . ( 'billboard' === $slot ? '480px' : '320px' ) ) ) ) + $ad );
 	}
-	$promo = sup_house_promos()[ su_setting( 'house_' . $slot, array( 'billboard' => 'advertise', 'feed' => 'bundle', 'article' => 'bundle' )[ $slot ] ?? 'none' ) ] ?? null;
+	$promo = sup_house_promos()[ su_setting( 'house_' . $slot, array( 'billboard' => 'advertise', 'feed' => 'bundle', 'article' => 'advertise' )[ $slot ] ?? 'none' ) ] ?? null;
 	if ( ! $promo ) {
 		return '';
 	}
