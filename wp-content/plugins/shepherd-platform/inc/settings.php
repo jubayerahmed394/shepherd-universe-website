@@ -52,10 +52,9 @@ function sup_fields() {
 			'amazon_ca' => array( 'Amazon.ca tracking ID', 'text', '' ),
 			'amazon_au' => array( 'Amazon.com.au tracking ID', 'text', '' ),
 		),
-		'Ads: what an empty placement shows' => array(
-			'house_billboard' => array( 'Homepage billboard', 'select', 'Used only when no paid ad is running. Add paid ads under Shepherd Universe → Ads.', array( 'advertise' => '“Sponsor Shepherd Universe”', 'bundle' => 'The guide bundle', 'quiz' => 'The personality quiz', 'none' => 'Nothing (hide the slot)' ) ),
-			'house_feed'      => array( 'Homepage sponsored card', 'select', '', array( 'bundle' => 'The guide bundle', 'advertise' => '“Sponsor Shepherd Universe”', 'quiz' => 'The personality quiz', 'none' => 'Nothing (hide the slot)' ) ),
-			'house_article'   => array( 'Article card', 'select', '', array( 'advertise' => '“Sponsor Shepherd Universe”', 'bundle' => 'The guide bundle', 'quiz' => 'The personality quiz', 'none' => 'Nothing (hide the slot)' ) ),
+		'Ads: what an empty placement shows' => array_combine(
+			array_map( static fn( $k ) => 'house_' . $k, array_keys( sup_ad_slots() ) ),
+			array_map( static fn( $k, $name ) => array( $name, 'select', 'billboard' === $k ? 'Used only while no paid ad is running. To run one, go to Shepherd Universe → Ads → Add ad.' : '', array_merge( array( sup_house_default( $k ) => '' ), sup_house_choices() ) ), array_keys( sup_ad_slots() ), sup_ad_slots() )
 		),
 		'Analytics (loads only after cookie consent)' => array(
 			'ga4_id'     => array( 'Google Analytics 4 ID', 'text', 'Starts with G-' ),

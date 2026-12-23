@@ -18,6 +18,8 @@ $sue_title = preg_replace( '/^[^:]+:\s*/', '', $sue_title );
 		<?php if ( get_the_archive_description() ) : ?><div class="page-hero__dek"><?php echo wp_kses_post( get_the_archive_description() ); ?></div><?php endif; ?>
 	</div>
 </header>
+<?php $sue_spot = function_exists( 'su_spot' ) ? su_spot( 'hub' ) : ''; ?>
+<?php if ( $sue_spot ) : ?><div class="container spot-row spot-row--hub"><?php echo $sue_spot; // phpcs:ignore WordPress.Security.EscapeOutput ?></div><?php endif; ?>
 <div class="section">
 	<div class="container">
 		<?php if ( have_posts() ) : ?>

@@ -14,7 +14,7 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 ?>
 <section class="section" id="gear" aria-labelledby="gear-title">
 	<div class="container">
-		<?php sue_section_head( 'gear-title', __( 'Shepherd-sized', 'shepherd-editorial' ), __( 'Recommended <em>Gear & Tools</em>', 'shepherd-editorial' ), sue_url( 'product-reviews' ), __( 'View all gear guides', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'gear-title', __( 'Gear', 'shepherd-editorial' ), __( 'Kit that <em>earns its place</em>', 'shepherd-editorial' ), sue_url( 'product-reviews' ), __( 'All gear guides', 'shepherd-editorial' ) ); ?>
 		<div class="gear">
 			<article class="bundle">
 				<div class="bundle__covers" aria-hidden="true">
@@ -25,9 +25,9 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 					<p class="eyebrow"><?php esc_html_e( 'Guide bundle', 'shepherd-editorial' ); ?></p>
 					<h3 class="bundle__title"><?php esc_html_e( 'The German Shepherd Bundle', 'shepherd-editorial' ); ?></h3>
 					<ul class="ticks">
-						<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><?php esc_html_e( 'Land Shark to Best Friend: a 4-week biting plan', 'shepherd-editorial' ); ?></li>
-						<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><?php esc_html_e( 'Calm on the Leash: an 8-week plan for barking and lunging', 'shepherd-editorial' ); ?></li>
-						<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><?php esc_html_e( 'PDF downloads you can print', 'shepherd-editorial' ); ?></li>
+						<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><?php esc_html_e( 'Land Shark to Best Friend: 4 weeks to a gentler puppy', 'shepherd-editorial' ); ?></li>
+						<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><?php esc_html_e( 'Calm on the Leash: 8 weeks for barking and lunging', 'shepherd-editorial' ); ?></li>
+						<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><?php esc_html_e( 'Printable PDFs', 'shepherd-editorial' ); ?></li>
 					</ul>
 					<div class="bundle__buy">
 						<span class="bundle__price"><?php echo esc_html( $sue_guide['price'] ); ?></span>
@@ -35,26 +35,24 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 					</div>
 				</div>
 			</article>
+			<?php if ( $sue_open ) : ?>
 			<article class="store-card">
 				<span class="dot-icon"><?php echo sue_icon( 'collar' ); // phpcs:ignore ?></span>
 				<h3><?php esc_html_e( 'ShepherdGear', 'shepherd-editorial' ); ?></h3>
-				<?php if ( $sue_open ) : ?>
-					<p><?php esc_html_e( 'Shop dog gear at the ShepherdGear store. Checkout, shipping and returns are handled there.', 'shepherd-editorial' ); ?></p>
-					<a class="btn btn--espresso" href="<?php echo esc_url( $sue_store ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Visit ShepherdGear', 'shepherd-editorial' ); ?><span aria-hidden="true">→</span></a>
-				<?php else : ?>
-					<p><?php esc_html_e( 'Our store opens soon. Until then, our buying guides will help you choose what your dog needs.', 'shepherd-editorial' ); ?></p>
-					<a class="btn btn--espresso" href="<?php echo esc_url( sue_url( 'product-reviews' ) ); ?>"><?php esc_html_e( 'Read the gear guides', 'shepherd-editorial' ); ?></a>
-				<?php endif; ?>
+				<p><?php esc_html_e( 'Our own store for big-dog gear. Checkout, shipping and returns are handled there.', 'shepherd-editorial' ); ?></p>
+				<a class="btn btn--espresso" href="<?php echo esc_url( $sue_store ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Visit ShepherdGear', 'shepherd-editorial' ); ?><span aria-hidden="true">→</span></a>
 			</article>
+			<?php else : ?>
 			<article class="soon-card" id="shop-launch">
-				<p class="pill-tag"><?php esc_html_e( 'Shop · Coming Soon', 'shepherd-editorial' ); ?></p>
-				<h3><?php echo esc_html( $sue_open ? __( 'More Shepherd gear is on the way', 'shepherd-editorial' ) : __( 'Be first to shop', 'shepherd-editorial' ) ); ?></h3>
-				<p><?php echo esc_html( $sue_open ? __( 'Leave your email and we’ll tell you when new gear arrives at ShepherdGear.', 'shepherd-editorial' ) : __( 'Leave your email and we’ll tell you the day ShepherdGear opens.', 'shepherd-editorial' ) ); ?></p>
-				<?php echo sue_shortcode( 'su_newsletter', 'lead="shop-waitlist" source="home-shop" style="stacked" button="Get notified at launch"' ); // phpcs:ignore ?>
+				<p class="pill-tag"><?php esc_html_e( 'Coming soon', 'shepherd-editorial' ); ?></p>
+				<h3><?php esc_html_e( 'ShepherdGear', 'shepherd-editorial' ); ?></h3>
+				<p><?php esc_html_e( 'Our own store for big-dog gear is on its way. Be the first to know when it opens.', 'shepherd-editorial' ); ?></p>
+				<?php echo sue_shortcode( 'su_newsletter', 'lead="shop-waitlist" source="home-shop" style="stacked" button="Notify me"' ); // phpcs:ignore ?>
 			</article>
+			<?php endif; ?>
 		</div>
 		<?php if ( $sue_tools ) : ?>
-			<h3 class="tools-title"><?php esc_html_e( 'Four tools to start with', 'shepherd-editorial' ); ?></h3>
+			<h3 class="tools-title"><?php esc_html_e( 'The starter shortlist', 'shepherd-editorial' ); ?></h3>
 			<ul class="product-grid">
 				<?php foreach ( $sue_tools as $sue_prod ) : ?>
 					<?php get_template_part( 'template-parts/cards/product', null, array( 'product' => $sue_prod ) ); ?>

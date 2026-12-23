@@ -203,7 +203,7 @@ function sue_dek( $post = null, $words = 24 ) {
  * Render a story card.
  *
  * @param WP_Post|int $post    Post.
- * @param string      $variant card|lead|horizontal|overlay|mini|text.
+ * @param string      $variant card|lead|horizontal|mini|text.
  * @param array       $opts    size, heading tag, show dek.
  */
 function sue_card( $post, $variant = 'card', $opts = array() ) {
@@ -216,7 +216,7 @@ function sue_card( $post, $variant = 'card', $opts = array() ) {
 		array(
 			'size'   => 'sue-card',
 			'tag'    => 'h3',
-			'dek'    => in_array( $variant, array( 'lead', 'overlay', 'horizontal' ), true ),
+			'dek'    => in_array( $variant, array( 'lead', 'horizontal' ), true ),
 			'loading' => 'lazy',
 		)
 	);

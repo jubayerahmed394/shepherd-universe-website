@@ -36,6 +36,8 @@ Source files: `tools/sample-media/licensed/` (originals, max 2400 px) with machi
 | `golden-grass` | Golden Retriever lying on grass, smiling | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/6023529/photo-image-public-domain-plant-golden) | CC0 1.0 |
 | `gsd-closeup` | German Shepherd looking up, mouth open, wearing a navy collar | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/3298588/free-photo-image-animal-shepherd-canine) | CC0 1.0 |
 | `gsd-dandelions` | German Shepherd standing in a green field dotted with dandelions | Not stated by source | Wikimedia | [source](https://commons.wikimedia.org/wiki/File:German-shepherd-4055031920.jpg) | CC0 1.0 |
+| `gsd-curb` | German Shepherd sitting at the curb | Kostandin Minga | Flickr | [source](https://www.flickr.com/photos/fotokoci/14853107176) | CC0 1.0 |
+| `gsd-lawn` | German Shepherd lying on a sunny lawn with a stick | Giles Williams | Flickr | [source](https://www.flickr.com/photos/aegidian/6871488222) | CC BY 2.0 |
 | `gsd-hero` | German Shepherd standing in a meadow in warm evening light (mirrored horizontally) | Not stated by source | Wikimedia | [source](https://commons.wikimedia.org/wiki/File:German-shepherd-4040871920.jpg) | CC0 1.0 |
 | `gsd-longcoat` | Long-coated shepherd-type dog with soft tan fur | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5925144/photo-image-background-public-domain-dog) | CC0 1.0 |
 | `gsd-portrait` | Smiling German Shepherd in front of a wooden fence | Not stated by source | Rawpixel | [source](https://www.rawpixel.com/image/5913831/image-background-public-domain-dog) | CC0 1.0 |

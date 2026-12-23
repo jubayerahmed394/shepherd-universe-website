@@ -21,7 +21,7 @@ if ( ! $sue_breeds ) {
 ?>
 <section class="section" aria-labelledby="breeds-title">
 	<div class="container">
-		<?php sue_section_head( 'breeds-title', __( 'Breed guides', 'shepherd-editorial' ), __( 'Popular <em>breeds</em>', 'shepherd-editorial' ), sue_url( 'breeds' ), __( 'View all breeds', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'breeds-title', __( 'Breed profiles', 'shepherd-editorial' ), __( 'Know <em>the breed</em>', 'shepherd-editorial' ), sue_url( 'breeds' ), __( 'All breeds', 'shepherd-editorial' ) ); ?>
 	</div>
 	<div class="rail" data-rail>
 		<ul class="rail__track">

@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="inline-signup__text">
 		<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Free PDF', 'shepherd-editorial' ); ?></p>
 		<h2><?php esc_html_e( 'Get “10 Mistakes New Shepherd Owners Make”', 'shepherd-editorial' ); ?></h2>
-		<p><?php esc_html_e( 'Plus one practical email a week. Unsubscribe any time.', 'shepherd-editorial' ); ?></p>
+		<p><?php esc_html_e( 'Plus The Shepherd Letter, once a week. Leave any time.', 'shepherd-editorial' ); ?></p>
 	</div>
 	<?php echo sue_shortcode( 'su_newsletter', 'source="article-' . (int) get_the_ID() . '" style="stacked" button="Send me the guide" lead="free-guide"' ); // phpcs:ignore ?>
 </section>

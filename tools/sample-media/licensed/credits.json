@@ -702,9 +702,8 @@
   "alt": "German Shepherd sitting in deep snow with flakes on its chest",
   "size": [
    602,
-   480
-  ],
-  "changes": "cropped"
+   800
+  ]
  },
  "gsd-chew": {
   "title": "german-shepherd-710174_1280",
@@ -718,10 +717,9 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "alt": "Young German Shepherd sitting on grass with a large chew in its mouth",
   "size": [
-   658,
-   542
-  ],
-  "changes": "cropped"
+   678,
+   1023
+  ]
  },
  "gsd-leash": {
   "title": "3172-german-shepherd-leash",
@@ -768,9 +766,8 @@
   "alt": "German Shepherd carrying a yellow ball on a rope",
   "size": [
    1023,
-   741
-  ],
-  "changes": "cropped"
+   950
+  ]
  },
  "gsd-waiting": {
   "title": "113_1357",
@@ -849,9 +846,8 @@
   "alt": "Long-coated German Shepherd with a thick ruff lying on grass",
   "size": [
    1024,
-   779
-  ],
-  "changes": "cropped"
+   1024
+  ]
  },
  "gsd-puppy-ears": {
   "title": "Contentment at it best!",
@@ -866,9 +862,8 @@
   "alt": "German Shepherd puppy with soft, folded ears sitting on someone’s lap",
   "size": [
    683,
-   614
-  ],
-  "changes": "cropped"
+   1024
+  ]
  },
  "gsd-puppy-yard": {
   "title": "Dora the German Shepherd Puppy",
@@ -883,9 +878,8 @@
   "alt": "Fluffy German Shepherd puppy standing in the sun with its tongue out",
   "size": [
    600,
-   464
-  ],
-  "changes": "cropped"
+   800
+  ]
  },
  "gsd-friendly": {
   "title": "Who's got shepherd face?",
@@ -917,9 +911,8 @@
   "alt": "German Shepherd sitting on grass and watching the camera",
   "size": [
    1024,
-   748
-  ],
-  "changes": "cropped"
+   913
+  ]
  },
  "gsd-leaves": {
   "title": "german-shepherd-244936_1280",
@@ -951,6 +944,38 @@
   "size": [
    1024,
    683
+  ]
+ },
+ "gsd-lawn": {
+  "title": "Untitled",
+  "creator": "Giles Williams",
+  "creator_url": "https://www.flickr.com/photos/aegidian",
+  "foreign_landing_url": "https://www.flickr.com/photos/aegidian/6871488222",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "by",
+  "license_version": "2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "alt": "German Shepherd lying on a sunny lawn with a stick between its paws",
+  "size": [
+   1024,
+   768
+  ]
+ },
+ "gsd-curb": {
+  "title": "CAM02790",
+  "creator": "Kostandin Minga",
+  "creator_url": "https://www.flickr.com/photos/fotokoci",
+  "foreign_landing_url": "https://www.flickr.com/photos/fotokoci/14853107176",
+  "source": "flickr",
+  "provider": "flickr",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "alt": "German Shepherd sitting at the curb, looking to the side with an open mouth",
+  "size": [
+   1024,
+   768
   ]
  }
 }

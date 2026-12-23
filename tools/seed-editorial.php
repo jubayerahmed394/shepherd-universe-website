@@ -237,6 +237,19 @@ $gear   = array(
 	'front-clip-harness' => array( 'Front-Clip Harness', 'Training & walks', 'front clip dog harness large', 'Helps strong dogs learn to walk beside you.', 'A well-fitted harness lets the shoulders move freely, and a front clip can help while you’re teaching a loose leash. Measure the chest at its widest point before you order.', '/training/leash-pulling/', '' ),
 	'slow-feeder'        => array( 'Slow-Feeder Bowl', 'Feeding', 'slow feeder bowl large dog', 'For dogs who inhale dinner.', 'Ridges make fast eaters work a little harder for each bite. Pick a stable, dishwasher-safe bowl with ridges wide enough for a Shepherd’s nose. Ask your vet about bloat risk and meal routines.', '/nutrition/how-much-to-feed/', '' ),
 );
+/* The product each /go/ link opens: ASIN and name. Edit a link later under Shepherd Universe > Links. */
+$picks = array(
+	'undercoat-rake' => array( 'B07P2N8HQH', 'Maxpower Planet undercoat rake' ),
+	'slicker-brush' => array( 'B00ZGPI3OY', 'Hertzko slicker brush' ),
+	'deshedding-tool' => array( 'B07MZDTG76', 'FURminator de-shedding tool for large, long-haired dogs' ),
+	'tough-rubber-toy' => array( 'B0002DHNZA', 'KONG Extreme, XL' ),
+	'tug-toy' => array( 'B0996YDBXX', 'Goughnuts tug toy' ),
+	'flirt-pole' => array( 'B00HFFXEWE', 'Squishy Face Studio Flirt Pole V2, 36 inch' ),
+	'snuffle-mat' => array( 'B07N1JYYCW', 'AWOOF snuffle mat' ),
+	'long-line' => array( 'B072MNCJ8K', 'Hi Kiss training leash, 30 ft' ),
+	'front-clip-harness' => array( 'B01M8JT6FT', 'rabbitgoo harness, large' ),
+	'slow-feeder' => array( 'B00FPKNRG4', 'Outward Hound slow feeder, large' ),
+);
 $link = static function ( $base, $slug, $title, $target ) use ( &$log ) {
 	$old = get_posts( array( 'post_type' => 'su_link', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1, 'meta_key' => '_su_base', 'meta_value' => $base ) );
 	if ( $old ) {
@@ -249,7 +262,14 @@ $link = static function ( $base, $slug, $title, $target ) use ( &$log ) {
 	++$log['created'];
 };
 foreach ( $gear as $slug => $g ) {
-	$link( 'go', $slug, $g[0], $amazon( $g[2] ) );
+	$link( 'go', $slug, $picks[ $slug ][1], 'https://www.amazon.com/dp/' . $picks[ $slug ][0] );
+	// The first version opened Amazon searches. Links the owner has changed are left alone.
+	$old = get_posts( array( 'post_type' => 'su_link', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1, 'meta_key' => '_su_base', 'meta_value' => 'go' ) )[0];
+	if ( $amazon( $g[2] ) === get_post_meta( $old->ID, '_su_target', true ) ) {
+		update_post_meta( $old->ID, '_su_target', 'https://www.amazon.com/dp/' . $picks[ $slug ][0] );
+		wp_update_post( array( 'ID' => $old->ID, 'post_title' => $picks[ $slug ][1] ) );
+		++$log['updated'];
+	}
 }
 foreach ( array( 'd02' => 'free-guide', 'd05' => 'reset', 'd08' => 'reset', 'd12' => 'dog-of-the-week', 'd16' => 'best-brushes-for-german-shepherds', 'd19' => 'quiz', 'd22' => 'best-toys-for-german-shepherds', 'd25' => 'owners-guide', 'd29' => 'owners-guide' ) as $day => $to ) {
 	$link( 'fb', $day, 'Facebook day ' . (int) substr( $day, 1 ) . ': ' . $to, home_url( "/$to/?utm_source=facebook&utm_medium=social&utm_campaign=jan27&utm_content=$day" ) );
@@ -298,8 +318,9 @@ $product = static function ( $slug, $name, $category, $short, $long, $url, $butt
 };
 $h = untrailingslashit( home_url() );
 $o = 10;
+$gear_note = static fn( $slug ) => '<p>Our shortlist pick is the <strong>' . $picks[ $slug ][1] . '</strong>. We chose it for its type and size and haven’t tested it ourselves, so check the current size, price and reviews on Amazon before you buy.</p>';
 foreach ( $gear as $slug => $g ) {
-	$product( $slug, $g[0], $g[1], $g[3], '<p>' . $g[4] . '</p><p>Read more: <a href="' . $h . $g[5] . '">our full guide</a>.</p><p>We recommend this type of product. The button opens current options on Amazon so that you can compare size, price and reviews.</p>', "$h/go/$slug/", 'See options', $media[ $slug ], $o++, in_array( $slug, array( 'undercoat-rake', 'tough-rubber-toy', 'long-line', 'slow-feeder' ), true ) ? array( 'recommended' ) : array(), $g[6] );
+	$product( $slug, $g[0], $g[1], $g[3], '<p>' . $g[4] . '</p><p>Read more: <a href="' . $h . $g[5] . '">our full guide</a>.</p>' . $gear_note( $slug ), "$h/go/$slug/", 'View on Amazon', $media[ $slug ], $o++, in_array( $slug, array( 'undercoat-rake', 'tough-rubber-toy', 'long-line', 'slow-feeder' ), true ) ? array( 'recommended' ) : array(), $g[6] );
 }
 $product( 'german-shepherd-owners-guide', 'The German Shepherd Bundle', 'Digital guides', 'Two PDF guides for biting puppies and calm walks.', '<p>Two printable PDF guides and a bonus.</p>', "$h/owners-guide/", 'See the bundle', $media['cover-bundle'], 1, array(), 'Digital guide', 'x' );
 $product( 'free-guide-10-mistakes', '10 Mistakes New Shepherd Owners Make', 'Digital guides', 'Free PDF: the ten most common mistakes and how to fix each one.', '<p>A short, practical guide with a printable checklist.</p>', "$h/free-guide/", 'Get it free', $media['cover-free-guide'], 2, array(), 'Free', 'x' );
@@ -316,6 +337,11 @@ foreach ( array( 'free-guide-10-mistakes' => 'cover-free-guide', 'reset-calendar
 foreach ( array_keys( $gear ) as $slug ) {
 	$old = get_posts( array( 'post_type' => 'product', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
 	$fix = static fn( $s ) => str_replace( array( ' sofa', 'practise ' ), array( ' couch', 'practice ' ), $s );
+	if ( $old && str_contains( $old[0]->post_content, 'The button opens current options on Amazon' ) ) { // Now one product, not a search.
+		$old[0]->post_content = preg_replace( '~<p>We recommend this type of product\..*?</p>~s', $gear_note( $slug ), $old[0]->post_content );
+		wp_update_post( wp_slash( array( 'ID' => $old[0]->ID, 'post_content' => $old[0]->post_content ) ) );
+		update_post_meta( $old[0]->ID, '_button_text', 'View on Amazon' );
+	}
 	if ( $old && $fix( $old[0]->post_excerpt . $old[0]->post_content ) !== $old[0]->post_excerpt . $old[0]->post_content ) {
 		wp_update_post( wp_slash( array( 'ID' => $old[0]->ID, 'post_excerpt' => $fix( $old[0]->post_excerpt ), 'post_content' => $fix( $old[0]->post_content ) ) ) );
 	}

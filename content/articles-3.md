@@ -142,8 +142,8 @@ If you go to bed on day seven tired, with a sleeping puppy beside you and only a
 title: Adopting a Rescue German Shepherd: 10 Questions to Ask First
 cats: rescue, german-shepherd
 tags: start-here, german-shepherd
-image: gsd-friendly
-alt: Close view of a red and black German Shepherd with a soft expression
+image: gsd-lawn
+alt: German Shepherd lying on a sunny lawn with a stick between its paws
 excerpt: A good rescue wants you to ask hard questions. Here are ten that help you find the right Shepherd, not just the first one.
 seo: Adopting a Rescue German Shepherd: 10 Questions
 desc: Thinking about adopting a rescue German Shepherd? Ten questions to ask the shelter or rescue, what adoption costs cover and red flags to notice.
@@ -257,8 +257,8 @@ Asking in week two is much easier than asking in month six. A good rescue will b
 title: Thinking About Fostering a German Shepherd?
 cats: rescue, german-shepherd
 tags: german-shepherd
-image: gsd-leaves
-alt: German Shepherd resting on fall leaves
+image: gsd-curb
+alt: German Shepherd sitting at the curb, looking to the side with an open mouth
 excerpt: You open your home for a few weeks or months, and one more dog gets out of a kennel. What fostering really involves, including the goodbye.
 seo: Fostering a German Shepherd: What to Expect
 desc: What fostering a German Shepherd involves: time, costs, questions for the rescue, keeping your own pets safe and how to handle saying goodbye.

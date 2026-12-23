@@ -14,7 +14,7 @@ if ( ! $sue_posts ) {
 ?>
 <section class="section section--oat" aria-labelledby="training-title">
 	<div class="container">
-		<?php sue_section_head( 'training-title', __( 'Training & behavior', 'shepherd-editorial' ), __( 'Calmer walks, <em>better manners</em>', 'shepherd-editorial' ), sue_url( 'training' ), __( 'View all Training', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'training-title', __( 'Training & behavior', 'shepherd-editorial' ), __( 'Train the dog <em>in front of you</em>', 'shepherd-editorial' ), sue_url( 'training' ), __( 'All training', 'shepherd-editorial' ) ); ?>
 		<div class="grid-3">
 			<?php foreach ( $sue_posts as $sue_p ) : ?>
 				<?php sue_card( $sue_p, 'card', array( 'dek' => true ) ); ?>
@@ -23,11 +23,11 @@ if ( ! $sue_posts ) {
 		<aside class="strip-card">
 			<img class="strip-card__dog" src="<?php echo esc_url( SUE_URI . '/assets/img/dog-stand.webp' ); ?>" alt="" loading="lazy" width="760" height="548">
 			<div>
-				<p class="strip-card__tag"><?php esc_html_e( 'Free 30-day challenge', 'shepherd-editorial' ); ?></p>
+				<p class="strip-card__tag"><?php esc_html_e( 'Free 30-day program', 'shepherd-editorial' ); ?></p>
 				<h3 class="strip-card__title"><?php esc_html_e( 'The 30-Day Shepherd Reset', 'shepherd-editorial' ); ?></h3>
-				<p><?php esc_html_e( 'One small task a day, five to ten minutes each, with a printable calendar.', 'shepherd-editorial' ); ?></p>
+				<p><?php esc_html_e( 'One focused task a day, five to ten minutes each, plus a printable calendar.', 'shepherd-editorial' ); ?></p>
 			</div>
-			<a class="btn" href="<?php echo esc_url( sue_url( 'reset' ) ); ?>"><?php esc_html_e( 'Join the Reset', 'shepherd-editorial' ); ?></a>
+			<a class="btn" href="<?php echo esc_url( sue_url( 'reset' ) ); ?>"><?php esc_html_e( 'Start the Reset', 'shepherd-editorial' ); ?></a>
 		</aside>
 	</div>
 </section>

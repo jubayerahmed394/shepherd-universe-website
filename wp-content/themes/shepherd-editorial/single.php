@@ -15,6 +15,8 @@ while ( have_posts() ) :
 	$sue_caption  = get_post_meta( get_the_ID(), '_su_hero_caption', true ) ?: ( has_post_thumbnail() ? wp_get_attachment_caption( get_post_thumbnail_id() ) : '' );
 	$sue_content  = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$sue_toc      = sue_toc( $sue_content );
+	$sue_content  = function_exists( 'su_mid_article' ) ? su_mid_article( $sue_content ) : $sue_content;
+	$sue_side     = function_exists( 'su_spot' ) ? su_spot( 'sidebar' ) : '';
 	$sue_sourced  = (bool) preg_match( '/<h2[^>]*>Sources<\/h2>/', $sue_content );
 	$sue_medical  = $sue_sourced || has_category( array( 'wellness', 'nutrition', 'puppies' ) );
 	?>
@@ -55,7 +57,7 @@ while ( have_posts() ) :
 
 		<?php if ( has_post_thumbnail() ) : ?>
 			<figure class="article__hero container container--wide">
-				<?php the_post_thumbnail( 'sue-wide', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 1400px) 100vw, 1400px' ) ); ?>
+				<?php the_post_thumbnail( 'sue-wide', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 1000px) 100vw, 928px' ) ); ?>
 				<?php $sue_credit = function_exists( 'su_photo_credit' ) ? su_photo_credit( get_post_thumbnail_id() ) : ''; ?>
 				<?php if ( $sue_caption || $sue_credit ) : ?><figcaption><?php echo esc_html( $sue_caption ) . ' ' . wp_kses_post( $sue_credit ); ?></figcaption><?php endif; ?>
 			</figure>
@@ -84,6 +86,7 @@ while ( have_posts() ) :
 				}
 				?>
 			</div>
+			<?php if ( $sue_side ) : ?><div class="article__rail"><?php echo $sue_side; // phpcs:ignore WordPress.Security.EscapeOutput ?></div><?php endif; ?>
 		</div>
 
 		<div class="container container--narrow">

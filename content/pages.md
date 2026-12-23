@@ -1,7 +1,7 @@
 === home
 title: Home
 seo: Shepherd Universe: Dog Stories, Guides, Sports and Gear
-desc: An independent dog magazine for German Shepherd owners and dog lovers: stories, care guides, training, sports, lifestyle and honest gear advice.
+desc: Independent dog media for German Shepherd owners and dog lovers: stories, care guides, training, sports, lifestyle and honest gear advice.
 
 The homepage is built from sections. To change its text or switch sections on and off, go to Appearance, Customize, Shepherd Universe.
 === magazine
@@ -13,7 +13,7 @@ title: Stories
 template: hub
 hub: stories
 image: gsd-running
-subtitle: Famous dogs, working dogs and the everyday ones who changed somebody’s life.
+subtitle: Heroes, working dogs and the everyday ones who changed somebody’s life.
 seo: Dog Stories: Heroes, History and Everyday Dogs
 desc: True dog stories, from Rin Tin Tin to the search dogs of Ground Zero and the everyday dogs in our community. Read them and share your own.
 === breeds
@@ -21,7 +21,7 @@ title: Dog Breeds
 template: hub
 hub: breeds
 image: gsd-running
-subtitle: What each breed is really like to live with, including the hard parts.
+subtitle: What each breed is really like to live with, hard parts included.
 seo: Dog Breeds: Honest Profiles and Buying Advice
 desc: Honest dog breed profiles covering temperament, exercise, coat, health and who each breed suits, plus advice on choosing a breeder or a rescue.
 
@@ -31,7 +31,7 @@ title: German Shepherd
 template: hub
 hub: german-shepherd
 image: gsd-sitting
-subtitle: Everything we know about living well with the breed that started it all, from land shark to gray muzzle.
+subtitle: Living well with the breed that started it all, from land shark to gray muzzle.
 seo: German Shepherd Guide: Training, Health and Care
 desc: The complete German Shepherd hub: temperament, training, exercise by age, shedding, bloat signs, feeding and gear, with free guides for owners.
 === training
@@ -39,7 +39,7 @@ title: Training & Behavior
 template: hub
 hub: training
 image: gsd-ball
-subtitle: Kind, clear methods that fit into ten minutes a day.
+subtitle: Reward-based methods, explained step by step, in ten minutes a day.
 seo: Dog Training Guides That Fit Real Life
 desc: Reward-based dog training guides: leash pulling, puppy biting, recall, settling and exercise by age. Clear steps you can do in ten minutes a day.
 === puppies
@@ -47,15 +47,15 @@ title: Puppies
 template: hub
 hub: puppies
 image: gsd-puppy-yard
-subtitle: Biting, sleep, those ears and everything else in the first year with a German Shepherd puppy.
+subtitle: Biting, sleep, those ears: the first year, handled.
 seo: German Shepherd Puppies: First-Year Guides
 desc: German Shepherd puppy guides for the first year: the first week home, biting, when the ears stand up, exercise and choosing a good breeder.
 === rescue
 title: Rescue
 template: hub
 hub: rescue
-image: gsd-friendly
-subtitle: Adopting, fostering and helping a German Shepherd feel at home again.
+image: gsd-waiting
+subtitle: How to adopt well, foster wisely and earn a dog’s trust.
 seo: German Shepherd Rescue: Adoption and Foster Guides
 desc: German Shepherd rescue guides: questions to ask before you adopt, the first 30 days at home and what fostering really involves.
 === wellness
@@ -63,7 +63,7 @@ title: Wellness
 template: hub
 hub: wellness
 image: gsd-snow
-subtitle: Coat, teeth, joints and the warning signs worth knowing by heart. General information, never a replacement for your vet.
+subtitle: Coat, joints and the warning signs worth knowing by heart. General information, never a replacement for your vet.
 seo: Dog Wellness: Health Signs, Coat and Care Guides
 desc: Practical dog wellness guides: bloat warning signs, coat care, shedding and safe chews. Clear, careful information to discuss with your vet.
 === nutrition
@@ -71,7 +71,7 @@ title: Nutrition
 template: hub
 hub: nutrition
 image: gsd-waiting
-subtitle: How much, how often and what never to share from your plate.
+subtitle: How much, how often and what must never leave your plate.
 seo: Dog Nutrition: Feeding Guides and Food Safety
 desc: Dog nutrition made simple: how much to feed, how many meals a day and which everyday foods are dangerous, with emergency numbers by country.
 === lifestyle
@@ -79,7 +79,7 @@ title: Lifestyle
 template: hub
 hub: lifestyle
 image: gsd-stick-walk
-subtitle: Home, travel and the everyday rituals of life with a dog.
+subtitle: Home, travel and the rituals of life with a dog.
 seo: Dog Lifestyle: Home, Travel and Everyday Life
 desc: Everyday life with dogs, from small homes to long road trips. Practical ideas for owners who take their dog almost everywhere.
 === sports
@@ -87,12 +87,12 @@ title: Dog Sports
 template: hub
 hub: sports
 image: gsd-garden-run
-subtitle: Agility, rally, scent work and more. Clear starting points for dogs who need a job, and for people who’ve never competed.
+subtitle: Agility, rally, scent work and more. Where to start when a clever dog needs a job.
 seo: Dog Sports: Agility, Rally, Scent Work and Tracking
 desc: Beginner-friendly dog sports guides: agility, rally obedience, scent work, tracking, herding and IGP, with age limits, first steps and safety advice.
 === guides
 title: Guides
-image: gsd-friendly
+image: gsd-dandelions
 template: landing
 seo: Dog Care Guides: Puppies, Training, Health and Food
 desc: Find the right dog care guide: puppies, training, wellness, nutrition, rescue and breeds. Practical, plain-English help for everyday life with a dog.
@@ -101,12 +101,12 @@ desc: Find the right dog care guide: puppies, training, wellness, nutrition, res
 ::: container lp-hero__grid
 :::
 {eyebrow} Guides
-# Good answers for everyday dog life
-{lp-hero__dek} Clear, practical help for each stage, from the first night home to the senior years. Pick a topic, or start with the essentials.
+# Everything your dog wishes you knew
+{lp-hero__dek} Clear, practical guidance for every stage, from the first night home to the senior years.
 [btn New here? Start with these](/start-here/)
 :::
 ::: lp-hero__img
-![A red and black German Shepherd with a soft expression](img:gsd-friendly)
+![German Shepherd standing in a green field dotted with dandelions](img:gsd-dandelions)
 :::
 :::
 :::
@@ -158,7 +158,7 @@ title: Gear Guides
 template: hub
 hub: product-reviews
 image: gsd-chew
-subtitle: What to buy, what to skip and how to choose. If we haven’t tested something ourselves, we say so.
+subtitle: What to buy, what to skip and why. If we haven’t tested it ourselves, we say so.
 seo: Dog Gear Guides: What to Buy and What to Skip
 desc: Honest buying guides for dog owners: brushes, toys and gear for German Shepherds and other breeds, with clear advice on what to look for.
 === start-here
@@ -172,8 +172,8 @@ desc: New to Shepherd Universe or to German Shepherds? Start here with our free 
 ::: container lp-hero__grid
 :::
 {eyebrow} Start here
-# Your first good year with a Shepherd starts now.
-{lp-hero__dek} New puppy, new rescue or a dog who has just turned into a teenager? Follow these steps in order. You don’t need to read everything today.
+# Your first good year starts here
+{lp-hero__dek} New puppy, new rescue or a brand-new teenager? Take these three steps in order. You don’t need to read everything today.
 [btn Get the free guide](/free-guide/)
 :::
 ::: lp-hero__img
@@ -524,7 +524,7 @@ Games that make coming back the best choice in the park.
 === community
 title: The Shepherd Club
 template: landing
-image: gsd-friendly
+image: gsd-waiting
 seo: The Shepherd Club: Join Our Dog Community
 desc: Join the Shepherd Club, a friendly community for German Shepherd owners and dog people everywhere. Share stories, photos and get weekly tips.
 
@@ -533,11 +533,11 @@ desc: Join the Shepherd Club, a friendly community for German Shepherd owners an
 :::
 {eyebrow} Community
 # The Shepherd Club
-{lp-hero__dek} Our Facebook page is where Shepherd owners swap photos, stories and advice. Come for the ridiculous sleeping positions. Stay for the company.
+{lp-hero__dek} Our Facebook page is where Shepherd owners trade photos, stories and advice. Come for the ridiculous sleeping positions. Stay for the company.
 [btn Follow us on Facebook](https://www.facebook.com/ShepherdUniverseOfficial)
 :::
 ::: lp-hero__img
-![A red and black German Shepherd with a soft expression](img:gsd-friendly)
+![German Shepherd sitting and looking up at the camera](img:gsd-waiting)
 :::
 :::
 :::
@@ -588,8 +588,8 @@ desc: Work with an independent magazine for German Shepherd owners in the US and
 ::: container lp-hero__grid
 :::
 {eyebrow} For brands
-# Meet owners who treat their dogs like family
-{lp-hero__dek} Shepherd Universe is a magazine for German Shepherd owners and other dog people in the US, the UK, Canada and Australia. We work with a small number of brands whose products suit our readers.
+# Build something dog people will use
+{lp-hero__dek} We work with a small number of brands whose products genuinely suit our readers in the US, the UK, Canada and Australia. This page is for longer partnerships. For single ads, see [media and advertising](/advertise/).
 [btn Start a conversation](#inquiry)
 :::
 ::: lp-hero__img
@@ -602,8 +602,8 @@ desc: Work with an independent magazine for German Shepherd owners in the US and
 {lp-title} ## Ways to work together
 ::: lp-cards
 ::: lp-card
-### Billboard and card ads
-A clearly labeled place on the homepage or inside our articles. [See placements and book](/advertise/).
+### Billboards and display
+Clearly labeled places on the homepage, section pages and articles. [See every format](/advertise/).
 :::
 ::: lp-card
 ### Sponsored stories
@@ -646,19 +646,20 @@ Check the media kit box in the form and we’ll send current audience figures, f
 :::
 :::
 === advertise
-title: Advertise
+title: Media & Advertising
 template: landing
 image: gsd-hero
-seo: Advertise With Shepherd Universe: Ads and Sponsorship
-desc: Book a clearly labeled ad on Shepherd Universe: homepage billboard, sponsored card or article placement. See the formats and rules, then send a request.
+seo: Advertise With Shepherd Universe: Media and Ad Portal
+desc: Billboards, web banners, sponsored articles, gear reviews, newsletter sponsorships and community notices on Shepherd Universe. See formats and send a request.
 
 ::: lp-hero
 ::: container lp-hero__grid
 :::
-{eyebrow} Advertise and sponsor
-# Put your brand where dog people read
-{lp-hero__dek} Three simple placements, one advertiser at a time in each. Always labeled, never a pop-up, and reviewed by us before it runs.
+{eyebrow} Media & advertising
+# Put your brand beside the dog
+{lp-hero__dek} Billboards, display, sponsored stories and newsletter partnerships in independent dog media, for readers in the US, the UK, Canada and Australia.
 [btn Request a placement](#book)
+[See the formats](#formats)
 :::
 ::: lp-hero__img
 ![German Shepherd standing in a meadow in warm evening light](img:gsd-hero)
@@ -667,53 +668,80 @@ desc: Book a clearly labeled ad on Shepherd Universe: homepage billboard, sponso
 :::
 ::: section
 ::: container
-{lp-title} ## Choose a placement
-::: lp-cards
+<h2 class="lp-title" id="formats">Five ways to work with us</h2>
+::: lp-cards lp-cards--ads
 ::: lp-card
-### Homepage billboard
-The widest placement, right under the cover story. Best for a launch or a seasonal offer.
-:::
-::: lp-card
-### Homepage sponsored card
-A compact card beside our latest articles. Best for a single product or offer.
+### Billboard ads
+The widest space we have: at the top of the homepage and of every section, from Training to Gear. Made for launches and seasonal offers.
+[Ask about billboards](/advertise/?format=billboard#book)
 :::
 ::: lp-card
-### Article card
-Shown after the text of our articles, once the reader has finished. Best for steady visibility.
+### Web banners & display
+Placed in the homepage feed, in the middle and at the end of articles, and beside the text on desktop. Made for steady visibility.
+[Ask about display](/advertise/?format=display#book)
+:::
+::: lp-card
+### Sponsored articles & gear reviews
+A useful story built around your expertise, or an honest look at your product. You can check the facts. You can’t buy the verdict.
+[Ask about content](/advertise/?format=article#book)
+:::
+::: lp-card
+### Newsletter & 30-Day Reset
+One sponsor in an issue of The Shepherd Letter, or a partner for our 30-day training program by email.
+[Ask about email](/advertise/?format=newsletter#book)
+:::
+::: lp-card
+### Community & public notices
+Rescues, clubs, events, small local businesses and dog owners: tell us what you’d like people to know, and we’ll reply with your options.
+[Submit a notice](/advertise/?format=community#book)
 :::
 :::
-{ad-demo-title} ### What a billboard looks like
-[su_spot_preview]
 :::
 :::
 ::: section section--paper
+::: container
+{lp-title} ## Your billboard, in place
+[su_spot_preview]
+{lp-title} ## Specifications
+| Format | Where it runs | What to send | Label |
+| Billboard | Homepage and section pages | 3:2 photo, headline, text and button, or a finished 1940 × 500 banner | Sponsored |
+| Feed card | Homepage | 3:2 photo, headline, text and button | Sponsored |
+| Article banner | Middle or end of articles | 3:2 photo, headline and text, or a finished 1456 × 500 banner | Sponsored |
+| Sidebar | Beside articles, on desktop | 3:2 photo, headline and text, or a finished 600 × 1000 banner | Sponsored |
+| Sponsored article or review | Its own page | A short brief and photos you own | Sponsored or Partner |
+| Email | Newsletter or 30-Day Reset | Logo, 50 words and one link | Sponsored |
+| Community notice | Agreed with you | A few lines, a date and a photo | Community notice |
+Rates and current audience figures are available on request, and every price is confirmed in writing before anything runs.
+:::
+:::
+::: section
 ::: container lp-two
 :::
 {lp-title} ## How it works
-1. **Send your request.** Choose a placement and dates, and add your image and text
-2. **We review it.** We check that it suits our readers and reply with availability and price
-3. **You approve.** We agree on dates and price in writing before anything runs
-4. **Your ad goes live.** When it ends, we send you the number of clicks
-<h2 class="lp-title" id="rules">Ad rules</h2>
-- Every ad carries the word “Sponsored” or “Partner”
-- No pop-ups, autoplay video, sound or tracking code
+1. **Tell us.** Send the form with your goal and dates
+2. **We propose.** You get formats, availability and a price by email
+3. **You approve.** Nothing runs and nothing is charged before you say yes
+4. **It runs.** Display ads come with a click report at the end
+<h2 class="lp-title" id="rules">The rules</h2>
+- Every paid placement is labeled
+- No pop-ups, autoplay, sound or tracking code
 - No shock, prong or choke collars, and no puppy sales
 - No health claims without evidence, and no gambling, adult, political or misleading ads
-- An ad never changes what we write or recommend
-Looking for a sponsored story, a review or a longer project? See [brand partnerships](/partners/). Or email [info@shepherduniverse.com](mailto:info@shepherduniverse.com).
+- Advertisers never decide what we write or recommend
+Planning something longer? See [brand partnerships](/partners/) or email [info@shepherduniverse.com](mailto:info@shepherduniverse.com).
 :::
 ::: lp-panel
-<h2 id="book">Request a placement</h2>
+<h2 id="book">Start your request</h2>
 [su_ad_form]
 :::
 :::
 :::
 === about
 title: About Shepherd Universe
-subtitle: An independent dog magazine that started with one very serious breed.
+subtitle: Independent dog media that started with one very serious breed.
 image: gsd-portrait
 seo: About Shepherd Universe
-desc: Shepherd Universe is an independent dog lifestyle magazine. Meet the idea behind it, what we publish, how we earn money and what we stand for.
+desc: Shepherd Universe is independent dog media covering lifestyle, care, sport and gear. What we publish, how we earn money and what we stand for.
 
 Shepherd Universe began as a Facebook page for people who love German Shepherds. It grew into a community that shares photos, swaps advice and laughs at the same very specific things: the fur, the drama, the dog in the bathroom.
 
@@ -782,7 +810,7 @@ We explain how we chose. If we’ve tested a product ourselves, we say how. If w
 
 Sponsored articles, posts and emails are clearly labeled. Sponsors may check facts about their product, but don’t approve our conclusions.
 
-Ads appear only in marked places and carry the word “Sponsored” or “Partner”. We review every ad before it runs. An ad isn’t a recommendation, and advertisers have no say in our articles. The rules are on our [advertising page](/advertise/).
+Ads appear only in marked places and carry a label: “Sponsored”, “Partner”, “Advertisement” or “Community notice”. We review every ad before it runs. An ad isn’t a recommendation, and advertisers have no say in our articles. The rules are on our [advertising page](/advertise/).
 
 ## Stories and photos
 

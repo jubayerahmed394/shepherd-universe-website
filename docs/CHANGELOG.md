@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23: Media and advertising platform (theme 1.2.0, plugin 1.4.0)
+- Photos: eight pictures had been cut down before upload; the whole originals are back. Cards, heroes and breed tiles use one 4:3 frame, article photos show uncut, and nothing zooms on hover.
+- Ad slots: homepage billboard, section billboard, homepage feed, middle of articles, end of articles, and a sticky sidebar on desktop. Empty slots say "Your Brand Here". Fill one under Shepherd Ads > Add New (card, or a finished banner shown uncut). Choose what an empty slot shows under Shepherd Universe > Settings.
+- Articles with an emergency warning carry no ad in the middle of the text.
+- /advertise/ is a media portal: five formats, a billboard preview, specifications, rules and a request form that goes to info@shepherduniverse.com.
+- Homepage: Rescue, Sports and Lifestyle share one section. Copy rewritten across the main pages. Shorter on phones.
+- The ten /go/ gear links open the approved Amazon products instead of searches.
+
 ## 2026-12-23: Visitor check before the Facebook announcement (theme 1.1.1)
 - Facebook: the site links to https://www.facebook.com/ShepherdUniverseOfficial in the header (desktop), phone menu, footer, homepage story section, The Shepherd Club, Reset and Contact. One setting controls the theme links: Shepherd Universe > Settings > Facebook URL.
 - Homepage: a line at the top says what the site is. Buttons for the guide bundle say it isn't on sale yet.

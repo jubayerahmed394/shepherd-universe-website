@@ -36,6 +36,8 @@ $sue_accent = $sue_term ? sue_cat_accent( $sue_term->slug ) : 'sable';
 		<?php endif; ?>
 	</div>
 </header>
+<?php $sue_spot = function_exists( 'su_spot' ) ? su_spot( 'hub' ) : ''; ?>
+<?php if ( $sue_spot ) : ?><div class="container spot-row spot-row--hub"><?php echo $sue_spot; // phpcs:ignore WordPress.Security.EscapeOutput ?></div><?php endif; ?>
 <?php if ( get_the_content() && 1 === $sue_paged ) : ?>
 	<div class="hub-content"><?php the_content(); ?></div>
 <?php endif; ?>

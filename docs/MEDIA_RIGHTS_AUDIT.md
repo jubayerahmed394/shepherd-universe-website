@@ -49,6 +49,8 @@ CC BY 2.0 photos are free for commercial use when the photographer is credited. 
 | gsd-ball | [sally9258](https://www.flickr.com/photos/9258photo/5156347997) | CC BY 2.0 | Page checked |
 | gsd-chew | [localpups](https://www.flickr.com/photos/133374862@N02/20317038670) | CC BY 2.0 | Page checked |
 | gsd-closeup | [rawpixel](https://www.rawpixel.com/image/3298588/free-photo-image-animal-shepherd-canine) | CC0 / public domain | Recorded |
+| gsd-curb | [Kostandin Minga](https://www.flickr.com/photos/fotokoci/14853107176) | CC0 / public domain | Recorded |
+| gsd-lawn | [Giles Williams](https://www.flickr.com/photos/aegidian/6871488222) | CC BY 2.0 | Recorded |
 | gsd-dandelions | [wikimedia](https://commons.wikimedia.org/wiki/File:German-shepherd-4055031920.jpg) | CC0 / public domain | Recorded |
 | gsd-fluffy | [Steve Glover](https://www.flickr.com/photos/sg2012/8123067335) | CC BY 2.0 | Page checked |
 | gsd-friendly | [Liza](https://www.flickr.com/photos/lizadaly/226760451) | CC BY 2.0 | Page checked |

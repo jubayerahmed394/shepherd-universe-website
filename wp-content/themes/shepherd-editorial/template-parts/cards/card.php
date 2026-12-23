@@ -1,6 +1,6 @@
 <?php
 /**
- * Story card. Variants: card, lead, horizontal, overlay, mini, text.
+ * Story card. Variants: card, lead, horizontal, mini, text.
  *
  * @package ShepherdEditorial
  */
@@ -21,13 +21,13 @@ $sue_tag     = tag_escape( $sue_opts['tag'] );
 		</a>
 	<?php endif; ?>
 	<div class="card__body">
-		<?php sue_kicker( $sue_post, 'overlay' !== $sue_variant ); ?>
+		<?php sue_kicker( $sue_post ); ?>
 		<<?php echo $sue_tag; // phpcs:ignore ?> class="card__title"><a href="<?php echo esc_url( $sue_link ); ?>"><?php echo esc_html( $sue_title ); ?></a></<?php echo $sue_tag; // phpcs:ignore ?>>
 		<?php if ( $sue_opts['dek'] ) : ?>
 			<p class="card__dek"><?php echo esc_html( sue_dek( $sue_post, 'lead' === $sue_variant ? 34 : 22 ) ); ?></p>
 		<?php endif; ?>
 		<?php if ( 'mini' !== $sue_variant ) : ?>
-			<?php sue_byline( $sue_post, in_array( $sue_variant, array( 'lead', 'overlay' ), true ) ); ?>
+			<?php sue_byline( $sue_post, 'lead' === $sue_variant ); ?>
 		<?php endif; ?>
 	</div>
 </article>
