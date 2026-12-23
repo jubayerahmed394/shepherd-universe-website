@@ -59,7 +59,8 @@ Not verified: a real payment, Google Lighthouse (the host refuses it from the te
 1. Gumroad, the planned checkout for digital guides and bundles.
    - Done: account verified (owner, December 23, 2026).
    - Done: Bangladesh payout settings saved in Gumroad (owner, December 23, 2026).
-   - Waiting for the owner: the product URL. No live sales before it.
+   - Done: the bundle is published at `shepherduniverse.gumroad.com/l/bundle` ($27).
+   - Waiting for the owner, before the link goes into the settings: add the 16-page bonus PDF to the bundle, set the 30-day refund policy, and share the two paid PDFs for the page count and old-brand check.
    - Terms, from Gumroad's own pages (December 23, 2026): bank payouts to Bangladesh in BDT, $100 minimum balance, 10% + $0.50 plus card processing 2.9% + $0.30. eBooks, courses and memberships. Acts as merchant of record. No Payoneer. https://gumroad.com/help/article/13-getting-paid
    - To open sales: paste the URL under Settings > Bundle product page. The buy button appears after the next hourly check. Then change "isn't on sale yet" on the bundle and terms pages. Club memberships sold there would need a link to the site's member accounts (not built).
    - Ruled out: Dodo Payments (no new merchants from Bangladesh since March 23, 2026) and Lemon Squeezy (closed to new sign-ups, shuts down March 31, 2027).

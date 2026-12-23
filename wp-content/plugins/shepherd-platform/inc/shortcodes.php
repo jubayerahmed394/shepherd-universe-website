@@ -131,6 +131,15 @@ function sup_bundle_box() {
 add_shortcode( 'su_bundle', 'sup_bundle_box' );
 add_shortcode( 'su_gumroad', 'sup_bundle_box' ); // Older pages.
 
+/** [su_sale when="on"]…[/su_sale]: wording that follows the bundle's buy button, so the two never disagree. */
+add_shortcode(
+	'su_sale',
+	static function ( $atts, $text = '' ) {
+		$on = 'on' === shortcode_atts( array( 'when' => 'on' ), $atts )['when'];
+		return (bool) su_guide_live() === $on ? do_shortcode( $text ) : '';
+	}
+);
+
 /** Short credit line for a photo, or an empty string when none is stored. */
 function su_photo_credit( $attachment_id ) {
 	$c = json_decode( (string) get_post_meta( $attachment_id, '_su_image_credit', true ), true );

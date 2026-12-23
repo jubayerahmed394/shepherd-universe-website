@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: Bundle launch prepared (plugin 1.7.2)
+- `[su_sale when="on|off"]`: the wording on the bundle page, terms and refund policy now follows the buy button. Pasting the Gumroad link in the settings changes everything together.
+- The bundle is already published on Gumroad (`shepherduniverse.gumroad.com/l/bundle`, $27). Not wired yet: the listing holds two guides, not the third bonus PDF we promise, shows no 30-day refund policy, and the two paid PDFs have not been audited.
+- Backup: `db-before-bundle-launch.sql.gz`, `theme-plugins-before-bundle-launch.tgz`, `wp-content-before-bundle-launch.tgz`.
+
 ## 2026-12-23: Facebook Groups removed (theme 1.5.2, plugin 1.7.1)
 - The groups row and its settings are gone. The Facebook page is the only community link, and the QA script now fails on a Groups link.
 - Notes: Gumroad is verified; the payout confirmation and the product URL are still open. No buy button until both are in.

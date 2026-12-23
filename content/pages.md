@@ -581,7 +581,7 @@ Not sure yet? Start with [the free guide](/free-guide/) and see whether you like
 ::: faq
 <details><summary>What format is it?</summary><p>Three PDF files. Read them on any phone, tablet or computer, or print the pages you need.</p></details>
 <details><summary>How do I get my files?</summary><p>You can download them right after checkout, and you get the links by email too. Nothing is shipped.</p></details>
-<details><summary>How does payment work?</summary><p>The bundle isn’t on sale yet. When it is, checkout will run on Gumroad, which also handles any sales tax. We never see or store your card details.</p></details>
+<details><summary>How does payment work?</summary><p>[su_sale when="off"]The bundle isn’t on sale yet. When it is, checkout will run on Gumroad, which also handles any sales tax.[/su_sale][su_sale when="on"]You pay on Gumroad, which also handles any sales tax.[/su_sale] We never see or store your card details.</p></details>
 <details><summary>Is it veterinary advice?</summary><p>No. It’s general, educational information. If your dog has bitten someone, or you’re worried about their health or safety, talk to your vet or a qualified behavior professional.</p></details>
 :::
 :::
@@ -1121,7 +1121,7 @@ Please follow our [community guidelines](/community-guidelines/). We may remove 
 
 ## Digital products
 
-Our paid digital guides aren’t on sale yet. When they are, Gumroad will handle the sale, payment and delivery, and its terms will apply to those. A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Our [refund policy](/refund-policy/) explains how. Nothing here limits the consumer rights you have by law.
+[su_sale when="off"]Our paid digital guides aren’t on sale yet. When they are, Gumroad will handle the sale, payment and delivery, and its terms will apply to those.[/su_sale][su_sale when="on"]Gumroad handles the sale, payment and delivery of our paid digital guides, and its terms apply to those.[/su_sale] A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Our [refund policy](/refund-policy/) explains how. Nothing here limits the consumer rights you have by law.
 
 ## Courses and Club membership
 
@@ -1154,9 +1154,9 @@ desc: How refunds work for Shepherd Universe digital guides, courses and members
 
 Something not right with a purchase? Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com) or use the [contact form](/contact/). Include the email address you used and your order number, if you have one. We aim to reply within three working days.
 
-## Paid guides aren’t on sale yet
+## Where paid guides are sold
 
-Checkout on this website is closed for now. The terms below apply to paid digital guides from the day it opens.
+[su_sale when="off"]Our paid guides aren’t on sale yet. The terms below apply from the day they are.[/su_sale][su_sale when="on"]Our paid guides are sold on Gumroad. The terms below apply to them.[/su_sale]
 
 ## Paid digital guides: 30 days
 
