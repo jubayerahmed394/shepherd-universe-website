@@ -1,6 +1,6 @@
 # Image and video rights audit
 
-Checked 22 December 2026. Nothing has been removed. “Page checked” means the license was read again on the source page that day; “recorded” means the source site blocked automated checks, so the license noted at download is shown. This is a practical review, not legal advice.
+Checked 22 December 2026. Update, 23 December: the four Reels are hidden (drafts) until their rights are confirmed. “Page checked” means the license was read again on the source page that day; “recorded” means the source site blocked automated checks, so the license noted at download is shown. This is a practical review, not legal advice.
 
 ## High risk: replace, or confirm you own the rights
 | Asset (homepage, “Fresh from the Pack”) | What is visible | Why it is a risk | Do this |

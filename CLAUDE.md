@@ -18,7 +18,7 @@ Carry a goal through from start to finish. Don't ask trivial questions.
 
 ## Stop and ask first
 - Removing the Shopify password or taking payments, until the owner confirms a working gateway that supports Bangladesh.
-- Opening the site to the public: maintenance mode stays on until the owner says so.
+- The site is public since December 23, 2026, with the owner's approval. Closing or reopening it needs the owner's say-so.
 - Publishing Reels, stock or private videos with unverified rights to live social pages: never.
 - Deleting backups, production databases or email tokens: never. Back up before overwriting the live theme.
 - Inventing API keys, Amazon IDs, vet endorsements, reviews or subscriber numbers: never.

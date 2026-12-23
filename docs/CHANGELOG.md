@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: Site opened to the public
+The owner approved opening. Maintenance mode is off. The Shopify store password stays on.
+- All four homepage Reels are drafts until their rights are confirmed (Shepherd Universe > Reels). The Reels section returns when one is published.
+- To close the site again: Hostinger > Tools > Maintenance mode > on.
+
 ## 2026-12-23: Ads, Sports and Guides (plugin 1.2.0)
 Site stays in maintenance mode.
 - Ads: homepage billboard, homepage sponsored card and article card. Labeled “Sponsored” or “Partner”, with start and end dates and a click count. No tracking code, no pop-ups. Empty places show our own promo or nothing.
