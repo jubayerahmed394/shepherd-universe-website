@@ -311,7 +311,7 @@ a.spot__box:hover .spot__btn{background:var(--espresso-3)}
 .rail__controls{display:flex;gap:.6rem;margin-top:1.5rem}
 .breed-tile{flex:0 0 clamp(11rem,17vw,13.5rem);scroll-snap-align:start}
 .breed-tile a{display:block;text-decoration:none;text-align:center}
-.breed-tile__media{display:block;overflow:hidden;border-radius:50vw}
+.breed-tile__media{display:block;overflow:hidden;border-radius:3.5rem}
 .breed-tile__media img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}
 .breed-tile a:hover img{transform:scale(1.05)}
 .breed-tile__group{display:block;font-size:.9rem;color:var(--muted);margin-top:.9rem}
