@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23: Amazon Associates connected
+- The US tracking ID is saved in Shepherd Universe > Settings and added to every /go/ link to amazon.com. Links and articles did not need editing.
+- The affiliate disclosure page carries Amazon's required statement. UK, Canada and Australia need their own IDs.
+
 ## 2026-12-23: Kit connected
 - Sign-ups go to Kit and get a tag for what they asked for (Weekly email, Free guide, 30-Day Reset, Quiz, waitlists). Any that fail are retried every hour for two days. The key is stored in Shepherd Universe > Settings, never in this repository.
 - The seven 30-Day Reset emails (January 11 to February 9) and the weekly emails live in `content/emails.md`. `tools/kit-emails.py` puts them into Kit as broadcasts, because Kit's free plan has no sequences.

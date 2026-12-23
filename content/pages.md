@@ -807,7 +807,7 @@ Articles with affiliate links have a notice at the top. The links go through an 
 
 ## Which programs we use
 
-We may take part in affiliate programs run by retailers and networks, including Amazon’s program for associates once our application is approved. This page and the notices on our articles will be updated as we join them.
+**As an Amazon Associate we earn from qualifying purchases.** Our Amazon links currently go to Amazon.com in the United States. We may join programs run by other retailers and networks, and we’ll update this page when we do.
 
 ## How we choose products
 
