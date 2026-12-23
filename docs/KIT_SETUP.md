@@ -10,7 +10,7 @@
 ## Part 1: Kit account, postal address and double opt-in
 
 ### 1.1 Create the account (owner)
-1. Go to **kit.com**, sign up with a business inbox you'll keep (for example `hello@shepherduniverse.com`, or your own address until that exists), and choose the **free (Newsletter) plan**. No card is needed for the free plan *(verify)*.
+1. Go to **kit.com**, sign up with a business inbox you'll keep (for example `info@shepherduniverse.com`, or your own address until that exists), and choose the **free (Newsletter) plan**. No card is needed for the free plan *(verify)*.
 2. During onboarding, set the **creator / brand name** to `Shepherd Universe` and the **website** to `https://shepherduniverse.com`. Skip the importing and "build a landing page" steps.
 3. Turn on **two-factor authentication** (Account settings → Security / Password & security). The list is personal data.
 

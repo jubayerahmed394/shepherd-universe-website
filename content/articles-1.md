@@ -89,7 +89,7 @@ Nervous parents are more likely to have nervous puppies. If you’re buying, mee
 
 ### Early socialization
 
-The most sensitive window is roughly between 3 and 14 weeks of age. Puppies who have calm, positive experiences of people, dogs, sounds and surfaces in that time find the world less alarming later. Socialization doesn’t mean being handled by everyone. Watching a skateboard from a distance and getting a treat counts.
+The most sensitive window is roughly the first three months, from about 3 to 14 weeks of age. Puppies who have calm, positive experiences of people, dogs, sounds and surfaces in that time find the world less alarming later. Socialization doesn’t mean being handled by everyone. Watching a skateboard from a distance and getting a treat counts.
 
 Ask your vet how to do this safely before vaccinations are complete.
 
@@ -143,7 +143,7 @@ He took them all back to camp. When the puppies were old enough to leave their m
 
 ## The journey home
 
-Getting a dog from France to California in 1919 wasn’t simple, and Duncan worked hard to bring both with him. Nénette fell ill and died soon after they reached America. Rin Tin Tin, called Rinty at home, went on to Los Angeles.
+Getting a dog from France to California in 1919 wasn’t simple, and Duncan worked hard to bring both with him. Nénette got sick and died soon after they reached America. Rin Tin Tin, called Rinty at home, went on to Los Angeles.
 
 Duncan had spent part of his own childhood in an orphanage, and he wrote later about how much the dog meant to him. He taught Rinty patiently, for hours at a time, and discovered that the dog could jump astonishingly high. At a dog show, a man with a new kind of slow-motion camera filmed him clearing a wall of nearly twelve feet. The footage gave Duncan an idea.
 
@@ -475,7 +475,7 @@ Trimming is fine too: the hair between the paw pads, and a tidy-up around the fe
 
 ## What really helps in summer
 
-1. **Brush out the loose undercoat.** Air moves better through a coat that isn’t packed with dead hair. An undercoat rake once or twice a week does most of the work. See [our brush guide](/best-brushes-for-german-shepherds/).
+1. **Brush out the loose undercoat.** Air moves better through a coat that isn’t packed with dead hair. An undercoat rake a few times a week does most of the work. See [our brush guide](/best-brushes-for-german-shepherds/).
 2. **Walk early and late.** Avoid the middle of the day.
 3. **Offer shade and water** all the time, indoors and out.
 4. **Give them somewhere cool to lie.** Tiles, a cooling mat or a damp towel to lie on.
@@ -580,7 +580,7 @@ Take a breath. Almost every Shepherd owner has been here, and it’s not a sign 
 
 Puppies explore with their mouths and play with their teeth. Herding breeds are also quick to chase and grab things that move, which includes pant legs and running children. Add teething, roughly from three to six months, and there’s a lot going on in that little head.
 
-Then there’s tiredness. Young puppies need a great deal of sleep, often around 18 to 20 hours a day. When they don’t get it, they behave like toddlers at the end of a birthday party.
+Then there’s tiredness. Young puppies need a great deal of sleep, up to 18 to 20 hours a day. When they don’t get it, they behave like toddlers at the end of a birthday party.
 
 ## What to do in the moment
 
@@ -625,3 +625,4 @@ This phase feels endless while you’re in it. One day soon you’ll notice it�
 
 - [How to stop puppy biting](https://www.akc.org/expert-advice/training/stop-puppy-biting/), American Kennel Club
 - [Destructive chewing](https://www.aspca.org/pet-care/dog-care/common-dog-behavior-issues/destructive-chewing), ASPCA
+- [How much do puppies sleep?](https://www.akc.org/expert-advice/health/how-much-do-puppies-sleep/), American Kennel Club

@@ -16,14 +16,14 @@ h1,h2,h3{{font-family:Fredoka;font-weight:600;line-height:1.08;letter-spacing:0}
 .cover .in{{padding:.55in .85in}} .cover h1{{font-size:46pt;margin:.12in 0 .2in}} .cover .eyebrow{{color:#ffc94d}} .cover p{{max-width:5.6in}}
 .num{{font:600 110pt/0.8 Fredoka;color:#ffc94d;margin:.15in 0 .3in}} .m h2{{font-size:31pt;margin-bottom:.22in;max-width:6.2in}} .m p{{margin-bottom:.14in;max-width:6.3in}}
 .fix{{background:#f8eedb;border-left:4px solid #a8371b;padding:.24in .28in;margin-top:.26in}} .fix h3{{font-size:15pt;margin-bottom:.1in}} .fix ul{{padding-left:.2in}} .fix li{{margin:.06in 0}}
-.m .pic{{width:100%;height:2in;object-fit:cover;margin-top:.3in;display:block}}
+.m .pic{{width:100%;height:2.3in;object-fit:cover;margin-top:.3in;display:block}}
 .check li{{list-style:none;padding:.095in 0 .095in .38in;border-bottom:1px solid #e6d6bb;position:relative}} .check li:before{{content:'';position:absolute;left:0;top:.13in;width:.17in;height:.17in;border:1.5px solid #3b2618}} .check ul{{padding:0}}
 """
 M = [
  ("Too much exercise, too young",
   "A puppy full of energy looks like a puppy who needs a longer walk. But young joints are still forming, and long, repetitive exercise isn’t kind to them.",
   "Forget the magic number of minutes: there isn’t one that suits every puppy. Several short, gentle outings beat one long march, and free play on grass, where your puppy can stop when they like, counts too.",
-  ["Take several short walks and head home before your puppy is tired","Save jogging and big jumps until your dog has finished growing. Ask your vet when","Swap the extra mile for a sniffing game"], "gsd-puppy-grass"),
+  ["Take several short walks and head home before your puppy is tired","Save jogging and big jumps until your dog has finished growing. Your vet can tell you when","Swap the extra mile for a sniffing game"], "gsd-puppy-grass"),
  ("Too little brain work",
   "German Shepherds were bred to solve problems all day. If you don’t give yours a job, they’ll choose one: rearranging the trash, supervising the mail carrier, herding the children.",
   "Ten minutes of thinking often settles a Shepherd better than another lap of the block.",
@@ -45,7 +45,7 @@ M = [
   "Teach the loose leash early, in tiny sessions, before it becomes a contest of strength.",
   ["Stop the moment the leash goes tight, and wait","Move on as soon as it’s loose","Reward beside your leg, every few steps at first","Use a well-fitted harness, never a choke or prong collar"], None),
  ("Not enough sleep",
-  "This is the one that surprises almost everyone. Young puppies need around 18 to 20 hours of sleep a day, and most Shepherd puppies won’t choose it for themselves. They’re worried they’ll miss something.",
+  "This is the one that surprises almost everyone. Young puppies can sleep up to 18 to 20 hours a day, and most Shepherd puppies won’t choose it for themselves. They’re worried they’ll miss something.",
   "The wild hour in the evening, with the zoomies, the barking and the biting, is often not extra energy. It’s an overtired puppy who can’t switch off.",
   ["Plan about an hour awake, then a nap","Give them a quiet, dim place where nobody bothers them","If the evening is chaos, move bedtime forward","Protect sleep in adult dogs too. Many adults rest for more than half the day"], "gsd-dandelions"),
  ("Never practicing alone time",
@@ -55,7 +55,7 @@ M = [
  ("Skipping handling practice",
   "One day your dog will need their nails cut, an ear cleaned or a paw checked. If the first time is also the first time it hurts, everyone will have a bad day.",
   "Two gentle minutes, a few times a week, will make brushing and vet visits much easier for life.",
-  ["Touch an ear, treat. Lift a paw, treat. Look at the teeth, treat","Introduce the brush for three strokes, then stop","Stop before your dog wants to leave"], "gsd-longcoat"),
+  ["Touch an ear, treat. Lift a paw, treat. Look at the teeth, treat","Introduce the brush for three strokes, then stop","Stop before your dog wants to leave"], "gsd-resting"),
  ("Not knowing the emergency signs",
   "Big, deep-chested dogs like Shepherds are more prone to bloat, when the stomach fills with gas and can twist. It’s uncommon, but it’s an emergency, and time matters.",
   "Go to an emergency vet immediately if your dog keeps trying to vomit with little or nothing coming up, has a swollen or tight belly, can’t get comfortable, drools heavily, has pale gums, breathes fast or collapses. Don’t wait to see if it passes.",
@@ -69,11 +69,12 @@ P = [f'<section class="page cover"><img src="{img}/gsd-hero.jpg"><div class="in"
  <p>None of the mistakes in this guide make you a bad owner. They’re simply the ones that come up most, and each has a fix you can start this evening.</p>
  <p>Read it in one go, or keep it in the kitchen and take one a day.</p>
  <div class="fix"><h3>How to use this guide</h3><ul><li>Start with the mistake that sounds most like your week</li><li>Change one thing at a time and give it a few days</li><li>Print the checklist on page 13 for the fridge</li></ul></div>
- <p style="margin-top:.4in;font-size:9.5pt;color:#6a5444">This guide is general, educational information. It isn’t veterinary advice and hasn’t been reviewed by a vet. For anything about your own dog’s health or serious behavior problems, please talk to a professional.</p>{foot(2)}</section>''']
+ <p style="margin-top:.4in;font-size:9.5pt;color:#6a5444">This is a research-backed guide for owners, not a substitute for veterinary advice. No vet has reviewed it. For anything about your own dog’s health or a serious behavior problem, please talk to your vet or a qualified professional.</p><p style="margin-top:.16in;font-size:9.5pt;color:#6a5444"><strong>What we read:</strong> American Kennel Club and PDSA on puppy exercise and sleep; American Veterinary Society of Animal Behavior on socialization and reward-based training; Cornell University College of Veterinary Medicine and the American College of Veterinary Surgeons on bloat. Links are in the full articles at <a style="color:#a8371b" href="https://shepherduniverse.com/">shepherduniverse.com</a>.</p>{foot(2)}</section>''']
+POS={"gsd-puppy-deck":"50% 12%","gsd-dandelions":"50% 8%","gsd-closeup":"50% 45%","gsd-resting":"50% 18%","gsd-portrait":"50% 40%"}
 for i,(t,a,b,fx,pic) in enumerate(M,1):
-    P.append(f'<section class="page m"><p class="eyebrow">Mistake</p><div class="num">{i}</div><h2>{e(t)}</h2><p>{e(a)}</p><p>{e(b)}</p><div class="fix"><h3>Do this instead</h3><ul>'+''.join(f'<li>{e(x)}</li>' for x in fx)+'</ul></div>'+(f'<img class="pic" src="{img}/{pic}.jpg" style="object-position:50% 35%">' if pic else '')+foot(i+2)+'</section>')
+    P.append(f'<section class="page m"><p class="eyebrow">Mistake</p><div class="num">{i}</div><h2>{e(t)}</h2><p>{e(a)}</p><p>{e(b)}</p><div class="fix"><h3>Do this instead</h3><ul>'+''.join(f'<li>{e(x)}</li>' for x in fx)+'</ul></div>'+(f'<img class="pic" src="{img}/{pic}.jpg" style="object-position:{POS.get(pic,"50% 35%")}{";height:2in" if len(fx)>3 else ""}">' if pic else '')+('<p style="font-size:8pt;color:#6a5444;margin-top:.06in">Photo: <a style="color:inherit" href="https://creativecommons.org/licenses/by/2.0/">Steve Glover, CC BY 2.0</a>, cropped</p>' if pic=="gsd-resting" else '')+foot(i+2)+'</section>')
 C=["Walks match my dog’s age","One brain game today","One calm, new experience this week","I say it once, then help","Toys within reach in every room","The leash is loose, or we stop","A nap after every busy hour","A few minutes of practice alone","Two minutes of gentle handling","Emergency vet’s number saved in my phone"]
-P.append('<section class="page m"><p class="eyebrow">Print this page</p><h2 style="margin-top:.2in">The fridge checklist</h2><div class="check"><ul>'+''.join(f'<li>{e(c)}</li>' for c in C)+'</ul></div><div class="fix" style="margin-top:.4in"><h3>Emergency numbers</h3><p style="margin:.12in 0">My vet: ______________________________________</p><p style="margin:.12in 0">24-hour vet: __________________________________</p><p style="margin:.12in 0">Poison line: ___________________________________</p></div>'+foot(13)+'</section>')
+P.append('<section class="page m"><p class="eyebrow">Print this page</p><h2 style="margin-top:.2in">The fridge checklist</h2><div class="check"><ul>'+''.join(f'<li>{e(c)}</li>' for c in C)+'</ul></div><div class="fix" style="margin-top:.4in"><h3>Emergency numbers</h3><p style="margin:.12in 0">My vet: ______________________________________</p><p style="margin:.12in 0">24-hour vet: __________________________________</p><p style="margin:.12in 0">Poison line: ___________________________________</p><p style="margin:.16in 0 0;font-size:9.5pt;color:#6a5444">US and Canada: ASPCA (888) 426-4435 or Pet Poison Helpline (855) 764-7661. UK: Animal PoisonLine 01202 509000. Australia: Animal Poisons Helpline 1300 869 738. A fee may apply, and some lines close overnight.</p></div>'+foot(13)+'</section>')
 P.append(f'<section class="page cover"><img src="{img}/gsd-running.jpg"><div class="in"><p class="eyebrow">What’s next?</p><h1 style="font-size:36pt">Join the 30-Day Shepherd Reset</h1><p>One small task a day, five to ten minutes each. It’s free, and it comes with a printable calendar.</p><p class="ui" style="margin-top:.2in;font-weight:700"><a style="color:#ffc94d" href="https://shepherduniverse.com/reset/">shepherduniverse.com/reset</a></p></div></section>')
 (here/'free-guide.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>10 Mistakes New Shepherd Owners Make</title><style>@page{{size:8.5in 11in;margin:0}}{CSS}</style>{"".join(P)}</html>')
 

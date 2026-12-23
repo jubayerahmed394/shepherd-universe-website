@@ -99,7 +99,7 @@ while ( have_posts() ) :
 
 	<?php get_template_part( 'template-parts/sections/related' ); ?>
 
-	<?php if ( comments_open() || get_comments_number() ) : ?>
+	<?php if ( get_comments_number() || ( comments_open() && ( is_user_logged_in() || ! get_option( 'comment_registration' ) || get_option( 'users_can_register' ) ) ) ) : ?>
 		<div class="container container--narrow comments-wrap"><?php comments_template(); ?></div>
 	<?php endif; ?>
 	<?php

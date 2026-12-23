@@ -30,7 +30,7 @@ desc: Honest dog breed profiles covering temperament, exercise, coat, health and
 title: German Shepherd
 template: hub
 hub: german-shepherd
-image: gsd-hero
+image: gsd-sitting
 subtitle: Everything we know about living well with the breed that started it all, from land shark to gray muzzle.
 seo: German Shepherd Guide: Training, Health and Care
 desc: The complete German Shepherd hub: temperament, training, exercise by age, shedding, bloat signs, feeding and gear, with free guides for owners.
@@ -617,6 +617,7 @@ desc: Contact the Shepherd Universe team with questions, corrections, story idea
 
 ## Other ways to reach us
 
+- **Email:** [info@shepherduniverse.com](mailto:info@shepherduniverse.com)
 - **Brands and agencies:** use the [partnership form](/partners/)
 - **Your dog’s story:** send photos and videos [here](/dog-of-the-week/)
 - **Facebook:** message us through [our page](https://www.facebook.com/share/19zCbAqksg/)
@@ -692,7 +693,7 @@ desc: What personal data Shepherd Universe collects, why we use it, who processe
 
 *Last updated: December 2026*
 
-This policy explains how Shepherd Universe (“we”) handles personal data on shepherduniverse.com. You can contact us about privacy at any time through the [contact page](/contact/).
+This policy explains how Shepherd Universe (“we”) handles personal data on shepherduniverse.com. You can contact us about privacy at any time at [info@shepherduniverse.com](mailto:info@shepherduniverse.com) or through the [contact page](/contact/).
 
 ## What we collect
 
@@ -728,7 +729,7 @@ We don’t sell your personal data. These providers may process data outside you
 
 ## Your rights
 
-You can ask for a copy of your data, correct it, delete it, limit how we use it or object to it. Residents of some US states have similar rights. Use the [contact form](/contact/) and choose “Privacy or my data”. We’ll reply within one month. If you’re in the UK or EEA you can also complain to your data protection authority. In the UK that’s the Information Commissioner’s Office.
+You can ask for a copy of your data, correct it, delete it, limit how we use it or object to it. Residents of some US states have similar rights. Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com), or use the [contact form](/contact/) and choose “Privacy or my data”. We’ll reply within one month. If you’re in the UK or EEA you can also complain to your data protection authority. In the UK that’s the Information Commissioner’s Office.
 
 ## Children
 
@@ -815,7 +816,7 @@ We work hard to be accurate, but we can’t promise that everything is complete,
 
 We may update these terms. The date at the top shows the latest version. If you keep using the site after a change, the new terms apply.
 
-Questions? [Contact us](/contact/).
+Questions? Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com) or [contact us](/contact/).
 === community-guidelines
 title: Community Guidelines
 subtitle: How we treat each other, on this site and on our social pages.

@@ -539,7 +539,8 @@ a.kicker:hover{text-decoration:underline}
   .article__meta{flex-wrap:wrap}.share{margin-left:0;width:100%}
   .credits{columns:1}
   .prose{font-size:1.1rem}
-  .product-box{grid-template-columns:1fr}.product-box img{aspect-ratio:3/2}
+  .product-box{grid-template-columns:1fr}.product-box img{aspect-ratio:1}
+  .byline__author{flex-basis:100%}.byline__author+time::before{content:none}
   .footer__top{grid-template-columns:1fr 1fr;gap:2.2rem 1.5rem}.footer__brand,.footer__signup{grid-column:1/-1}
   .author-box{flex-direction:column}
 }

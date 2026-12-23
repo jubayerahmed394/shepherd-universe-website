@@ -72,7 +72,7 @@ It isn’t about dominance. Dogs naturally walk faster than we do, and the world
 
 ## Before you start
 
-- A standard leash of about six feet. Retractable leashes teach the opposite lesson, because they always have a little tension.
+- A standard leash of about 6 feet (1.8 m). Retractable leashes teach the opposite lesson, because they always have a little tension.
 - A well-fitted harness that lets the shoulders move freely. A front clip can help with strong dogs while they’re learning.
 - Small, tasty treats, and a pocket you can reach quickly.
 
@@ -163,7 +163,7 @@ The early weeks matter a great deal for [temperament](/breeds/german-shepherd-te
 
 ## 4. What health guarantee do you offer?
 
-**Listen for:** a written contract, vet records, first vaccinations and worming, a microchip where it’s required, and a clear explanation of what happens if a serious inherited problem appears.
+**Listen for:** a written contract, vet records, first vaccinations and deworming, a microchip where it’s required, and a clear explanation of what happens if a serious inherited problem appears.
 
 **Be careful if:** you’re asked for full payment before you’ve seen the puppy or any paperwork.
 
@@ -194,6 +194,12 @@ An adult rescue has one big advantage. What you see is much closer to what you�
 ## Before you say yes
 
 Visit more than once if you can. Sleep on it. Then get ready for [the land-shark phase](/training/puppy-biting/), because it’s coming.
+
+## Sources
+
+- [Hip dysplasia](https://ofa.org/diseases/hip-dysplasia/), Orthopedic Foundation for Animals
+- [Canine Health Information Center: recommended tests by breed](https://ofa.org/chic-programs/), Orthopedic Foundation for Animals
+- [Hip dysplasia](https://www.acvs.org/small-animal/hip-dysplasia/), American College of Veterinary Surgeons
 
 === hide-and-seek-recall
 title: Hide-and-Seek Recall: The Game That Fixes “Come”
@@ -262,7 +268,7 @@ root: best-brushes-for-german-shepherds
 cats: product-reviews, wellness, german-shepherd
 tags: german-shepherd, editors-pick
 image: gsd-longcoat
-alt: Long-coated shepherd-type dog with soft tan fur
+alt: Close-up of a long-coated tan dog with a dark muzzle
 excerpt: You don’t need ten brushes for a German Shepherd. You need the right three, and to know which one does what.
 seo: Best Brushes for German Shepherds: The Only 3 You Need
 desc: Undercoat rake, slicker brush or de-shedding tool? What each brush does for a German Shepherd’s double coat, how to choose and how to use them.
@@ -273,8 +279,8 @@ Most brushes glide over the top of a Shepherd’s coat, collect a little fluff a
 ## The short version
 
 | Tool | What it does | How often |
-| Undercoat rake | Lifts out loose undercoat | 2 to 4 times a week |
-| Slicker brush | Removes tangles and finishes the coat | 2 to 4 times a week |
+| Undercoat rake | Lifts out loose undercoat | 3 or 4 times a week |
+| Slicker brush | Removes tangles and finishes the coat | 3 or 4 times a week |
 | De-shedding tool | Clears heavy shedding during a coat blow | Once a week at most, in season |
 
 If you buy only one, buy the rake.
@@ -283,7 +289,7 @@ If you buy only one, buy the rake.
 
 [su_product link="undercoat-rake" name="Undercoat rake" for="every German Shepherd, all year"]Rounded metal teeth reach through the guard hairs and pull out the soft undercoat. It’s the tool that makes the biggest difference for the least effort.[/su_product]
 
-**What to look for:** rounded tips, teeth long enough to reach the undercoat (about an inch for most Shepherds), and a handle that doesn’t slip. Rotating pins pull less on tangles, which helps with long coats.
+**What to look for:** rounded tips, teeth long enough to reach the undercoat (about 1 inch, or 2.5 cm, for most Shepherds), and a handle that doesn’t slip. Rotating pins pull less on tangles, which helps with long coats.
 
 **How to use it:** short strokes in the direction the hair grows, with light pressure. If it catches, stop and work the knot loose with your fingers.
 
@@ -321,6 +327,11 @@ Do it outside if you can. The birds may even use the fluff.
 We compared types of tool, not individual test results: how each one works on a double coat, what groomers commonly recommend and what to look for when you buy. We haven’t been paid by any brand to include a product here. When we test specific models ourselves, we’ll say so and show you how. Read our [affiliate disclosure](/affiliate-disclosure/) for how links work.
 
 Want to know why there’s so much fur in the first place? Here’s [the coat cycle explained](/wellness/shedding/).
+
+## Sources
+
+- [How to groom a double-coated dog](https://www.akc.org/expert-advice/grooming/how-to-groom-a-double-coated-dog/), American Kennel Club
+- [Structure of the skin in dogs](https://www.merckvetmanual.com/dog-owners/skin-disorders-of-dogs/structure-of-the-skin-in-dogs), Merck Veterinary Manual
 
 === best-toys
 title: The Best Toys for German Shepherds, Sorted by Chewing Style
@@ -394,7 +405,7 @@ seo: How Much Should You Feed a German Shepherd?
 desc: How much to feed a German Shepherd puppy, adult or senior: meals per day, how to use the food label and a simple check for a healthy weight.
 kw: how much to feed a german shepherd
 
-Two Shepherds of the same age and weight can need quite different amounts of food. Activity, neutering, climate, health and the food itself all change the answer. So instead of one magic number, use a simple three-step method.
+Two Shepherds of the same age and weight can need quite different amounts of food. Activity, spaying or neutering, climate, health and the food itself all change the answer. So instead of one magic number, use a simple three-step method.
 
 ## Step 1: Start with the label
 
@@ -590,7 +601,7 @@ cats: lifestyle
 tags: 
 image: gsd-stick-walk
 alt: German Shepherd carrying a long stick along a quiet road
-caption: It makes a lovely photo, but dogs are safer secured inside the car.
+caption: The best part of any road trip: getting out to stretch your legs.
 excerpt: Whether it’s twenty minutes or two days, a good trip starts before you turn the key. Here’s how to travel with a big dog and still like each other.
 seo: Road Trips With Your Dog: A Calm, Safe Plan
 desc: How to travel by car with a large dog: safety gear, a packing list, car sickness, stops, heat and hotel tips for a calm road trip.
@@ -602,7 +613,7 @@ Every dog has a face for the car. For some it’s pure joy. For others it’s th
 
 A loose dog can be badly hurt in a crash, and can hurt you. Use a crash-tested harness, a secured crate or a proper barrier in the load area. In several places, including the UK and some US states, dogs are legally required to be suitably restrained.
 
-And the head out of the window? It’s a great picture, but grit and insects can injure eyes and ears, and a sudden stop is dangerous. Open the window a few inches (a hand’s width) instead.
+And the head out of the window? It’s a great picture, but grit and insects can injure eyes and ears, and a sudden stop is dangerous. Open the window an inch or two (3 to 5 cm) instead.
 
 ## Practice before the big day
 

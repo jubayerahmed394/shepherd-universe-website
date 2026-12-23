@@ -102,7 +102,7 @@ Puppies need to go out more often than most people expect:
 
 Reward outside, right there, within a second or two. If there’s an accident, clean it up and say nothing. Scolding teaches a puppy to hide from you, not to wait.
 
-Young puppies sleep around 18 to 20 hours a day. Aim for about an hour awake, then a nap. If yours turns into a crocodile in the evening, they’re probably tired. Here’s [how to handle puppy biting](/training/puppy-biting/).
+Young puppies can sleep up to 18 to 20 hours a day. Aim for about an hour awake, then a nap. If yours turns into a crocodile in the evening, they’re probably tired. Here’s [how to handle puppy biting](/training/puppy-biting/).
 
 ## Days 5 to 7: the world, in small pieces
 
@@ -136,6 +136,7 @@ If you go to bed on day seven tired, with a sleeping puppy beside you and only a
 
 - [Vaccinations](https://www.avma.org/resources-tools/pet-owners/petcare/vaccinations), American Veterinary Medical Association
 - [Position statements, including puppy socialization](https://avsab.org/resources/position-statements/), American Veterinary Society of Animal Behavior
+- [How much do puppies sleep?](https://www.akc.org/expert-advice/health/how-much-do-puppies-sleep/), American Kennel Club
 
 === adopting-a-rescue-shepherd
 title: Adopting a Rescue German Shepherd: 10 Questions to Ask First

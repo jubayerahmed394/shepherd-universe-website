@@ -25,7 +25,7 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Layout | 11 screen widths from 320 to 1920 px, no sideways scrolling |
 | Forms | Live: story form with a video clip. Test copy: all forms, including photo, video clip and link, fake and oversized files, missing usage rights and the spam trap |
 | SEO | Titles, descriptions, sharing images, structured data and sitemap in place |
-| Email | Live: contact form message sent from hello@shepherduniverse.com reached the Gmail inbox; SPF, DKIM and DMARC pass |
+| Email | Live: contact form message sent from info@shepherduniverse.com reached the Gmail inbox; SPF, DKIM and DMARC pass |
 | **Not verified** | Real purchases; each email platform with a real key |
 
 ## Needed from the owner
@@ -54,7 +54,7 @@ Hostinger → Tools → Maintenance mode → off. The search-engine block and th
 The old theme and plugin are still installed but switched off. A database backup and a copy of the old theme and plugin from before the redesign are in the hosting account, outside the public folder, in `su-backups`. The version just before the warm redesign is there too (`db-before-warm.sql.gz`, `theme-plugin-before-warm.tgz`).
 
 ## Updating
-The site sends email from `hello@shepherduniverse.com`. If you change that mailbox password, update `SU_SMTP_PASS` in `wp-config.php` too, or emails stop.
+The site sends email from `info@shepherduniverse.com`. If you change that mailbox password, update `SU_SMTP_PASS` in `wp-config.php` too, or emails stop.
 
 The backup from just before the launch checks is `db-before-launch-qa.sql.gz` and `theme-plugin-before-launch-qa.tgz`.
 

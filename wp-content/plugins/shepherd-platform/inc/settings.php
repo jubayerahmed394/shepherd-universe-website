@@ -18,6 +18,7 @@ function sup_fields() {
 	return array(
 		'Contact & social'      => array(
 			'contact_email'    => array( 'Email that receives form messages', 'email', 'Empty = the site administrator email.' ),
+			'public_email'     => array( 'Email shown to visitors', 'email', 'Shown in the footer. Empty = not shown. The Contact, Privacy and Terms pages have their own text.' ),
 			'social_facebook'  => array( 'Facebook URL', 'url', '' ),
 			'social_instagram' => array( 'Instagram URL', 'url', '' ),
 			'social_youtube'   => array( 'YouTube URL', 'url', '' ),

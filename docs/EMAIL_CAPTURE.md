@@ -32,7 +32,7 @@ MailerLite is a good tool with a friendlier visual builder and real automations.
 3. **Turning off the Incentive email turns off double opt-in.** Keep it on for both forms.
 4. **Free plans may show Kit branding** in emails and on hosted pages *(verify)*.
 5. **CAN-SPAM (US law)** requires a valid **physical postal address** in every marketing email, plus a working unsubscribe link. Kit adds the unsubscribe link automatically. You supply the address: a PO box or a registered commercial mail-receiving agency address works. Do not use a home address you want kept private.
-6. **Send from your own domain** (for example `hello@shepherduniverse.com`) and complete Kit's domain authentication (SPF/DKIM/DMARC) when you do launch. Note that this requires DNS changes, which are **on hold** under the current launch rules, so do it only when you approve go-live. Until then, Kit's default sending works for testing.
+6. **Send from your own domain** (for example `info@shepherduniverse.com`) and complete Kit's domain authentication (SPF/DKIM/DMARC) when you do launch. Note that this requires DNS changes, which are **on hold** under the current launch rules, so do it only when you approve go-live. Until then, Kit's default sending works for testing.
 7. **Screen labels move.** Kit renames menu items now and then, so the steps below describe the intent of each setting along with its current label.
 8. **The WordPress plugin's form** is now hidden until a Kit form ID is configured, then forwards sign-ups to Kit server-side (no API key, nothing stored in WordPress). See `KIT_SETUP.md` Part 2.
 
@@ -125,7 +125,7 @@ Put this page at `/confirmed/` on the live site.
 >
 > Thanks for confirming. Your first weekly email lands in your inbox soon.
 >
-> **One quick favor:** add **hello@shepherduniverse.com** to your contacts (or drag us to your Primary tab in Gmail) so our stories don't get lost.
+> **One quick favor:** add **info@shepherduniverse.com** to your contacts (or drag us to your Primary tab in Gmail) so our stories don't get lost.
 >
 > While you wait:
 > - **Start here:** [Puppy biting: the "land shark" phase, explained →]

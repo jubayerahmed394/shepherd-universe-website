@@ -27,7 +27,7 @@ This file lists what is already done and ready, and what only the owner can prov
 Do these in Kit itself. I must not create accounts or send emails.
 
 1. Sign up at kit.com on the **free** plan (no purchase). Turn on 2FA.
-2. **Settings → Sender details:** use the sender name **Shepherd Universe** and a sending address on the domain, e.g. `hello@shepherduniverse.com`.
+2. **Settings → Sender details:** use the sender name **Shepherd Universe** and a sending address on the domain, e.g. `info@shepherduniverse.com`.
 3. **Postal address.** US law (CAN-SPAM) requires one in every email. A PO box or registered-agent address works.
 4. Create the tags `src-newsletter` and `src-checklist`.
 5. Create **Form A, "Weekly Stories"**:
@@ -45,7 +45,7 @@ Do these in Kit itself. I must not create accounts or send emails.
 |---|---|---|
 | Weekly Stories form ID | `1234567` (the number in `app.kit.com/forms/1234567/…`) | `SU_KIT_FORM_NEWSLETTER` |
 | Starter Checklist form ID | `7654321` | `SU_KIT_FORM_CHECKLIST` (optional on the site; the Kit-hosted form page also works) |
-| Sender address | `hello@shepherduniverse.com` | Privacy Policy and footer checks |
+| Sender address | `info@shepherduniverse.com` | Privacy Policy and footer checks |
 | Business name + postal address, exactly as in Kit's footer | — | Privacy Policy |
 
 **Never paste a Kit API key into the chat or into the site.** The integration needs only the public form ID.

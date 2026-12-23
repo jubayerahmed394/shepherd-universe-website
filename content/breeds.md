@@ -5,7 +5,7 @@ group: Herding group
 size: Large
 height: 22–26 in (56–66 cm)
 weight: 50–90 lb (23–41 kg)
-life: 9–13 years
+life: 10–14 years
 energy: High
 coat: Double, heavy shedding
 goodwith: Family, older children, dogs they grow up with
@@ -43,7 +43,7 @@ Labradors come from Newfoundland, where they helped fishermen, and were later re
 
 ## What they’re like to live with
 
-Easy-going with people and other dogs, and keen to join in with everything. Young Labs are strong and bouncy, and many don’t grow up mentally until they’re two or three. Food makes training easy.
+Easygoing with people and other dogs, and keen to join in with everything. Young Labs are strong and bouncy, and many don’t grow up mentally until they’re two or three. Food makes training easy.
 
 ## Know before you commit
 

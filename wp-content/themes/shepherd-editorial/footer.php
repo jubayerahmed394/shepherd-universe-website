@@ -39,6 +39,10 @@ defined( 'ABSPATH' ) || exit;
 		<div class="footer__brand">
 			<?php sue_wordmark( 'wordmark--light' ); ?>
 			<p><?php echo esc_html( sue_mod( 'footer_about', __( 'Shepherd Universe is an independent dog lifestyle magazine.', 'shepherd-editorial' ) ) ); ?></p>
+			<?php $sue_mail = function_exists( 'su_setting' ) ? su_setting( 'public_email' ) : ''; ?>
+			<?php if ( $sue_mail ) : ?>
+				<p><a href="mailto:<?php echo esc_attr( antispambot( $sue_mail ) ); ?>"><?php echo esc_html( antispambot( $sue_mail ) ); ?></a></p>
+			<?php endif; ?>
 			<?php echo sue_social_links(); // phpcs:ignore ?>
 		</div>
 		<nav class="footer__col" aria-label="<?php esc_attr_e( 'Explore', 'shepherd-editorial' ); ?>">
