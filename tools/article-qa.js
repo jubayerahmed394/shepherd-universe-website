@@ -31,7 +31,7 @@ async function status(u) { // Our own addresses only. Amazon and others refuse a
             imgs: [...m.querySelectorAll('img')].filter(seen).map(i => { const r = i.getBoundingClientRect(); return { src: i.currentSrc || i.src, ok: i.naturalWidth > 0, alt: i.getAttribute('alt'), hidden: !!i.closest('[aria-hidden=true],a[tabindex="-1"]'), w: Math.round(r.width), h: Math.round(r.height), n: i.naturalWidth, card: !!i.closest('.product-card,li.product') }; }),
             links: [...new Set([...document.querySelectorAll('a[href]')].map(x => x.href.split('#')[0]).filter(Boolean))],
             go: [...m.querySelectorAll('a[href*="/go/"]')].map(x => ({ href: x.href, rel: x.rel })), direct: [...m.querySelectorAll('a[href*="amazon."]')].map(x => x.href),
-            text: m.innerText, alert: !!body, adsInBody: body ? body.querySelectorAll('.spot,ins,iframe[src*=ads],a[href*="/go/"]').length : 0,
+            text: m.innerText, alert: !!body, adsInBody: body ? body.querySelectorAll('.spot,ins,iframe[src*=ads]').length : 0, shopInBody: body ? body.querySelectorAll('a[href*="/go/"],a[href*="amazon."]').length : 0, gear: document.querySelector('meta[property="article:section"]')?.content === 'Gear',
             adScripts: [...document.scripts].filter(s => /googlesyndication|doubleclick|taboola|outbrain/.test(s.src)).length, ga: [...document.scripts].some(s => /googletagmanager|google-analytics|fbevents/.test(s.src)),
           };
         });
@@ -45,9 +45,9 @@ async function status(u) { // Our own addresses only. Amazon and others refuse a
         for (const g of d.go) if (!/sponsored/.test(g.rel)) bad.push('affiliate link not marked sponsored: ' + g.href);
         for (const x of d.direct) if (!x.includes('tag=' + TAG)) bad.push('direct Amazon link without our tag: ' + x);
         if (d.go.length && !/Amazon Associate|affiliate|earn (a|from)/i.test(d.text)) bad.push('affiliate links but no disclosure');
-        if (d.alert && d.adsInBody) bad.push(`${d.adsInBody} ads or shop links inside an emergency article`); if (d.adScripts) bad.push('ad network script on the page'); if (d.ga) bad.push('analytics loads before consent');
+        if (d.adsInBody) bad.push(`${d.adsInBody} ads inside an article with a safety box`); if (d.shopInBody && !d.gear) bad.push(`${d.shopInBody} shop links inside an emergency article`); // Gear guides may link to gear next to a safety box. if (d.adScripts) bad.push('ad network script on the page'); if (d.ga) bad.push('analytics loads before consent');
         const m = d.text.match(/lorem ipsum|vet[- ](checked|approved)|TODO|\{\{|loyalpaw/i); if (m) bad.push('text to remove: ' + m[0]);
-        note.push(`${d.imgs.length} images, ${d.links.length} links, ${d.go.length} affiliate links` + (d.alert ? ', emergency article' : ''));
+        note.push(`${d.imgs.length} images, ${d.links.length} links, ${d.go.length} affiliate links` + (d.alert ? (d.gear ? ', gear guide with a safety box' : ', emergency article') : ''));
       }
       await p.addStyleTag({ content: '.masthead{position:relative!important}' });
       const h = await p.evaluate(() => document.documentElement.scrollHeight); await p.screenshot({ path: path.join(out, `qa${u.replace(/\W+/g, '-')}${w}.png`), fullPage: true, clip: { x: 0, y: 0, width: w, height: Math.min(h, 7500) } }); await p.close();

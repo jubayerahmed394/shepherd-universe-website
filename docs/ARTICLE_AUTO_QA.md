@@ -18,7 +18,7 @@ It checks each page for:
 - every image loads and has an alt attribute; product pictures are 4:3
 - no broken links on our own site
 - every `/go/` link is marked sponsored and reaches Amazon with `shepherdunive-20`; a disclosure is on the page
-- emergency articles (red alert box): no ads and no shop links in the article body
+- emergency articles (red alert box): no ads and no shop links in the article body. Gear guides with a safety box may link to gear, but carry no ads in the body
 - no ad network scripts, and no analytics before cookie consent
 - layout at 320, 390, 768, 1024 and 1440 px: no sideways scrolling, no script errors
 - leftover placeholder text and "vet-checked" claims
