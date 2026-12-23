@@ -56,8 +56,12 @@ Not verified: a real payment, Google Lighthouse (the host refuses it from the te
 
 ## Open
 
-1. Payment provider. The owner planned on Dodo Payments, but its policy page lists Bangladesh as closed to new merchants since March 23, 2026 (only merchants served before that date continue): https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories
-   Lemon Squeezy lists bank payouts to Bangladesh and allows eBooks and PDFs. Polar lists Bangladesh and allows courses and subscription content, but eBooks may need extra review. Neither account has been applied for, so neither is confirmed.
+1. Payment provider. Checked on the providers' own pages, December 23, 2026. No account exists, so nothing is confirmed.
+   - Dodo Payments: no new merchants from Bangladesh since March 23, 2026. https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories
+   - Lemon Squeezy (chosen by the owner on our advice, which was wrong): closed to new sign-ups, shuts down March 31, 2027. Its help pages still list Bangladesh. https://www.lemonsqueezy.com/
+   - Gumroad (proposed, waiting for the owner): bank payouts to Bangladesh in BDT, $100 minimum balance, 10% + $0.50 plus card processing 2.9% + $0.30. eBooks, courses and memberships. Acts as merchant of record. No Payoneer. https://gumroad.com/help/article/13-getting-paid
+   - Polar (backup): lists Bangladesh; eBooks need closer review. https://polar.sh/docs/merchant-of-record/acceptable-use
+   - To connect Gumroad: Settings > Bundle product page. The buy button appears after the next hourly check. Then replace "Shopify" on the bundle, privacy, cookie and terms pages. Club memberships sold there would need a link to the site's member accounts (not built).
 2. GA4 Measurement ID.
 3. Kit plan before January 6, 2027.
 

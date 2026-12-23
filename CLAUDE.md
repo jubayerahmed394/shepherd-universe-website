@@ -26,7 +26,7 @@ Carry a goal through from start to finish. Don't ask trivial questions.
 
 ## Owner decisions (December 23, 2026)
 - Amazon Associates only for now; no Chewy or insurance applications yet. Media kit rates: "On request".
-- Payments: see "Open" in `docs/LAUNCH_READINESS_2027.md`. Dodo Payments takes no new merchants from Bangladesh.
+- Payments: see "Open" in `docs/LAUNCH_READINESS_2027.md`. Dodo Payments (no new merchants from Bangladesh) and Lemon Squeezy (shutting down) are out. Before recommending a provider, check that sign-ups are open, not only its country list.
 
 ## Reporting
 Reply concisely in three parts after every task:
