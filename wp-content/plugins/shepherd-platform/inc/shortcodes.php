@@ -12,6 +12,11 @@ function sup_video_limit() {
 	return (int) min( 50 * MB_IN_BYTES, wp_max_upload_size() );
 }
 
+/** Countries offered on the story form. */
+function sup_story_countries() {
+	return array( 'United States', 'United Kingdom', 'Canada', 'Australia', 'Somewhere else' );
+}
+
 /** Opening form markup shared by every form. */
 function sup_form_open( $type, $class = '', $upload = false ) {
 	static $n = 0;
@@ -28,7 +33,7 @@ function sup_field( $label, $name, $type = 'text', $extra = '', $options = array
 	if ( 'textarea' === $type ) {
 		$html .= '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" ' . $extra . '></textarea>';
 	} elseif ( 'select' === $type ) {
-		$html .= '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
+		$html .= '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" ' . $extra . '>';
 		foreach ( $options as $o ) {
 			$html .= '<option>' . esc_html( $o ) . '</option>';
 		}
@@ -81,20 +86,35 @@ add_shortcode(
 	}
 );
 
+/** [su_media_kit]: download button once the PDF exists, and a short request form. */
+add_shortcode(
+	'su_media_kit',
+	static function () {
+		$file = su_setting( 'file_media_kit' );
+		return ( $file ? '<p><a class="btn btn--olive" href="' . esc_url( $file ) . '" target="_blank" rel="noopener">Download the media kit (PDF)</a></p><p>Need rates or dates too? Ask here:</p>' : '' )
+			. sup_form_open( 'mediakit' ) . '<div class="su-form__grid">' . sup_field( 'Your name', 'name', 'text', 'required autocomplete="name"' ) . sup_field( 'Work email', 'email', 'email', 'required autocomplete="email"' ) . '</div>'
+			. sup_field( 'Company or brand', 'company', 'text', 'required autocomplete="organization"' )
+			. sup_field( 'What are you planning? (optional)', 'message', 'textarea', 'class="su-short" placeholder="Product, dates or format, if you know them"' )
+			. '<button class="btn" type="submit">Request the media kit</button><p class="su-form__hint">We use your details only to reply. See our ' . sup_privacy_link() . '.</p></form>';
+	}
+);
+
 add_shortcode(
 	'su_dog_form',
 	static function () {
-		return sup_form_open( 'dog', '', true ) . '<div class="su-form__grid">' . sup_field( 'Dog’s name', 'dog', 'text', 'required' ) . sup_field( 'Dog’s age', 'age' )
-			. sup_field( 'Your first name', 'name', 'text', 'required autocomplete="given-name"' ) . sup_field( 'State or country', 'place' ) . '</div>'
-			. sup_field( 'Email address', 'email', 'email', 'required autocomplete="email"' )
-			. '<fieldset class="su-media"><legend>Photo or video (add at least one)</legend><div class="su-form__grid">'
-			. sup_field( 'Photo (JPG, PNG or WebP, up to 8 MB)', 'photo', 'file', 'accept="image/jpeg,image/png,image/webp" data-max="' . ( 8 * MB_IN_BYTES ) . '"' )
-			. sup_field( sprintf( 'Video clip (MP4 or MOV, up to %d MB)', floor( sup_video_limit() / MB_IN_BYTES ) ), 'video', 'file', 'accept="video/mp4,video/quicktime,.mp4,.mov" data-max="' . sup_video_limit() . '"' ) . '</div>'
-			. sup_field( 'Or a link to your video', 'video_link', 'url', 'placeholder="https:// Facebook, Instagram, TikTok, YouTube or Google Drive"' ) . '</fieldset>'
-			. sup_field( 'Tell us about your dog', 'message', 'textarea', 'required placeholder="How you met, a funny habit, a hard time you got through together…"' )
-			. '<label class="su-check"><input type="checkbox" name="permission" value="1" required><span><strong>Usage rights:</strong> I took this photo or video, or have the right to share it. Shepherd Universe may edit and publish it with my story on its website, newsletter and social pages, using our first names. I can ask for it to be taken down at any time.</span></label>'
+		return sup_form_open( 'dog', 'su-form--story', true )
+			. '<p class="su-form__step"><span>1</span>Your dog</p><div class="su-form__grid">' . sup_field( 'Dog’s name', 'dog', 'text', 'required' ) . sup_field( 'Dog’s age (optional)', 'age' ) . '</div>'
+			. sup_field( 'Your favorite photo (JPG, PNG or WebP, up to 8 MB)', 'photo', 'file', 'accept="image/jpeg,image/png,image/webp" data-max="' . ( 8 * MB_IN_BYTES ) . '"' )
+			. '<details class="su-more"><summary>Have a video instead?</summary>'
+			. sup_field( sprintf( 'Video clip (MP4 or MOV, up to %d MB)', floor( sup_video_limit() / MB_IN_BYTES ) ), 'video', 'file', 'accept="video/mp4,video/quicktime,.mp4,.mov" data-max="' . sup_video_limit() . '"' )
+			. sup_field( 'Or a link to your video', 'video_link', 'url', 'placeholder="https:// Facebook, Instagram, TikTok, YouTube or Google Drive"' ) . '</details>'
+			. '<p class="su-form__step"><span>2</span>Your story</p>'
+			. sup_field( 'A few sentences are plenty', 'message', 'textarea', 'required placeholder="How you met, a funny habit, a hard time you got through together…"' )
+			. '<p class="su-form__step"><span>3</span>You</p><div class="su-form__grid">' . sup_field( 'Your first name', 'name', 'text', 'required autocomplete="given-name"' ) . sup_field( 'Email address', 'email', 'email', 'required autocomplete="email"' )
+			. sup_field( 'Country', 'country', 'select', 'autocomplete="country-name"', sup_story_countries() ) . sup_field( 'State, province or county (optional)', 'place' ) . '</div>'
+			. '<label class="su-check"><input type="checkbox" name="permission" value="1" required><span><strong>Yes, you may share it.</strong> I took this photo or video, or have the right to share it. Shepherd Universe may edit and publish it with my story on its website, newsletter and social pages, using our first names. I can ask for it to be taken down at any time.</span></label>'
 			. '<label class="su-check"><input type="checkbox" name="subscribe" value="1"><span>Send me the free weekly email too (optional)</span></label><p></p>'
-			. '<button class="btn" type="submit">Submit your story</button><p class="su-form__hint">We remove location data from photos and email you before anything is published. See our ' . sup_privacy_link() . '.</p></form>';
+			. '<button class="btn" type="submit">Send my dog’s story</button><p class="su-form__hint">Your email address is never published. We remove location data from photos and email you before anything goes live. See our ' . sup_privacy_link() . '.</p></form>';
 	}
 );
 

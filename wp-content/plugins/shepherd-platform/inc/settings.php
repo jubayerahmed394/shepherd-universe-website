@@ -38,6 +38,7 @@ function sup_fields() {
 		'Free downloads'        => array(
 			'file_free-guide' => array( 'Free guide PDF URL', 'url', 'Copy the file URL from the Media Library.' ),
 			'file_reset'      => array( '30-Day Reset calendar PDF URL', 'url', '' ),
+			'file_media_kit'  => array( 'Media kit PDF URL', 'url', 'For the Advertise page. Upload the PDF to the Media Library and paste its URL here: a download button appears. Empty = visitors ask for it with a form.' ),
 		),
 		'Guide bundle and gear store' => array(
 			'guide_price'      => array( 'Bundle price', 'text', 'Must match the price in your shop. For example $27' ),

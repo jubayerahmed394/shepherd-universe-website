@@ -93,13 +93,21 @@ function sup_process_form( WP_REST_Request $req ) {
 		return esc_html__( 'Thank you. We’ll review your brief and reply by email within two working days.', 'shepherd-platform' );
 	}
 
+	if ( 'mediakit' === $type ) {
+		if ( '' === $name || '' === $get( 'company' ) ) {
+			return new WP_Error( 'fields', __( 'Please add your name and your company.', 'shepherd-platform' ) );
+		}
+		sup_save_message( 'Media kit', $name, $email, array( 'Company' => $get( 'company' ), 'Message' => $long( 'message' ) ) );
+		return esc_html__( 'Thank you. We’ll reply by email within two working days with formats, audience details and rates.', 'shepherd-platform' );
+	}
+
 	if ( 'ad' === $type ) {
 		return sup_process_ad( $req, $get, $long, $name, $email );
 	}
 
 	if ( 'dog' === $type ) {
 		if ( ! $req->get_param( 'permission' ) ) {
-			return new WP_Error( 'permission', __( 'Please check the usage-rights box so we’re allowed to share your photo or video.', 'shepherd-platform' ) );
+			return new WP_Error( 'permission', __( 'Please check the “Yes, you may share it” box so we’re allowed to publish your story.', 'shepherd-platform' ) );
 		}
 		if ( '' === $get( 'dog' ) || '' === $name || '' === $long( 'message' ) ) {
 			return new WP_Error( 'fields', __( 'Please add your dog’s name, your first name and a short story.', 'shepherd-platform' ) );
@@ -111,7 +119,7 @@ function sup_process_form( WP_REST_Request $req ) {
 			return new WP_Error( 'link', __( 'Please check the video link. It should start with https://', 'shepherd-platform' ) );
 		}
 		if ( ! $sent( 'photo' ) && ! $sent( 'video' ) && ! $link ) {
-			return new WP_Error( 'media', __( 'Please add a photo, a video clip or a link to your video.', 'shepherd-platform' ) );
+			return new WP_Error( 'media', __( 'Please add a photo of your dog, or a video under “Have a video instead?”', 'shepherd-platform' ) );
 		}
 		$photo = $sent( 'photo' ) ? sup_store_photo( $files['photo'] ) : 0;
 		if ( is_wp_error( $photo ) ) {
@@ -124,7 +132,7 @@ function sup_process_form( WP_REST_Request $req ) {
 			}
 			return $video;
 		}
-		$id = sup_save_message( 'Story', $name, $email, array_filter( array( 'Dog' => $get( 'dog' ), 'Age' => $get( 'age', 40 ), 'State or country' => $get( 'place' ), 'Permission to edit and publish' => 'Yes, ' . current_time( 'Y-m-d H:i' ), 'Photo' => $photo ? wp_get_attachment_url( $photo ) : '', 'Video clip' => $video ? wp_get_attachment_url( $video ) : '', 'Video link' => $link, 'Story' => $long( 'message' ) ) ) );
+		$id = sup_save_message( 'Story', $name, $email, array_filter( array( 'Dog' => $get( 'dog' ), 'Age' => $get( 'age', 40 ), 'Country' => in_array( $get( 'country' ), sup_story_countries(), true ) ? $get( 'country' ) : '', 'State or region' => $get( 'place' ), 'Permission to edit and publish' => 'Yes, ' . current_time( 'Y-m-d H:i' ), 'Photo' => $photo ? wp_get_attachment_url( $photo ) : '', 'Video clip' => $video ? wp_get_attachment_url( $video ) : '', 'Video link' => $link, 'Story' => $long( 'message' ) ) ) );
 		if ( $photo ) {
 			set_post_thumbnail( $id, $photo );
 		}

@@ -121,8 +121,10 @@ Bring the vaccination and deworming records. Good questions to ask:
 
 1. Which vaccines are due, and when?
 2. What do you recommend for heartworm, fleas and ticks here?
-3. Is my puppy’s weight right?
+3. Is my puppy’s weight right? (Our [weight calculator](/puppy-weight-calculator/) gives you a starting point from 12 weeks.)
 4. When should we talk about spaying or neutering a large-breed dog?
+
+This is also the easiest week to look at [pet insurance](/best-pet-insurance-for-german-shepherds/), because insurers rarely cover a problem that started before the policy.
 
 Call sooner if your puppy won’t eat, vomits repeatedly, has bloody diarrhea or seems weak. Young puppies can get very sick very quickly.
 

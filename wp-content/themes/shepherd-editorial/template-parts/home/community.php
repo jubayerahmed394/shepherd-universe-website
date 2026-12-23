@@ -15,7 +15,7 @@ $sue_dotw = get_posts( array( 'posts_per_page' => 1, 'tag' => 'dog-of-the-week',
 			<div class="story-grid__main">
 				<p class="eyebrow"><?php esc_html_e( 'From the community', 'shepherd-editorial' ); ?></p>
 				<h2 class="section-head__title" id="story-title"><?php esc_html_e( 'Your dog, our front page', 'shepherd-editorial' ); ?></h2>
-				<p><?php esc_html_e( 'A rescue, a senior, one very strange habit. Send a photo or clip and a few lines, and your dog could be our Dog of the Week.', 'shepherd-editorial' ); ?></p>
+				<p><?php esc_html_e( 'A rescue, a senior, one very strange habit. Send a photo or clip and a few lines, and your dog could be our Shepherd of the Week.', 'shepherd-editorial' ); ?></p>
 				<a class="btn btn--split" href="<?php echo esc_url( sue_url( 'dog-of-the-week' ) . '#nominate' ); ?>"><span><?php esc_html_e( 'Submit your story', 'shepherd-editorial' ); ?></span><?php echo sue_icon( 'camera' ); // phpcs:ignore ?></a>
 				<a class="fb-link" href="<?php echo esc_url( sue_facebook_url() ); ?>" target="_blank" rel="noopener me"><?php echo sue_icon( 'facebook' ); // phpcs:ignore ?><?php esc_html_e( 'Join the conversation on Facebook', 'shepherd-editorial' ); ?></a>
 			</div>

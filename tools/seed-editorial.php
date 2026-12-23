@@ -271,6 +271,10 @@ foreach ( $gear as $slug => $g ) {
 		++$log['updated'];
 	}
 }
+/* Partner slots for the pet insurance guide. They stay empty, and the guide says "coming soon", until the owner pastes an affiliate URL. */
+foreach ( array( 'fetch-insurance' => 'Fetch pet insurance', 'pets-best-insurance' => 'Pets Best pet insurance', 'lemonade-insurance' => 'Lemonade pet insurance' ) as $slug => $name ) {
+	$link( 'go', $slug, $name, '' );
+}
 foreach ( array( 'd02' => 'free-guide', 'd05' => 'reset', 'd08' => 'reset', 'd12' => 'dog-of-the-week', 'd16' => 'best-brushes-for-german-shepherds', 'd19' => 'quiz', 'd22' => 'best-toys-for-german-shepherds', 'd25' => 'owners-guide', 'd29' => 'owners-guide' ) as $day => $to ) {
 	$link( 'fb', $day, 'Facebook day ' . (int) substr( $day, 1 ) . ': ' . $to, home_url( "/$to/?utm_source=facebook&utm_medium=social&utm_campaign=jan27&utm_content=$day" ) );
 }
@@ -425,6 +429,22 @@ foreach ( $names as $loc => $name ) {
 }
 set_theme_mod( 'nav_menu_locations', $locations );
 update_option( '_su_menu_rev', '3' );
+/* Pages added later join the existing menus once. Nothing else in the menus changes, and an item the owner removes stays removed. */
+if ( ! get_option( '_su_menu_tools' ) ) {
+	foreach ( array( 'primary' => array( 'best-pet-insurance-for-german-shepherds' => 'Pet Insurance', 'puppy-weight-calculator' => 'Puppy Weight Calculator' ), 'footer_shop' => array( 'puppy-weight-calculator' => 'Puppy Weight Calculator', 'best-pet-insurance-for-german-shepherds' => 'Pet Insurance Guide' ) ) as $loc => $adds ) {
+		$items  = (array) wp_get_nav_menu_items( $locations[ $loc ] );
+		$parent = 0;
+		foreach ( $items as $i ) {
+			$parent = 'primary' === $loc && (int) $i->object_id === (int) $page['guides'] ? $i->ID : $parent;
+		}
+		foreach ( $adds as $slug => $label ) {
+			if ( ! in_array( (int) $page[ $slug ], array_map( static fn( $i ) => (int) $i->object_id, $items ), true ) ) {
+				wp_update_nav_menu_item( $locations[ $loc ], 0, array( 'menu-item-title' => $label, 'menu-item-object' => 'page', 'menu-item-object-id' => $page[ $slug ], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent ) );
+			}
+		}
+	}
+	update_option( '_su_menu_tools', 1 );
+}
 $legal = $locations['footer_legal'];
 if ( ! in_array( (int) $page['photo-credits'], array_map( static fn( $i ) => (int) $i->object_id, (array) wp_get_nav_menu_items( $legal ) ), true ) ) {
 	wp_update_nav_menu_item( $legal, 0, array( 'menu-item-title' => 'Photo Credits', 'menu-item-object' => 'page', 'menu-item-object-id' => $page['photo-credits'], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );

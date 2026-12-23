@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23: Insurance guide, puppy calculator, story form, media kit (theme 1.3.0, plugin 1.5.0)
+- /best-pet-insurance-for-german-shepherds/: what the breed goes to the vet for, Fetch, Pets Best and Lemonade compared from their own websites (checked December 23, 2026), seven questions, and a disclosure. No prices. Facts live in `inc/insurance.php`; recheck them and update the date every few months.
+- Partner buttons: paste the affiliate URL under Shepherd Universe > Links (Fetch, Pets Best or Lemonade pet insurance). The button, its label and the disclosure change by themselves. Until then the button opens the checklist on the page.
+- /puppy-weight-calculator/: adult weight range and growth line from age, weight and sex, 12 weeks to 2 years. Curves read from Figure 11 of Salt et al. 2017 (PLOS ONE, CC BY 4.0), `inc/weight.php`.
+- /dog-of-the-week/: Shepherd of the Week, with a shorter three-step form and a country list. Same address, same inbox.
+- /advertise/#media-kit: facts and a request form. Upload the PDF, paste its URL under Settings > Free downloads > Media kit PDF URL, and a download button appears.
+- Both new pages are in the Guides menu, the footer and /guides/. The homepage keeps its sections.
+
 ## 2026-12-23: Media and advertising platform (theme 1.2.0, plugin 1.4.0)
 - Photos: eight pictures had been cut down before upload; the whole originals are back. Cards, heroes and breed tiles use one 4:3 frame, article photos show uncut, and nothing zooms on hover.
 - Ad slots: homepage billboard, section billboard, homepage feed, middle of articles, end of articles, and a sticky sidebar on desktop. Empty slots say "Your Brand Here". Fill one under Shepherd Universe > Ads > Add ad (card, or a finished banner shown uncut). Choose what an empty slot shows under Shepherd Universe > Settings.

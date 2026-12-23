@@ -108,6 +108,7 @@ add_action(
 			wp_update_post( array( 'ID' => $post_id, 'post_name' => $slug ) );
 			$_POST['sup_link_nonce'] = $nonce;
 		}
+		do_action( 'litespeed_purge_all' ); // Pages show different buttons once a partner link has an address.
 	}
 );
 add_filter(

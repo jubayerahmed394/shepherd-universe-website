@@ -149,8 +149,131 @@ Honest profiles, including the parts that are hard work.
 :::
 ::: section section--paper
 ::: container
+{lp-title} ## Tools and comparisons
+::: lp-cards lp-cards--two
+::: lp-card
+### Puppy weight calculator
+Age, weight, male or female: see an estimated adult range and a growth line.
+[Try the calculator](/puppy-weight-calculator/)
+:::
+::: lp-card
+### Pet insurance for Shepherds
+What the breed really needs covered, and three insurers side by side.
+[Read the guide](/best-pet-insurance-for-german-shepherds/)
+:::
+:::
 {lp-title} ## Start with the essentials
 [su_stories tag="start-here" count="6"]
+:::
+:::
+=== best-pet-insurance-for-german-shepherds
+title: Best Pet Insurance for German Shepherds
+image: gsd-portrait
+subtitle: What this breed really goes to the vet for, how three insurers compare, and the questions to ask before you pay.
+seo: Best Pet Insurance for German Shepherds: Honest Guide
+desc: How to choose pet insurance for a German Shepherd: hips, bloat, allergies, waiting periods, and Fetch, Pets Best and Lemonade compared. No invented prices.
+
+[su_insurance_disclosure]
+
+There’s no single best policy for every Shepherd. A healthy puppy in Ohio and a nine-year-old rescue in Alberta need different things. What we can do is show you where policies differ on the problems this breed actually gets.
+
+**The short version:** insure early, before anything is on your dog’s record. Check the waiting period for hips and knees first. Then compare the price.
+
+## What German Shepherds go to the vet for
+
+A UK study of German Shepherds seen at ordinary vet clinics found that the most common problems weren’t dramatic. Ear infections came first, in about 8 in 100 dogs in a year, followed by arthritis, diarrhea and being overweight. Joint and muscle problems were the most common cause of death.
+
+### Hips and joints
+
+Hip dysplasia is a hip joint that doesn’t fit together properly. It often leads to arthritis, and genes are the biggest single risk factor. Care can mean anything from weight control and pain relief to major surgery. For this breed, it’s the first thing to look up in any policy.
+
+### Bloat
+
+Bloat is uncommon, but it’s an emergency, and large, deep-chested dogs are at higher risk. If the stomach twists, your dog needs surgery right away. Ask how emergency surgery is covered, and up to what limit. Ask about preventive stomach-tacking surgery (gastropexy) too, because planned operations may not be covered. Learn [the warning signs](/wellness/bloat/) today, insured or not.
+
+### Allergies, skin and ears
+
+Itchy skin and sore ears tend to come back. That makes them a test of the small print: does the policy keep paying for a long-term condition year after year, and are prescription medicines included?
+
+## Three insurers, side by side
+
+We picked three well-known names in the US. This isn’t a full market review, and we haven’t made a claim with any of them.
+
+[su_insurance_table]
+
+[su_insurers]
+
+<h2 id="before-you-buy">Seven questions to ask before you buy</h2>
+
+1. **When does coverage for hips and knees start?** Get the number of days for your state or province.
+2. **What counts as pre-existing?** As a rule, insurers don’t cover a problem that showed signs before the policy or during the waiting period. A limp in your dog’s notes can matter.
+3. **If one knee or hip has a problem, is the other side still covered?** Some policies exclude both.
+4. **Is there a yearly limit, and is it enough for surgery?**
+5. **Are exam fees and prescription medicines included,** or extra?
+6. **How do premiums change as my dog gets older?** Ask for an example, in writing.
+7. **Do I pay the vet first and claim it back?** Most plans work that way, so you still need a way to pay on the day.
+
+++ Before you call | ☐ Your dog’s age and weight  ☐ Vet records from the last 12 months  ☐ The monthly amount you can keep paying for ten years  ☐ The number of an emergency vet who can give you a rough cost for bloat or hip surgery
+
+## If you live in Canada, the UK or Australia
+
+- **Canada:** of these three, Fetch sells policies in Canada. Terms vary by province. Compare it with Canadian insurers your vet knows.
+- **UK:** the plans above are American. When you compare UK insurers, look at the type of policy first. A lifetime policy covers a condition for as long as you renew, while an annual one covers it for 12 months. For a breed with long-term joint and skin problems, that difference matters more than the price.
+- **Australia:** read the Product Disclosure Statement before you buy. Look for the waiting period on cruciate ligaments, and for any exclusion of hip dysplasia.
+
+## Is it worth it?
+
+Insurance makes sense if a large surprise bill would force a decision you’d hate. If you could pay for a major surgery from savings, a dedicated dog fund may suit you better. The risky middle is having neither.
+
+A cheap policy that leaves out hips isn’t a bargain for a German Shepherd.
+
+## Sources
+
+- [Demography and disorders of German Shepherd Dogs under primary veterinary care in the UK](https://pmc.ncbi.nlm.nih.gov/articles/PMC5532765/), Canine Genetics and Epidemiology, 2017
+- [Hip dysplasia](https://www.acvs.org/small-animal/canine-hip-dysplasia/) and [gastric dilatation-volvulus](https://www.acvs.org/small-animal/gastric-dilatation-volvulus/), American College of Veterinary Surgeons
+- Fetch: [hereditary conditions](https://www.fetchpet.com/pet-insurance/hereditary-and-congenital) and [waiting periods](https://help-center.fetchpet.com/en/articles/5671680-how-long-is-the-waiting-period)
+- Pets Best: [plans](https://www.petsbest.com/plans) and [waiting periods by state](https://petsbest.com/faq/what-are-waiting-periods)
+- Lemonade: [waiting periods](https://www.lemonade.com/pet/insurance-guide/waiting-periods/) and [questions and answers](https://www.lemonade.com/pet/insurance-guide/lemonade-pet-insurance-faq/)
+- [Pet insurance](https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/pet-insurance), Financial Ombudsman Service (UK)
+
+Spotted something out of date? [Tell us](/contact/) and we’ll check it.
+=== puppy-weight-calculator
+title: German Shepherd Puppy Weight Calculator
+template: landing
+image: gsd-puppy-grass
+seo: German Shepherd Puppy Weight Calculator & Growth Chart
+desc: Enter your German Shepherd puppy’s age, weight and sex to estimate adult weight in pounds or kilos, with a growth chart and typical weights by age.
+
+::: lp-hero lp-hero--moss
+::: container
+{eyebrow} How big will your puppy get?
+# German Shepherd puppy weight calculator
+{lp-hero__dek} Enter today’s age and weight. We’ll estimate an adult range and draw your puppy’s growth line.
+:::
+:::
+::: section section--tight
+::: container
+[su_weight]
+{calc-cta} **While they’re growing:** [see the gear we’d choose](/shop/) or [get the free guide, 10 Mistakes New Shepherd Owners Make](/free-guide/).
+:::
+:::
+::: section section--paper
+::: container lp-two
+:::
+{lp-title} ## Typical weight by age
+[su_weight_table]
+About 8 in 10 healthy dogs in this size group fall inside these ranges.
+:::
+::: div
+{lp-title} ## Use it as a tracker
+1. **Weigh every two weeks**, at the same time of day. For a big puppy, step on the scale together, then subtract your own weight
+2. **Write it down** and run the numbers again
+3. **Look at the line, not the day.** A steady path matters more than being big
+Slow, steady growth is kinder to a large puppy’s joints. If your puppy jumps up or drops down the chart, or you can’t feel their ribs, talk to your vet. Our [feeding guide](/nutrition/how-much-to-feed/) explains how to adjust the bowl.
+{lp-title} ## Where the numbers come from
+The curves come from [a 2017 study of healthy pet dogs](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064) seen at US vet clinics, published in PLOS ONE ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). We use its chart for dogs that weigh 30 to 40 kg (66 to 88 lb) as adults, the group that includes German Shepherds. The calculator finds your puppy’s place on the chart and follows it to age two. The younger the puppy, the wider the range we show.
+It isn’t a chart for German Shepherds alone, and it can’t see your puppy’s parents. If both are unusually large or small, trust them over us. The breed standard, 65 to 90 lb for males and 50 to 70 lb for females, is from the [American Kennel Club](https://www.akc.org/dog-breeds/german-shepherd-dog/).
+:::
 :::
 :::
 === product-reviews
@@ -350,16 +473,16 @@ Say your Shepherd’s name once, in a happy voice. The moment they look at you, 
 title: Submit Your Story
 template: landing
 image: gsd-waiting
-seo: Submit Your Dog’s Story, Photo or Video
-desc: Send us a photo, a video link or a clip and a short story about your dog. We plan to feature one dog from our community every week.
+seo: Shepherd of the Week: Submit Your Dog’s Story
+desc: Share your dog’s photo and story to be our Shepherd of the Week. Featured dogs appear on Shepherd Universe and on our Facebook page.
 
 ::: lp-hero lp-hero--ember
 ::: container lp-hero__grid
 :::
-{eyebrow} From the community
-# Submit your story
-{lp-hero__dek} First walks, senior years, a rescue who finally slept through the night. Tell us about yours. We plan to feature one dog from our community every week.
-[btn Submit your story](#nominate)
+{eyebrow} Shepherd of the Week
+# Your dog deserves an audience
+{lp-hero__dek} Send one photo and a few sentences. We plan to feature a dog every week, here and on our Facebook page.
+[btn Tell us about your dog](#nominate)
 :::
 ::: lp-hero__img
 ![German Shepherd sitting and looking up at the camera](img:gsd-waiting)
@@ -368,19 +491,25 @@ desc: Send us a photo, a video link or a clip and a short story about your dog. 
 :::
 [su_stories tag="dog-of-the-week" count="3"]
 ::: section
-::: container lp-two
-:::
-{lp-title} ## What makes a great story
-- **One clear photo or short video** in daylight, with your dog’s face visible
-- **A real moment**: how you met, a funny habit, a hard time you got through together
-- **Your own words.** Spelling doesn’t matter. We may edit for length, never for meaning
-{lp-title} ## What happens next
-We read every entry. If we choose your dog, we’ll email you before anything is published. Shepherds are our first love, but every breed is welcome.
-You keep the rights to your photos and videos. You can ask us to take your story down at any time through the [contact page](/contact/).
-:::
+::: container lp-two lp-two--form
 ::: lp-panel
 <h2 id="nominate">Tell us about your dog</h2>
 [su_dog_form]
+:::
+::: div
+{lp-title} ## What happens next
+1. **We read every story.** Yours goes straight to our inbox
+2. **We write to you first.** If we choose your dog, you’ll get an email before anything is published
+3. **Your dog gets a page** on Shepherd Universe, with your photo and your words
+4. **We share it on Facebook** with our community of 396,000+ followers, so expect hearts
+{lp-title} ## Stories we love
+- How you met, and who really chose whom
+- The habit nobody believes until they see it
+- A rescue, a senior or a hard year you got through together
+Spelling doesn’t matter. We may shorten your story, but never change what it says. One clear photo in daylight, with your dog’s face in view, works best.
+{lp-title} ## Good to know
+Shepherds are our first love, but every breed is welcome, wherever you live. It’s free, and we can’t feature everyone.
+You keep the rights to your photos and videos. Changed your mind? Ask us to take your story down at any time through the [contact page](/contact/).
 :::
 :::
 :::
@@ -637,7 +766,7 @@ A place in a relevant buying guide if the product earns it, or a series we plan 
 - We don’t promote shock, prong or choke collars, puppy sales, or products that make unsupported health claims
 - We ask to see evidence for safety claims
 <h2 class="lp-title" id="media-kit">Media kit</h2>
-Check the media kit box in the form and we’ll send current audience figures, formats and rates.
+[Request our media kit](/advertise/#media-kit), or check the box in the form and we’ll send current audience figures, formats and rates.
 :::
 ::: lp-panel
 <h2 id="inquiry">Tell us about your brand</h2>
@@ -659,7 +788,7 @@ desc: Billboards, web banners, sponsored articles, gear reviews, newsletter spon
 # Put your brand beside the dog
 {lp-hero__dek} Billboards, display, sponsored stories and newsletter partnerships in independent dog media, for readers in the US, the UK, Canada and Australia.
 [btn Request a placement](#book)
-[See the formats](#formats)
+[Request our media kit](#media-kit)
 :::
 ::: lp-hero__img
 ![German Shepherd standing in a meadow in warm evening light](img:gsd-hero)
@@ -712,6 +841,25 @@ Rescues, clubs, events, small local businesses and dog owners: tell us what you�
 | Email | Newsletter or 30-Day Reset | Logo, 50 words and one link | Sponsored |
 | Community notice | Agreed with you | A few lines, a date and a photo | Community notice |
 Rates and current audience figures are available on request, and every price is confirmed in writing before anything runs.
+:::
+:::
+::: section section--paper
+::: container lp-two
+:::
+<h2 class="lp-title" id="media-kit">Request our media kit</h2>
+The facts brands ask for first:
+| Media kit | In short |
+| Community | 396K+ followers on Facebook |
+| Readers we write for | United States, United Kingdom, Canada, Australia |
+| Formats | Billboard ads, display banners, sponsored gear reviews, newsletter and 30-Day Reset sponsorships |
+| Rates | On request |
+| Contact | [info@shepherduniverse.com](mailto:info@shepherduniverse.com) |
+Our website is new, so we’d rather send you current numbers than print a figure that’s out of date next month.
+:::
+::: lp-panel
+<h2>Where should we send it?</h2>
+[su_media_kit]
+:::
 :::
 :::
 ::: section
@@ -836,6 +984,8 @@ Articles with affiliate links have a notice at the top. The links go through an 
 ## Which programs we use
 
 **As an Amazon Associate we earn from qualifying purchases.** Our Amazon links currently go to Amazon.com in the United States. If you’re in the UK, Canada or Australia, search for the same type of product in your own Amazon store, since price, sizes and delivery differ. We may join programs run by other retailers and networks, and we’ll update this page when we do.
+
+Our [pet insurance guide](/best-pet-insurance-for-german-shepherds/) is ready for partner links, but it doesn’t have any yet. When it does, each one will be labeled on the page. We compare insurers on what their own websites say, and commission doesn’t change the order.
 
 ## How we choose products
 

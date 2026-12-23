@@ -409,7 +409,7 @@ Two Shepherds of the same age and weight can need quite different amounts of foo
 
 ## Step 1: Start with the label
 
-Find the feeding guide on your dog’s food and look up their weight. For puppies, use expected adult weight if the chart asks for it. Weigh the food on a kitchen scale, because scoops are surprisingly inaccurate.
+Find the feeding guide on your dog’s food and look up their weight. For puppies, use expected adult weight if the chart asks for it. Our [puppy weight calculator](/puppy-weight-calculator/) gives you an estimate. Weigh the food on a kitchen scale, because scoops are surprisingly inaccurate.
 
 Choose a food that’s labeled complete and balanced for your dog’s life stage. For Shepherd puppies, look for one suited to **large-breed growth**. The mineral balance and energy content matter while those long bones are developing.
 
