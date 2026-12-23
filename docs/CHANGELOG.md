@@ -4,6 +4,8 @@
 - Photo framing: every photo has a head box in the theme (`inc/focus.php`), so ears and faces stay in view at any crop. Cards and heroes now load the whole photo instead of a copy already cut around its middle. New photos: Media Library > Head position.
 - Phones: text no longer covers the dog on the wellness lead card and the quiz banner.
 - Ads: the empty billboard and article card now say “Sponsor Shepherd Universe / Your brand here” and link to /advertise/. Change either under Shepherd Universe > Settings.
+- The sitemap lists the short address of the two gear guides.
+- Kit test 5: SPF, DKIM and DMARC pass, but Hostinger still files it as spam. The December 30 newsletter stays a draft until it reaches the inbox.
 - Three unfinished duplicate pages under /about/ (contact, editorial policy, affiliate disclosure) are drafts and redirect to the finished pages. /partnerships/, /sponsor/, /gear/, /privacy/ and /newsletter/ redirect too.
 
 ## 2026-12-23: Amazon Associates connected

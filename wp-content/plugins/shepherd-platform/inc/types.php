@@ -132,7 +132,7 @@ add_action( 'init', 'sup_root_rules' );
 add_filter(
 	'post_link',
 	static function ( $url, $post ) {
-		$slug = array_search( $post->ID, (array) get_option( 'su_root_slugs', array() ), true );
+		$slug = array_search( (int) $post->ID, (array) get_option( 'su_root_slugs', array() ), true );
 		return $slug && 'publish' === $post->post_status ? home_url( user_trailingslashit( '/' . $slug ) ) : $url;
 	},
 	10,
