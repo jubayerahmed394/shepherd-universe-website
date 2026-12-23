@@ -64,7 +64,7 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</div>
 	<div class="container footer__bottom">
-		<p class="footer__legal-note"><?php esc_html_e( 'Some links are affiliate links: we may earn a commission at no extra cost to you. Paid placements are labeled “Sponsored” or “Partner”. Our content is general information, not a substitute for advice from your veterinarian.', 'shepherd-editorial' ); ?></p>
+		<p class="footer__legal-note"><?php if ( function_exists( 'su_setting' ) && su_setting( 'amazon_us' ) ) { esc_html_e( 'As an Amazon Associate we earn from qualifying purchases.', 'shepherd-editorial' ); echo ' '; } ?><?php esc_html_e( 'Some links are affiliate links: we may earn a commission at no extra cost to you. Paid placements are labeled “Sponsored” or “Partner”. Our content is general information, not a substitute for advice from your veterinarian.', 'shepherd-editorial' ); ?></p>
 		<div class="footer__bar">
 			<p>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Shepherd Universe. <?php esc_html_e( 'All rights reserved.', 'shepherd-editorial' ); ?></p>
 			<nav aria-label="<?php esc_attr_e( 'Legal', 'shepherd-editorial' ); ?>"><?php sue_menu( 'footer_legal', 'footer__legal' ); ?></nav>
