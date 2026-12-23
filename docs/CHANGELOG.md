@@ -2,7 +2,7 @@
 
 ## 2026-12-23: Media and advertising platform (theme 1.2.0, plugin 1.4.0)
 - Photos: eight pictures had been cut down before upload; the whole originals are back. Cards, heroes and breed tiles use one 4:3 frame, article photos show uncut, and nothing zooms on hover.
-- Ad slots: homepage billboard, section billboard, homepage feed, middle of articles, end of articles, and a sticky sidebar on desktop. Empty slots say "Your Brand Here". Fill one under Shepherd Ads > Add New (card, or a finished banner shown uncut). Choose what an empty slot shows under Shepherd Universe > Settings.
+- Ad slots: homepage billboard, section billboard, homepage feed, middle of articles, end of articles, and a sticky sidebar on desktop. Empty slots say "Your Brand Here". Fill one under Shepherd Universe > Ads > Add ad (card, or a finished banner shown uncut). Choose what an empty slot shows under Shepherd Universe > Settings.
 - Articles with an emergency warning carry no ad in the middle of the text.
 - /advertise/ is a media portal: five formats, a billboard preview, specifications, rules and a request form that goes to info@shepherduniverse.com.
 - Homepage: Rescue, Sports and Lifestyle share one section. Copy rewritten across the main pages. Shorter on phones.
