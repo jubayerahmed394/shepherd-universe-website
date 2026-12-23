@@ -57,7 +57,7 @@ Not verified: a real payment, Google Lighthouse (the host refuses it from the te
 ## Open
 
 1. Gumroad, the planned checkout for digital guides and bundles.
-   - Done: the owner confirmed on December 23, 2026 that the account is verified.
+   - Done: account verified (owner, December 23, 2026).
    - Waiting for the owner: confirm the Bangladesh payout settings, and send the product URL. No live sales before both.
    - Terms, from Gumroad's own pages (December 23, 2026): bank payouts to Bangladesh in BDT, $100 minimum balance, 10% + $0.50 plus card processing 2.9% + $0.30. eBooks, courses and memberships. Acts as merchant of record. No Payoneer. https://gumroad.com/help/article/13-getting-paid
    - To open sales: paste the URL under Settings > Bundle product page. The buy button appears after the next hourly check. Then change "isn't on sale yet" on the bundle and terms pages. Club memberships sold there would need a link to the site's member accounts (not built).
@@ -65,8 +65,7 @@ Not verified: a real payment, Google Lighthouse (the host refuses it from the te
    - Shopify and the ShepherdGear store are separate and unchanged, behind the store password.
 2. GA4 Measurement ID.
 3. Kit plan before January 6, 2027.
-4. Addresses of the two Facebook groups, for Settings > Facebook group 1 and 2.
-5. Amazon product photos. Only Amazon's Creators API may supply them (it replaced PA-API). It needs 10 qualifying sales in the last 30 days, and the images may be linked for up to 24 hours but not stored. https://affiliate-program.amazon.com/creatorsapi/docs/ Until then the shop uses our own drawings. Not built yet.
+4. Amazon product photos. Only Amazon's Creators API may supply them (it replaced PA-API). It needs 10 qualifying sales in the last 30 days, and the images may be linked for up to 24 hours but not stored. https://affiliate-program.amazon.com/creatorsapi/docs/ Until then the shop uses our own drawings. Not built yet.
 
 ## Restore
 

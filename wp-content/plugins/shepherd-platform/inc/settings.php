@@ -20,10 +20,6 @@ function sup_fields() {
 			'contact_email'    => array( 'Email that receives form messages', 'email', 'Empty = the site administrator email.' ),
 			'public_email'     => array( 'Email shown to visitors', 'email', 'Shown in the footer. Empty = not shown. The Contact, Privacy and Terms pages have their own text.' ),
 			'social_facebook'  => array( 'Facebook URL', 'url', 'Your main page. All Facebook buttons open it.' ),
-			'fb_group_1_name'  => array( 'Facebook group 1: name', 'text', 'Empty = ShepherdUniverse Meg.com' ),
-			'fb_group_1_url'   => array( 'Facebook group 1: link', 'url', 'Paste the group address. Until then, The Shepherd Club page says “Link coming soon”.' ),
-			'fb_group_2_name'  => array( 'Facebook group 2: name', 'text', 'Empty = ShepherdUniverse' ),
-			'fb_group_2_url'   => array( 'Facebook group 2: link', 'url', '' ),
 			'social_instagram' => array( 'Instagram URL', 'url', '' ),
 			'social_youtube'   => array( 'YouTube URL', 'url', '' ),
 			'social_tiktok'    => array( 'TikTok URL', 'url', '' ),
@@ -192,7 +188,7 @@ function sup_revenue() {
 	$members = count( get_users( array( 'fields' => 'ID', 'meta_key' => '_su_member_until', 'meta_compare' => '>=', 'meta_value' => wp_date( 'Y-m-d' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	return array(
 		array( 'Magazine: ads and sponsored stories', (int) ( $ads['live'] ?? 0 ) . ' ads running', 'Requests arrive under Messages. Approve one, then add it under Ads.', 'edit.php?post_type=su_ad' ),
-		array( 'Academy: guides and courses', $courses . ' courses published. The guide bundle is ' . ( su_guide_live() ? 'on sale' : 'not on sale yet' ), su_guide_live() ? 'Add the next course.' : 'Gumroad: confirm the Bangladesh payout settings, then paste the product link under Settings.', 'edit.php?post_type=su_course' ),
+		array( 'Academy: guides and courses', $courses . ' courses published. The guide bundle is ' . ( su_guide_live() ? 'on sale' : 'not on sale yet' ), su_guide_live() ? 'Add the next course.' : 'Gumroad account verified. Confirm the Bangladesh payout settings, then paste the product link under Settings.', 'edit.php?post_type=su_course' ),
 		array( 'Affiliate links', $links[0] . ' links work, ' . $links[2] . ' clicks this month', $links[1] ? $links[1] . ' links are waiting for a partner address.' : 'Check your picks once a month.', 'edit.php?post_type=su_link' ),
 		array( 'Online store', $pay, sup_checkout_on() ? 'Watch your orders.' : 'A payment provider that accepts your account, then Settings → Store.', 'edit.php?post_type=product' ),
 		array( 'Shepherd Club', $members . ' members. ' . ( sup_club_open() ? 'On sale' : 'Waitlist open' ), sup_club_open() ? 'Publish something for members.' : 'Set a price on the two draft passes under Products, and switch checkout on.', 'users.php' ),

@@ -27,7 +27,7 @@ Carry a goal through from start to finish. Don't ask trivial questions.
 ## Owner decisions (December 23, 2026)
 - Amazon Associates only for now; no Chewy or insurance applications yet. Media kit rates: "On request".
 - Payments: Gumroad is the planned checkout for guides and bundles. The owner says the account is verified (December 23, 2026). Before anything goes on sale the owner must confirm the Bangladesh payout settings and send the product URL. Until then: no live sales, and don't touch Shopify or ShepherdGear. Before recommending any provider, check that sign-ups are open, not only its country list.
-- Community: the Facebook page comes first. The groups "ShepherdUniverse Meg.com" and "ShepherdUniverse" are secondary; never guess their addresses.
+- Community: the Facebook page (facebook.com/ShepherdUniverseOfficial) is the only community link. Don't add Facebook Groups unless the owner asks again.
 
 ## Article Auto-QA (always)
 Before finishing any new or changed article, gear review, product or magazine issue, run `docs/ARTICLE_AUTO_QA.md` without being asked, including `node tools/article-qa.js`. Don't report the work as done until it passes.

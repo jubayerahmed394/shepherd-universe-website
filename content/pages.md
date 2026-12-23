@@ -692,7 +692,6 @@ Guardian, Velcro Dog, Athlete or Clown? Find out, then argue about it.
 [Take the quiz](/quiz/)
 :::
 :::
-[su_groups]
 :::
 :::
 ::: section section--paper

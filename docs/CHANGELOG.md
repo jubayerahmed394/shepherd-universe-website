@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: Facebook Groups removed (theme 1.5.2, plugin 1.7.1)
+- The groups row and its settings are gone. The Facebook page is the only community link, and the QA script now fails on a Groups link.
+- Notes: Gumroad is verified; the payout confirmation and the product URL are still open. No buy button until both are in.
+- Backup: `db-before-groups-removal.sql.gz`, `theme-plugins-before-groups-removal.tgz`, `wp-content-before-groups-removal.tgz`.
+
 ## 2026-12-23: Shop polish (theme 1.5.1)
 - The ten gear picks have new studio-style pictures, drawn by us (`content/products/studio.js`), in place of dog photos with a corner badge. Amazon's own images need Creators API access, see `docs/LAUNCH_READINESS_2027.md`.
 - "Not sure which one you need?" is a full-width band under the product grid. A single card left in the last row now fills the row.

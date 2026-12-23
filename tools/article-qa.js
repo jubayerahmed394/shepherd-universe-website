@@ -42,6 +42,7 @@ async function status(u) { // Our own addresses only. Amazon and others refuse a
           if (i.card && Math.abs(i.w / i.h - 4 / 3) > .03) bad.push(`product image is not 4:3 (${i.w}×${i.h}): ` + n); if (i.ok && i.n < i.w * .95) note.push(`small image, ${i.n}px shown at ${i.w}px: ` + n);
         }
         await Promise.all(d.links.filter(local).filter(x => !/wp-admin|wp-login|add-to-cart/.test(x)).map(async x => { const s = await status(x); if (![200, 301, 302].includes(s.code)) bad.push(`broken link (${s.code}): ${x}`); if (x.includes('/go/') && /amazon\.com\//.test(s.to) && !s.to.includes('tag=' + TAG)) bad.push('Amazon link without our tag: ' + x); }));
+        for (const x of d.links) if (/facebook\.com\/groups/i.test(x)) bad.push('Facebook Group link, only our page is allowed: ' + x);
         for (const g of d.go) if (!/sponsored/.test(g.rel)) bad.push('affiliate link not marked sponsored: ' + g.href);
         for (const x of d.direct) if (!x.includes('tag=' + TAG)) bad.push('direct Amazon link without our tag: ' + x);
         if (d.go.length && !/Amazon Associate|affiliate|earn (a|from)/i.test(d.text)) bad.push('affiliate links but no disclosure');

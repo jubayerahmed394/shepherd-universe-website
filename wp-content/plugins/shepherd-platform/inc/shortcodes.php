@@ -86,24 +86,6 @@ add_shortcode(
 	}
 );
 
-/** [su_groups]: the Facebook groups. A group without a link in Settings is named, but not linked. */
-add_shortcode(
-	'su_groups',
-	static function () {
-		$html = '';
-		$open = 0;
-		foreach ( array( 1 => 'ShepherdUniverse Meg.com', 2 => 'ShepherdUniverse' ) as $n => $name ) {
-			$name = su_setting( "fb_group_{$n}_name", $name );
-			$url  = su_setting( "fb_group_{$n}_url" );
-			$open += $url ? 1 : 0;
-			$html .= '<li class="group-row__item">' . ( $url
-				? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener"><strong>' . esc_html( $name ) . '</strong><span>Open the group</span></a>'
-				: '<div><strong>' . esc_html( $name ) . '</strong><span>Link coming soon</span></div>' ) . '</li>';
-		}
-		return '<div class="group-row"><div><h2 class="group-row__title">Facebook groups</h2><p>' . ( 2 === $open ? 'Two more places to talk Shepherds.' : 'We’re adding our groups here. For now, you’ll find us on <a href="' . esc_url( su_setting( 'social_facebook', 'https://www.facebook.com/ShepherdUniverseOfficial' ) ) . '">our Facebook page</a>.' ) . '</p></div><ul>' . $html . '</ul></div>';
-	}
-);
-
 /** [su_media_kit]: download button once the PDF exists, and a short request form. */
 add_shortcode(
 	'su_media_kit',

@@ -693,13 +693,8 @@ a.spot__box:hover .spot__btn,.spot__open:hover .spot__btn{background:var(--espre
 @media (max-width:760px){.gear-band{flex-direction:column;align-items:flex-start}}
 /* One card left over in the last row: it lies down and fills the row. */
 @media (min-width:1001px){.product-grid--picks>li:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.product-grid--picks>li:last-child:nth-child(3n+1) .product-card__media{flex:0 0 calc((100% - 2rem)/3)}}
-.group-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.25rem 2.5rem;align-items:center;margin-top:1.5rem;padding:1.5rem clamp(1.25rem,3vw,2rem);background:var(--oat);border-radius:var(--radius)}
-.group-row__title{font-size:1.45rem}.group-row p{margin:.4rem 0 0}.group-row ul{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;list-style:none;margin:0;padding:0}
-.group-row__item>*{display:block;height:100%;padding:.9rem 1.1rem;background:#fff;border:2px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--ink)}.group-row__item a:hover{border-color:var(--espresso)}
-.group-row__item strong{display:block;font-family:var(--display);font-weight:600;font-size:1.12rem;overflow-wrap:anywhere}.group-row__item span{font-size:.92rem;color:var(--muted)}.group-row__item a span{text-decoration:underline}
 @media (max-width:1000px){.product-grid--picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.group-row{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.home .buy-note{display:none}.product-grid--picks{grid-template-columns:minmax(0,1fr);gap:1.1rem}.product-grid--picks .product-card__text{display:block}.product-grid--picks .product-card__body{padding:1.1rem}.group-row ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.home .buy-note{display:none}.product-grid--picks{grid-template-columns:minmax(0,1fr);gap:1.1rem}.product-grid--picks .product-card__text{display:block}.product-grid--picks .product-card__body{padding:1.1rem}}
 
 /* Phone cover story: headline, button and the whole dog in the first screen. Keep last, so nothing above it wins. */
 @media (max-width:768px){
