@@ -215,7 +215,11 @@ function sup_save_lead( $email, $name, $lead, $source, $result ) {
 		update_post_meta( $id, 'source', $source );
 		update_post_meta( $id, 'consent', current_time( 'mysql' ) );
 	}
-	update_post_meta( $id, 'platform', sup_sync_subscriber( $email, $name, $lead ) );
+	$status = sup_sync_subscriber( $email, $name, $lead );
+	$before = (string) get_post_meta( $id, 'platform', true );
+	// An earlier list that has not reached the platform stays marked, so the hourly retry still sends it.
+	update_post_meta( $id, 'platform', 'synced' === $status && $found && $before && 'synced' !== $before ? $before : $status );
+	delete_post_meta( $id, 'platform_tries' );
 	return $id;
 }
 

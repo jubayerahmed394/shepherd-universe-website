@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: Kit connected
+- Sign-ups go to Kit and get a tag for what they asked for (Weekly email, Free guide, 30-Day Reset, Quiz, waitlists). Any that fail are retried every hour for two days. The key is stored in Shepherd Universe > Settings, never in this repository.
+- The seven 30-Day Reset emails (January 11 to February 9) and the weekly emails live in `content/emails.md`. `tools/kit-emails.py` puts them into Kit as broadcasts, because Kit's free plan has no sequences.
+- The privacy policy names Kit.
+
 ## 2026-12-23: Site opened to the public
 The owner approved opening. Maintenance mode is off. The Shopify store password stays on.
 - All four homepage Reels are drafts until their rights are confirmed (Shepherd Universe > Reels). The Reels section returns when one is published.

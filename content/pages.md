@@ -853,7 +853,7 @@ If you’re in the UK or the European Economic Area, we rely on your **consent**
 ## Who processes data for us
 
 - Our web hosting provider, which stores the website and its database
-- Our email service provider, once connected, which sends our emails
+- [Kit](https://kit.com/privacy), our email service in the United States, which stores your email address and first name, what you signed up for, and whether our emails are opened and their links clicked
 - Google Analytics and Meta, only if you accept analytics cookies and only when those services are switched on
 - Checkout and affiliate partners, when you follow a link to them
 
