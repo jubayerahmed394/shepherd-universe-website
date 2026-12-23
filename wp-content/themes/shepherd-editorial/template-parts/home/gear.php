@@ -31,7 +31,7 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 					</ul>
 					<div class="bundle__buy">
 						<span class="bundle__price"><?php echo esc_html( $sue_guide['price'] ); ?></span>
-						<a class="btn" href="<?php echo esc_url( $sue_guide['live'] ? $sue_guide['url'] : $sue_guide['page'] . '#buy' ); ?>"><?php echo esc_html( $sue_guide['live'] ? __( 'Buy the bundle', 'shepherd-editorial' ) : __( 'Get the bundle', 'shepherd-editorial' ) ); ?></a>
+						<a class="btn" href="<?php echo esc_url( $sue_guide['live'] ? $sue_guide['url'] : $sue_guide['page'] . '#buy' ); ?>"><?php echo esc_html( $sue_guide['live'] ? __( 'Buy the bundle', 'shepherd-editorial' ) : __( 'Tell me when it opens', 'shepherd-editorial' ) ); ?></a>
 					</div>
 				</div>
 			</article>

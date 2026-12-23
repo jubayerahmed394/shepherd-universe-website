@@ -43,6 +43,7 @@ defined( 'ABSPATH' ) || exit;
 			<?php if ( $sue_mail ) : ?>
 				<p><a href="mailto:<?php echo esc_attr( antispambot( $sue_mail ) ); ?>"><?php echo esc_html( antispambot( $sue_mail ) ); ?></a></p>
 			<?php endif; ?>
+			<a class="fb-link" href="<?php echo esc_url( sue_facebook_url() ); ?>" target="_blank" rel="noopener me"><?php echo sue_icon( 'facebook' ); // phpcs:ignore ?><?php esc_html_e( 'Follow us on Facebook', 'shepherd-editorial' ); ?></a>
 			<?php echo sue_social_links(); // phpcs:ignore ?>
 		</div>
 		<nav class="footer__col" aria-label="<?php esc_attr_e( 'Explore', 'shepherd-editorial' ); ?>">

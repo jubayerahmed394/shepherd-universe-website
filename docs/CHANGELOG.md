@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23: Visitor check before the Facebook announcement (theme 1.1.1)
+- Facebook: the site links to https://www.facebook.com/ShepherdUniverseOfficial in the header (desktop), phone menu, footer, homepage story section, The Shepherd Club, Reset and Contact. One setting controls the theme links: Shepherd Universe > Settings > Facebook URL.
+- Homepage: a line at the top says what the site is. Buttons for the guide bundle say it isn't on sale yet.
+- Sports guides no longer carry the "No vet has reviewed this article" line. Health, nutrition and puppy guides keep it.
+- Privacy policy names the regulators in Canada and Australia. The affiliate page tells UK, Canadian and Australian readers what to do.
+- Kit test 6 reached the Hostinger inbox with SPF, DKIM and DMARC passing. The December 30 newsletter is still a draft.
+
 ## 2026-12-23: Final design and content check
 - Photo framing: every photo has a head box in the theme (`inc/focus.php`), so ears and faces stay in view at any crop. Cards and heroes now load the whole photo instead of a copy already cut around its middle. New photos: Media Library > Head position.
 - Phones: text no longer covers the dog on the wellness lead card and the quiz banner.

@@ -314,15 +314,21 @@ function sue_guide() {
 	);
 }
 
+/** Address of our Facebook page, from the platform plugin settings. */
+function sue_facebook_url() {
+	$url = function_exists( 'su_setting' ) ? su_setting( 'social_facebook' ) : '';
+	return $url ? $url : 'https://www.facebook.com/ShepherdUniverseOfficial';
+}
+
 /** Social profile links from the platform plugin settings (or Customizer). */
 function sue_social_links() {
 	$networks = array( 'facebook', 'instagram', 'youtube', 'tiktok', 'pinterest' );
 	$out      = '';
 	foreach ( $networks as $net ) {
-		$url = function_exists( 'su_setting' ) ? su_setting( 'social_' . $net ) : '';
-		if ( ! $url && 'facebook' === $net ) {
-			$url = 'https://www.facebook.com/profile.php?id=102159876095154';
+		if ( 'facebook' === $net ) {
+			continue; // The footer has its own labeled Facebook link.
 		}
+		$url = function_exists( 'su_setting' ) ? su_setting( 'social_' . $net ) : '';
 		if ( $url ) {
 			$out .= sprintf( '<a href="%s" rel="noopener me" target="_blank" aria-label="%s">%s</a>', esc_url( $url ), esc_attr( ucfirst( $net ) ), sue_icon( $net ) );
 		}

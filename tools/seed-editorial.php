@@ -216,7 +216,7 @@ foreach ( array( 'free-guide' => '10-mistakes-new-shepherd-owners-make.pdf', 're
 		$set[ $key ] = $up['baseurl'] . '/guides/' . $dst;
 	}
 }
-$set += array( 'social_facebook' => 'https://www.facebook.com/share/19zCbAqksg/', 'guide_price' => '$27' );
+$set += array( 'social_facebook' => 'https://www.facebook.com/ShepherdUniverseOfficial', 'guide_price' => '$27' );
 if ( '$14' === $set['guide_price'] ) { // The old planned price. The bundle costs $27 in the shop.
 	$set['guide_price'] = '$27';
 }

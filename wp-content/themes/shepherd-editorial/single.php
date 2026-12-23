@@ -43,7 +43,10 @@ while ( have_posts() ) :
 						printf( esc_html__( 'Medically reviewed by %s.', 'shepherd-editorial' ), esc_html( $sue_reviewer ) );
 					} else {
 						echo esc_html( $sue_sourced ? __( 'A research-backed care guide for owners, not a substitute for veterinary advice.', 'shepherd-editorial' ) : __( 'A care guide for owners, not a substitute for veterinary advice.', 'shepherd-editorial' ) );
-						echo ' ' . esc_html__( 'No vet has reviewed this article. If you’re worried about your dog, call your vet.', 'shepherd-editorial' );
+						// Sports guides aren't health advice, so they get the short note.
+						if ( ! has_category( 'sports' ) ) {
+							echo ' ' . esc_html__( 'No vet has reviewed this article. If you’re worried about your dog, call your vet.', 'shepherd-editorial' );
+						}
 					}
 					?>
 				</p>

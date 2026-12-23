@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SUE_VERSION', '1.1.0' );
+define( 'SUE_VERSION', '1.1.1' );
 define( 'SUE_DIR', get_template_directory() );
 define( 'SUE_URI', get_template_directory_uri() );
 

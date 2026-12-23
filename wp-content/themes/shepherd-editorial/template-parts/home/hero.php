@@ -34,6 +34,7 @@ $sue_guide = sue_guide();
 		<div class="hero__panel">
 			<svg class="hero__wave" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 520C150 330 330 300 520 350s360 60 480-60 150-180 200-200v510H0Z" fill="currentColor"/></svg>
 			<div class="hero__copy">
+				<p class="hero__about"><?php esc_html_e( 'The magazine for German Shepherd owners', 'shepherd-editorial' ); ?></p>
 				<p class="eyebrow"><?php echo esc_html( sue_mod( 'hero_eyebrow', __( 'Cover story', 'shepherd-editorial' ) ) ); ?> · <?php sue_kicker( $sue_cover, false ); ?></p>
 				<h1 class="hero__title" id="hero-title"><a href="<?php echo esc_url( get_permalink( $sue_cover ) ); ?>"><?php echo esc_html( get_the_title( $sue_cover ) ); ?></a></h1>
 				<p class="hero__dek"><?php echo esc_html( sue_dek( $sue_cover, 36 ) ); ?></p>
@@ -65,7 +66,7 @@ $sue_guide = sue_guide();
 				<div class="offer__body">
 					<p class="offer__tag"><?php esc_html_e( 'Guide bundle', 'shepherd-editorial' ); ?></p>
 					<h2 class="offer__title"><?php esc_html_e( 'From puppy biting to calm walks', 'shepherd-editorial' ); ?></h2>
-					<a class="link-line" href="<?php echo esc_url( $sue_guide['page'] ); ?>"><?php esc_html_e( 'See what’s inside', 'shepherd-editorial' ); ?></a>
+					<a class="link-line" href="<?php echo esc_url( $sue_guide['page'] ); ?>"><?php echo esc_html( $sue_guide['live'] ? __( 'See what’s inside', 'shepherd-editorial' ) : __( 'Coming soon: see what’s inside', 'shepherd-editorial' ) ); ?></a>
 				</div>
 				<p class="offer__price"><?php echo esc_html( $sue_guide['price'] ); ?></p>
 			</div>

@@ -33,6 +33,7 @@ defined( 'ABSPATH' ) || exit;
 			<button class="icon-btn" type="button" aria-controls="site-search" aria-expanded="false" data-search-toggle>
 				<?php echo sue_icon( 'search' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Search', 'shepherd-editorial' ); ?></span>
 			</button>
+			<a class="icon-btn masthead__fb" href="<?php echo esc_url( sue_facebook_url() ); ?>" target="_blank" rel="noopener me"><?php echo sue_icon( 'facebook' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( 'Shepherd Universe on Facebook (opens in a new tab)', 'shepherd-editorial' ); ?></span></a>
 			<a class="btn btn--line btn--sm masthead__cta" href="<?php echo esc_url( sue_url( 'free-guide' ) ); ?>"><?php esc_html_e( 'Free guide', 'shepherd-editorial' ); ?></a>
 		</div>
 	</div>
@@ -62,6 +63,7 @@ defined( 'ABSPATH' ) || exit;
 		<nav aria-label="<?php esc_attr_e( 'Sections', 'shepherd-editorial' ); ?>"><?php sue_menu( 'primary', 'drawer__menu' ); ?></nav>
 		<nav aria-label="<?php esc_attr_e( 'More', 'shepherd-editorial' ); ?>"><?php sue_menu( 'utility', 'drawer__menu drawer__menu--small' ); ?></nav>
 		<a class="btn btn--olive drawer__cta" href="<?php echo esc_url( sue_url( 'free-guide' ) ); ?>"><?php esc_html_e( 'Get the free guide', 'shepherd-editorial' ); ?></a>
+		<a class="fb-link" href="<?php echo esc_url( sue_facebook_url() ); ?>" target="_blank" rel="noopener me"><?php echo sue_icon( 'facebook' ); // phpcs:ignore ?><?php esc_html_e( 'Follow us on Facebook', 'shepherd-editorial' ); ?></a>
 	</div>
 </div>
 

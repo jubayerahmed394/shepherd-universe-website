@@ -332,7 +332,7 @@ Missed one? Carry on with the next. Nobody is counting except your dog.
 :::
 ::: lp-card
 ### 3. Share your progress
-Post your wins, and your setbacks, with other Shepherd owners on [our Facebook page](https://www.facebook.com/share/19zCbAqksg/).
+Post your wins, and your setbacks, with other Shepherd owners on [our Facebook page](https://www.facebook.com/ShepherdUniverseOfficial).
 :::
 :::
 :::
@@ -534,7 +534,7 @@ desc: Join the Shepherd Club, a friendly community for German Shepherd owners an
 {eyebrow} Community
 # The Shepherd Club
 {lp-hero__dek} Our Facebook page is where Shepherd owners swap photos, stories and advice. Come for the ridiculous sleeping positions. Stay for the company.
-[btn Follow us on Facebook](https://www.facebook.com/share/19zCbAqksg/)
+[btn Follow us on Facebook](https://www.facebook.com/ShepherdUniverseOfficial)
 :::
 ::: lp-hero__img
 ![A red and black German Shepherd with a soft expression](img:gsd-friendly)
@@ -755,7 +755,7 @@ desc: Contact the Shepherd Universe team with questions, corrections, story idea
 - **Email:** [info@shepherduniverse.com](mailto:info@shepherduniverse.com)
 - **Brands and agencies:** [book an ad](/advertise/) or [ask about a partnership](/partners/)
 - **Your dog’s story:** send photos and videos [here](/dog-of-the-week/)
-- **Facebook:** message us through [our page](https://www.facebook.com/share/19zCbAqksg/)
+- **Facebook:** message us through [our page](https://www.facebook.com/ShepherdUniverseOfficial)
 === editorial-policy
 title: Editorial Standards
 subtitle: How we research, write, correct and pay for what you read here.
@@ -807,7 +807,7 @@ Articles with affiliate links have a notice at the top. The links go through an 
 
 ## Which programs we use
 
-**As an Amazon Associate we earn from qualifying purchases.** Our Amazon links currently go to Amazon.com in the United States. We may join programs run by other retailers and networks, and we’ll update this page when we do.
+**As an Amazon Associate we earn from qualifying purchases.** Our Amazon links currently go to Amazon.com in the United States. If you’re in the UK, Canada or Australia, search for the same type of product in your own Amazon store, since price, sizes and delivery differ. We may join programs run by other retailers and networks, and we’ll update this page when we do.
 
 ## How we choose products
 
@@ -867,7 +867,7 @@ We don’t sell your personal data. These providers may process data outside you
 
 ## Your rights
 
-You can ask for a copy of your data, correct it, delete it, limit how we use it or object to it. Residents of some US states have similar rights. Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com), or use the [contact form](/contact/) and choose “Privacy or my data”. We’ll reply within one month. If you’re in the UK or EEA you can also complain to your data protection authority. In the UK that’s the Information Commissioner’s Office.
+You can ask for a copy of your data, correct it, delete it, limit how we use it or object to it. Residents of some US states have similar rights. Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com), or use the [contact form](/contact/) and choose “Privacy or my data”. We’ll reply within one month. You can also complain to the privacy regulator where you live: the Information Commissioner’s Office in the UK, your data protection authority in the EEA, the Office of the Privacy Commissioner in Canada, or the Office of the Australian Information Commissioner.
 
 ## Children
 
