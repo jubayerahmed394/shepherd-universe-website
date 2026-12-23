@@ -44,6 +44,7 @@ function sup_fields() {
 			'guide_price'      => array( 'Bundle price', 'text', 'Must match the price in your shop. For example $27' ),
 			'guide_price_note' => array( 'Price note', 'text', 'Optional. For example: Launch price until February 2' ),
 			'guide_url'        => array( 'Bundle product page', 'url', 'Paste the Gumroad product address when the bundle is ready to sell. The site checks it every hour and shows the buy button only while customers can open it. Empty = not on sale, visitors join the waitlist.' ),
+			'guide_confirmed'  => array( 'The Gumroad listing is checked and ready to sell', 'checkbox', 'Tick this only when the page counts and brand names in the PDFs are checked and all three files are in the Gumroad bundle. Until then the buy button stays off, even with a link saved.' ),
 			'guide_checkout'   => array( 'Direct checkout link', 'url', 'Optional. Empty = the buy button opens the product page.' ),
 			'store_url'        => array( 'ShepherdGear store', 'url', 'Checked every hour too. While the store is closed, visitors are sent to the gear guides.' ),
 		),
@@ -166,7 +167,7 @@ function sup_checklist() {
 		array( 'Free guide PDF is linked', (bool) su_setting( 'file_free-guide' ), $set ),
 		array( 'Reset calendar PDF is linked', (bool) su_setting( 'file_reset' ), $set ),
 		array( 'Email platform connected', su_setting( 'mail_provider' ) && su_setting( 'mail_api_key' ), $set ),
-		array( 'Guide bundle is on sale (Gumroad product link pasted)', su_guide_live(), $set ),
+		array( 'Guide bundle: ' . su_guide_status(), su_guide_live(), $set ),
 		array( 'ShepherdGear store is open to customers', su_link_live( su_setting( 'store_url', SUP_STORE ) ), $set ),
 		array( 'Amazon tracking ID added', (bool) su_setting( 'amazon_us' ), $set ),
 		array( 'Google Analytics 4 connected', (bool) su_setting( 'ga4_id' ), $set ),
@@ -188,7 +189,7 @@ function sup_revenue() {
 	$members = count( get_users( array( 'fields' => 'ID', 'meta_key' => '_su_member_until', 'meta_compare' => '>=', 'meta_value' => wp_date( 'Y-m-d' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	return array(
 		array( 'Magazine: ads and sponsored stories', (int) ( $ads['live'] ?? 0 ) . ' ads running', 'Requests arrive under Messages. Approve one, then add it under Ads.', 'edit.php?post_type=su_ad' ),
-		array( 'Academy: guides and courses', $courses . ' courses published. The guide bundle is ' . ( su_guide_live() ? 'on sale' : 'not on sale yet' ), su_guide_live() ? 'Add the next course.' : 'Gumroad account verified and payout settings saved. Next: paste the product link under Settings.', 'edit.php?post_type=su_course' ),
+		array( 'Academy: guides and courses', $courses . ' courses published. Guide bundle: ' . su_guide_status(), su_guide_live() ? 'Add the next course.' : 'Check the PDFs and the Gumroad listing, then tick “The Gumroad listing is checked” under Settings.', 'edit.php?post_type=su_course' ),
 		array( 'Affiliate links', $links[0] . ' links work, ' . $links[2] . ' clicks this month', $links[1] ? $links[1] . ' links are waiting for a partner address.' : 'Check your picks once a month.', 'edit.php?post_type=su_link' ),
 		array( 'Online store', $pay, sup_checkout_on() ? 'Watch your orders.' : 'A payment provider that accepts your account, then Settings → Store.', 'edit.php?post_type=product' ),
 		array( 'Shepherd Club', $members . ' members. ' . ( sup_club_open() ? 'On sale' : 'Waitlist open' ), sup_club_open() ? 'Publish something for members.' : 'Set a price on the two draft passes under Products, and switch checkout on.', 'users.php' ),

@@ -29,7 +29,18 @@ function su_guide_url() {
 
 /** Can the guide be bought right now? */
 function su_guide_live() {
-	return sup_guide_product_url() && su_link_live( sup_guide_product_url() );
+	return sup_guide_product_url() && su_setting( 'guide_confirmed' ) && su_link_live( sup_guide_product_url() );
+}
+
+/** Where the bundle stands, for the owner's screens. Visitors never see this. */
+function su_guide_status() {
+	if ( ! sup_guide_product_url() ) {
+		return 'no Gumroad link yet';
+	}
+	if ( ! su_setting( 'guide_confirmed' ) ) {
+		return 'publishing pending PDF verification';
+	}
+	return su_guide_live() ? 'on sale' : 'the Gumroad page is not open to customers';
 }
 
 /** Visit both addresses and remember which are open. */

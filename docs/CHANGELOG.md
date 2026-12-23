@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: Bundle staged, "publishing pending PDF verification" (plugin 1.7.3)
+- The Gumroad link is saved, but the buy button needs a second switch, "The Gumroad listing is checked and ready to sell". The owner's overview shows the status; visitors still see "Checkout opens soon".
+- `tools/check-guides.py FOLDER` checks the three PDFs: page counts, old brand names, links, vet claims, disclaimer. The 16-page bonus passes. The two paid PDFs were not available to check.
+- Backup: `db-before-bundle-stage.sql.gz`, `theme-plugins-before-bundle-stage.tgz`.
+
 ## 2026-12-23: Bundle launch prepared (plugin 1.7.2)
 - `[su_sale when="on|off"]`: the wording on the bundle page, terms and refund policy now follows the buy button. Pasting the Gumroad link in the settings changes everything together.
 - The bundle is already published on Gumroad (`shepherduniverse.gumroad.com/l/bundle`, $27). Not wired yet: the listing holds two guides, not the third bonus PDF we promise, shows no 30-day refund policy, and the two paid PDFs have not been audited.
