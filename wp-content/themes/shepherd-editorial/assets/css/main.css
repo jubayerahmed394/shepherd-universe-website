@@ -293,7 +293,7 @@ a.spot__box:hover .spot__btn,.spot__open:hover .spot__btn{background:var(--espre
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;list-style:none}
 .product-card{display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .product-card__media{position:relative;display:block}
-.product-card__media img{width:100%;aspect-ratio:1;object-fit:cover}
+.product-card__media img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .product-card__body{display:flex;flex-direction:column;flex:1;padding:1.2rem}
 .product-card__cat{font-size:.88rem;color:var(--muted);margin:0 0 .2rem}
 .product-card__title{font-size:1.3rem}.product-card__title a{display:inline-block;padding-block:.2rem;text-decoration:none;hyphens:none}
@@ -344,7 +344,7 @@ a.spot__box:hover .spot__btn,.spot__open:hover .spot__btn{background:var(--espre
 .panel--amber .eyebrow{color:var(--espresso)}
 
 /* 7 Hubs and pages */
-.breadcrumbs{display:flex;flex-wrap:wrap;gap:.55rem;font-size:.85rem;margin-bottom:1.4rem;color:inherit;opacity:.85}
+.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;font-size:.85rem;margin-bottom:1.4rem;color:inherit;opacity:.85}
 .breadcrumbs a{text-decoration:none;padding-block:.2rem}.breadcrumbs a:hover{text-decoration:underline}
 .page-hero{padding-block:clamp(2.5rem,5vw,4.5rem) clamp(1.5rem,3vw,2.5rem);}
 .page-hero__title{text-transform:uppercase;line-height:1.02;font-size:clamp(2.1rem,4.6vw,3.6rem)}
@@ -483,7 +483,7 @@ a.spot__box:hover .spot__btn,.spot__open:hover .spot__btn{background:var(--espre
 .faq summary{font-family:var(--display);font-size:1.3rem;cursor:pointer}.faq p{margin:.8rem 0 0;max-width:48rem}
 .product-box{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.5rem;background:#fff;border:2px solid var(--line);border-radius:var(--radius);font-family:var(--ui);font-size:1rem;line-height:1.55}
 .product-box__pick{font-size:.92rem;color:var(--muted)}.product-box__pick strong{color:var(--ink)}
-.product-box img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius)}
+.product-box img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .product-box h3{margin:0 0 .3rem;font-size:1.45rem}.product-box p{margin:0 0 .8rem}
 .product-box__for{font-weight:700;color:var(--rust)}
 .disclosure{font-family:var(--ui);font-size:.88rem;line-height:1.55;padding:.9rem 1.1rem;border-radius:var(--radius);background:var(--oat)}
@@ -593,7 +593,7 @@ a.spot__box:hover .spot__btn,.spot__open:hover .spot__btn{background:var(--espre
   .article__meta{flex-wrap:wrap}.share{margin-left:0;width:100%}
   .credits{columns:1}
   .prose{font-size:1.1rem}
-  .product-box{grid-template-columns:1fr}.product-box img{aspect-ratio:1}
+  .product-box{grid-template-columns:1fr}.product-box img{aspect-ratio:4/3}
   .byline__author{flex-basis:100%}
   .footer__top{grid-template-columns:1fr 1fr;gap:2.2rem 1.5rem}.footer__brand,.footer__signup{grid-column:1/-1}
   .author-box{flex-direction:column}
@@ -683,6 +683,21 @@ a.spot__box:hover .spot__btn,.spot__open:hover .spot__btn{background:var(--espre
 @media (max-width:900px){.course__layout--home,.course-card{grid-template-columns:minmax(0,1fr)}.course-card__media img{aspect-ratio:16/9}.course__layout>div{order:-1;min-width:0}}
 .course .hub-hero .btn{margin-top:1.4rem}.course .hub-hero__copy:last-child{padding-bottom:clamp(1.5rem,4vw,3rem)}
 .landing .product-grid+.lp-title,.landing .lp-cards+h3{margin-top:clamp(2rem,4vw,3rem)}.landing .lp-cards+h3{margin-bottom:.8rem}
+/* Gear: "best for" tag, buying note, picks grid */
+.best-for{align-self:flex-start;display:inline-block;margin:0 0 .5rem;padding:.22rem .7rem;border-radius:99px;background:var(--olive);color:var(--ink);font-size:.85rem;font-weight:800;line-height:1.35}
+.buy-note{margin:0 0 1.1rem;padding-top:.7rem;border-top:1px solid var(--line);font-size:.93rem;line-height:1.5;color:var(--ink)}
+.gear-note{max-width:60rem;margin:0 0 1.75rem;font-size:.95rem;line-height:1.55;color:var(--ink)}
+.product-grid--picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gear-tile{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.7rem;padding:clamp(1.5rem,3vw,2.75rem);background:var(--amber);color:var(--ink);border-radius:var(--radius);list-style:none}
+.gear-tile h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}.gear-tile p{margin:0;max-width:30rem}
+.group-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.25rem 2.5rem;align-items:center;margin-top:1.5rem;padding:1.5rem clamp(1.25rem,3vw,2rem);background:var(--oat);border-radius:var(--radius)}
+.group-row__title{font-size:1.45rem}.group-row p{margin:.4rem 0 0}.group-row ul{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;list-style:none;margin:0;padding:0}
+.group-row__item>*{display:block;height:100%;padding:.9rem 1.1rem;background:#fff;border:2px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--ink)}.group-row__item a:hover{border-color:var(--espresso)}
+.group-row__item strong{display:block;font-family:var(--display);font-weight:600;font-size:1.12rem;overflow-wrap:anywhere}.group-row__item span{font-size:.92rem;color:var(--muted)}.group-row__item a span{text-decoration:underline}
+@media (max-width:1000px){.product-grid--picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.group-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.home .buy-note{display:none}.product-grid--picks{grid-template-columns:minmax(0,1fr);gap:1.1rem}.product-grid--picks .product-card__text{display:block}.product-grid--picks .product-card__body{padding:1.1rem}.gear-tile{grid-column:auto}.group-row ul{grid-template-columns:minmax(0,1fr)}}
+
 /* Phone cover story: headline, button and the whole dog in the first screen. Keep last, so nothing above it wins. */
 @media (max-width:768px){
   .hero .hero__panel{padding:1.1rem 1.25rem 0;gap:.6rem}

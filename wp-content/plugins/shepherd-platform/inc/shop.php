@@ -29,6 +29,33 @@ add_action(
 	}
 );
 
+/** "Best for" and "Before you buy": two short texts per product, shown on cards and product pages. */
+function sup_product_notes() {
+	return array(
+		'_su_best_for' => array( 'Best for', 'A few words, for example: Dogs who pull. Shown as a tag on the product card.' ),
+		'_su_check'    => array( 'Before you buy', 'One or two sentences on what to check: size, fit, safety. Shown on the card and the product page.' ),
+	);
+}
+add_action(
+	'woocommerce_product_options_general_product_data',
+	static function () {
+		echo '<div class="options_group">';
+		woocommerce_wp_text_input( array( 'id' => '_su_best_for', 'label' => 'Best for', 'desc_tip' => true, 'description' => sup_product_notes()['_su_best_for'][1] ) );
+		woocommerce_wp_textarea_input( array( 'id' => '_su_check', 'label' => 'Before you buy', 'desc_tip' => true, 'description' => sup_product_notes()['_su_check'][1] ) );
+		echo '</div>';
+	}
+);
+add_action(
+	'woocommerce_admin_process_product_object',
+	static function ( $p ) {
+		foreach ( array_keys( sup_product_notes() ) as $key ) {
+			if ( isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce checks it.
+				$p->update_meta_data( $key, sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			}
+		}
+	}
+);
+
 /** Own physical products show a "Coming soon" sign-up instead of a cart button. */
 add_action(
 	'woocommerce_single_product_summary',

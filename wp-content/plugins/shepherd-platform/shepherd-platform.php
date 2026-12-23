@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shepherd Universe Platform
  * Description:       Newsletter and contact forms, subscriber inbox, affiliate and campaign links, breed profiles, Academy courses, Club membership, quiz, Reels, sponsored placements, guide checkout, cookie consent and owner settings for Shepherd Universe.
- * Version: 1.6.1
+ * Version: 1.7.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Shepherd Universe
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SUP_VERSION', '1.6.1' );
+define( 'SUP_VERSION', '1.7.0' );
 define( 'SUP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SUP_URL', plugin_dir_url( __FILE__ ) );
 

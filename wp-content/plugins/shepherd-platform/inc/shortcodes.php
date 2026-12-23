@@ -86,6 +86,24 @@ add_shortcode(
 	}
 );
 
+/** [su_groups]: the Facebook groups. A group without a link in Settings is named, but not linked. */
+add_shortcode(
+	'su_groups',
+	static function () {
+		$html = '';
+		$open = 0;
+		foreach ( array( 1 => 'ShepherdUniverse Meg.com', 2 => 'ShepherdUniverse' ) as $n => $name ) {
+			$name = su_setting( "fb_group_{$n}_name", $name );
+			$url  = su_setting( "fb_group_{$n}_url" );
+			$open += $url ? 1 : 0;
+			$html .= '<li class="group-row__item">' . ( $url
+				? '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener"><strong>' . esc_html( $name ) . '</strong><span>Open the group</span></a>'
+				: '<div><strong>' . esc_html( $name ) . '</strong><span>Link coming soon</span></div>' ) . '</li>';
+		}
+		return '<div class="group-row"><div><h2 class="group-row__title">Facebook groups</h2><p>' . ( 2 === $open ? 'Two more places to talk Shepherds.' : 'We’re adding our groups here. For now, you’ll find us on <a href="' . esc_url( su_setting( 'social_facebook', 'https://www.facebook.com/ShepherdUniverseOfficial' ) ) . '">our Facebook page</a>.' ) . '</p></div><ul>' . $html . '</ul></div>';
+	}
+);
+
 /** [su_media_kit]: download button once the PDF exists, and a short request form. */
 add_shortcode(
 	'su_media_kit',
@@ -124,7 +142,7 @@ function sup_bundle_box() {
 	$note  = su_setting( 'guide_price_note' );
 	$html  = '<div class="price-box" id="buy"><p class="price-box__price">' . esc_html( $price ) . '</p>' . ( $note ? '<p>' . esc_html( $note ) . '</p>' : '' );
 	if ( su_guide_live() ) {
-		return $html . '<a class="btn btn--olive" href="' . esc_url( su_guide_url() ) . '">Buy the bundle for ' . esc_html( $price ) . '</a><p class="su-form__hint">Secure checkout on our Shopify store. Your PDFs are ready right after payment, and we email them to you too.</p></div>';
+		return $html . '<a class="btn btn--olive" href="' . esc_url( su_guide_url() ) . '">Buy the bundle for ' . esc_html( $price ) . '</a><p class="su-form__hint">Secure checkout on Gumroad. Your PDFs are ready to download right after payment.</p></div>';
 	}
 	return $html . '<p><strong>Checkout opens soon.</strong> Leave your email and we’ll send you the link the day it does.</p>' . do_shortcode( '[su_newsletter lead="guide-waitlist" source="owners-guide" style="stacked" button="Tell me when it opens"]' ) . '</div>';
 }
@@ -171,7 +189,7 @@ add_shortcode(
 		$a   = shortcode_atts( array( 'link' => '', 'name' => '', 'for' => '', 'image' => 0, 'button' => 'View on Amazon' ), $atts );
 		$go  = sup_find_link( 'go', $a['link'] );
 		$pick = $go && str_contains( (string) get_post_meta( $go->ID, '_su_target', true ), '/dp/' ) ? '<p class="product-box__pick">Our shortlist pick: <strong>' . esc_html( $go->post_title ) . '</strong>. Chosen for its type and size. We haven’t tested it ourselves.</p>' : '';
-		$img = $a['image'] ? wp_get_attachment_image( (int) $a['image'], 'sue-square', false, array( 'loading' => 'lazy' ) ) : '';
+		$img = $a['image'] ? wp_get_attachment_image( (int) $a['image'], 'medium_large', false, array( 'loading' => 'lazy' ) ) : '';
 		return '<div class="product-box"' . ( $img ? '' : ' style="grid-template-columns:1fr"' ) . '>' . ( $img ? '<div>' . $img . '</div>' : '' ) . '<div><h3>' . esc_html( $a['name'] ) . '</h3>' . ( $a['for'] ? '<p class="product-box__for">Best for: ' . esc_html( $a['for'] ) . '</p>' : '' ) . '<p>' . wp_kses_post( $text ) . '</p>' . $pick . '<a class="btn btn--sm" rel="sponsored nofollow" href="' . esc_url( home_url( '/go/' . sanitize_title( $a['link'] ) . '/' ) ) . '">' . esc_html( $a['button'] ) . '</a>' . sup_shop_buttons( $a['link'] ) . '</div></div>';
 	}
 );

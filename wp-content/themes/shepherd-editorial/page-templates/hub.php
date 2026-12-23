@@ -83,5 +83,24 @@ if ( $sue_term ) :
 	</section>
 <?php endif; ?>
 <?php
+if ( 'product-reviews' === $sue_slug && 1 === $sue_paged && function_exists( 'wc_get_products' ) ) :
+	$sue_picks = array_filter( wc_get_products( array( 'status' => 'publish', 'type' => 'external', 'limit' => 24, 'orderby' => 'menu_order', 'order' => 'ASC' ) ), 'sue_is_affiliate_product' );
+	if ( $sue_picks ) :
+		?>
+	<section class="section section--paper" id="picks" aria-labelledby="picks-title">
+		<div class="container">
+			<h2 class="lp-title" id="picks-title"><?php esc_html_e( 'Our shortlist, job by job', 'shepherd-editorial' ); ?></h2>
+			<?php echo sue_gear_disclosure(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<ul class="product-grid product-grid--picks">
+				<?php foreach ( $sue_picks as $sue_prod ) : ?>
+					<?php get_template_part( 'template-parts/cards/product', null, array( 'product' => $sue_prod ) ); ?>
+				<?php endforeach; ?>
+				<?php echo sue_gear_tile(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</ul>
+		</div>
+	</section>
+		<?php
+	endif;
+endif;
 get_template_part( 'template-parts/sections/hub-cta' );
 get_footer();

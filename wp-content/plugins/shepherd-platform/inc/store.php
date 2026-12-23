@@ -10,28 +10,26 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const SUP_GUIDE_PAGE     = 'https://dooglike.myshopify.com/products/bundle';
-const SUP_GUIDE_CHECKOUT = 'https://dooglike.myshopify.com/cart/51330588606603:1';
-const SUP_STORE          = 'https://dooglike.myshopify.com';
+const SUP_STORE = 'https://dooglike.myshopify.com';
 
 /** Is this outside address open to customers, as of the last check? */
 function su_link_live( $url ) {
 	return ! empty( get_option( 'su_link_status', array() )[ $url ] );
 }
 
-/** Product page of the guide bundle, used to check whether the shop is open. */
+/** Product page of the guide bundle (Gumroad). Empty until the owner pastes it: nothing is on sale. */
 function sup_guide_product_url() {
-	return su_setting( 'guide_url', SUP_GUIDE_PAGE );
+	return su_setting( 'guide_url' );
 }
 
-/** Where the buy button goes. A different product page without its own checkout link sells from that page. */
+/** Where the buy button goes: the direct checkout link, or the product page. */
 function su_guide_url() {
-	return su_setting( 'guide_checkout', SUP_GUIDE_PAGE === sup_guide_product_url() ? SUP_GUIDE_CHECKOUT : sup_guide_product_url() );
+	return su_setting( 'guide_checkout' ) ?: sup_guide_product_url();
 }
 
 /** Can the guide be bought right now? */
 function su_guide_live() {
-	return su_link_live( sup_guide_product_url() );
+	return sup_guide_product_url() && su_link_live( sup_guide_product_url() );
 }
 
 /** Visit both addresses and remember which are open. */

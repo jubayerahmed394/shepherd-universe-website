@@ -58,7 +58,7 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 					<?php get_template_part( 'template-parts/cards/product', null, array( 'product' => $sue_prod ) ); ?>
 				<?php endforeach; ?>
 			</ul>
-			<p class="note"><?php esc_html_e( 'We may earn a commission when you buy through these links, at no extra cost to you. It never changes what we recommend.', 'shepherd-editorial' ); ?> <a href="<?php echo esc_url( sue_url( 'affiliate-disclosure' ) ); ?>"><?php esc_html_e( 'How we choose', 'shepherd-editorial' ); ?></a></p>
+			<p class="note"><?php esc_html_e( 'As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. It never changes what we recommend.', 'shepherd-editorial' ); ?> <a href="<?php echo esc_url( sue_url( 'affiliate-disclosure' ) ); ?>"><?php esc_html_e( 'How we choose', 'shepherd-editorial' ); ?></a></p>
 		<?php endif; ?>
 	</div>
 </section>

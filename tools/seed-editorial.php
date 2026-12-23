@@ -41,7 +41,7 @@ $GLOBALS['wp_rewrite']->set_tag_base( '' );
 wp_update_user( array( 'ID' => $user->ID, 'nickname' => 'Editorial Team', 'display_name' => 'Shepherd Universe Editorial Team', 'user_nicename' => 'editorial-team' ) );
 
 /* ---------- Media ---------- */
-$credits = json_decode( (string) file_get_contents( $root . '/tools/sample-media/licensed/credits.json' ), true ) ?: array();
+$credits = array_merge( json_decode( (string) file_get_contents( $root . '/tools/sample-media/licensed/credits.json' ), true ) ?: array(), json_decode( (string) file_get_contents( $root . '/content/products/scenes/credits.json' ), true ) ?: array() );
 $media   = array();
 /** Import a file once and remember it by name. */
 $import = static function ( $file, $alt = '', $title = '' ) use ( &$media, $credits ) {
@@ -76,6 +76,13 @@ foreach ( glob( $root . '/content/products/*.jpg' ) as $f ) {
 	$n = pathinfo( $f, PATHINFO_FILENAME );
 	$import( $f, 'Illustration of a ' . str_replace( '-', ' ', $n ) );
 }
+foreach ( glob( $root . '/content/products/scenes/gear-*.jpg' ) as $f ) {
+	$n = pathinfo( $f, PATHINFO_FILENAME );
+	$import( $f, ( $credits[ $n ]['alt'] ?? '' ) . ', with a drawing of a ' . str_replace( '-', ' ', substr( $n, 5 ) ) );
+}
+$import( $root . '/content/products/scenes/guide-bundle.jpg', 'Covers of Land Shark to Best Friend and Calm on the Leash' );
+$import( $root . '/content/products/scenes/guide-free-guide.jpg', 'Cover of the free guide, 10 Mistakes New Shepherd Owners Make' );
+$import( $root . '/content/products/scenes/guide-reset.jpg', 'The 30-Day Shepherd Reset calendar page' );
 $import( $root . '/content/pdf/cover-free-guide.jpg', 'Cover of the free guide, 10 Mistakes New Shepherd Owners Make' );
 $import( $root . '/content/pdf/cover-reset.jpg', 'Printable 30-day calendar for the Shepherd Reset' );
 $import( $root . '/content/pdf/cover-bundle.jpg', 'Covers of the guides in The German Shepherd Bundle' );
@@ -83,7 +90,7 @@ $import( $root . '/content/pdf/cover-bundle.jpg', 'Covers of the guides in The G
 /** Replace {{home}} and {{img:name:id|url}} tokens. */
 $fill = static function ( $html ) use ( &$media, $photo ) {
 	$html = str_replace( '{{home}}', untrailingslashit( home_url() ), $html );
-	$html = preg_replace_callback( '/\[su_product link="([a-z-]+)"/', static fn( $m ) => $m[0] . ( isset( $media[ $m[1] ] ) ? ' image="' . $media[ $m[1] ] . '"' : '' ), $html );
+	$html = preg_replace_callback( '/\[su_product link="([a-z-]+)"/', static fn( $m ) => $m[0] . ( isset( $media[ 'gear-' . $m[1] ] ) ? ' image="' . $media[ 'gear-' . $m[1] ] . '"' : '' ), $html );
 	return preg_replace_callback(
 		'/\{\{img:([a-z0-9-]+):(id|url)\}\}/',
 		static function ( $m ) use ( &$media, $photo ) {
@@ -368,6 +375,48 @@ foreach ( array( 'free-guide-10-mistakes' => 'cover-free-guide', 'reset-calendar
 	$old = get_posts( array( 'post_type' => 'product', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
 	if ( $old && preg_match( '/^cover-/', (string) get_post_meta( get_post_thumbnail_id( $old[0] ), '_su_seed_file', true ) ) ) {
 		set_post_thumbnail( $old[0], $media[ $img ] );
+	}
+}
+
+/* 4:3 pictures, "best for" tags and buying notes. Pictures and texts the owner has changed are left alone. */
+$notes = array(
+	'undercoat-rake'               => array( 'gear-undercoat-rake', 'Heavy shedders', 'Look for rounded teeth, and use light strokes. Skip sore or broken skin.' ),
+	'slicker-brush'                => array( 'gear-slicker-brush', 'Tangles and finishing', 'Choose fine, flexible pins. Press them on your own arm first: they shouldn’t scratch.' ),
+	'deshedding-tool'              => array( 'gear-deshedding-tool', 'Big seasonal sheds', 'Match the tool to your dog’s size and coat length. Go gently: too much can thin the coat.' ),
+	'tough-rubber-toy'             => array( 'gear-tough-rubber-toy', 'Strong chewers', 'Size up, so it can’t slip behind the back teeth. Throw it out once pieces come off.' ),
+	'tug-toy'                      => array( 'gear-tug-toy', 'Playing together', 'Pick one long enough to keep teeth away from your hands. Put it away between games.' ),
+	'flirt-pole'                   => array( 'gear-flirt-pole', 'High energy, small yards', 'Check the cord and lure before every game. Wait until puppies have finished growing.' ),
+	'snuffle-mat'                  => array( 'gear-snuffle-mat', 'Rainy days and seniors', 'Tug the fabric strips first: they shouldn’t pull out. Check for tears after each use, and don’t leave a chewer alone with it.' ),
+	'long-line'                    => array( 'gear-long-line', 'Recall practice', 'Check the grip. A line that runs through your hand can burn it, so look for a padded handle, wear gloves and never wrap it around your hand.' ),
+	'front-clip-harness'           => array( 'gear-front-clip-harness', 'Dogs who pull', 'Check that the listing shows a leash ring on the chest, not only on the back. Measure the widest part of the chest.' ),
+	'slow-feeder'                  => array( 'gear-slow-feeder', 'Fast eaters', 'Look for a base that doesn’t slide, and ridges wide enough for a long muzzle.' ),
+	'german-shepherd-owners-guide' => array( 'guide-bundle', 'Biting puppies and leash trouble', '' ),
+	'free-guide-10-mistakes'       => array( 'guide-free-guide', 'New owners', '' ),
+	'reset-calendar'               => array( 'guide-reset', 'Building a routine', '' ),
+);
+foreach ( $notes as $slug => $n ) {
+	$old = get_posts( array( 'post_type' => 'product', 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids' ) )[0] ?? 0;
+	if ( ! $old ) {
+		continue;
+	}
+	if ( ! get_post_thumbnail_id( $old ) || get_post_meta( get_post_thumbnail_id( $old ), '_su_seed_file', true ) ) {
+		set_post_thumbnail( $old, $media[ $n[0] ] );
+	}
+	foreach ( array( '_su_best_for' => $n[1], '_su_check' => $n[2] ) as $key => $text ) {
+		if ( ! metadata_exists( 'post', $old, $key ) ) {
+			update_post_meta( $old, $key, $text );
+		}
+	}
+	wc_delete_product_transients( $old );
+}
+/* Header photos of the shop and its sections: only where none is set. */
+$shop_page = wc_get_page_id( 'shop' );
+if ( $shop_page > 0 && ! has_post_thumbnail( $shop_page ) ) {
+	set_post_thumbnail( $shop_page, $photo( 'gsd-ball' ) );
+}
+foreach ( array( 'Grooming' => 'gsd-resting', 'Toys & enrichment' => 'gsd-lawn', 'Training & walks' => 'gsd-stick-walk', 'Feeding' => 'lab-lick', 'Digital guides' => 'gsd-puppy-deck' ) as $name => $ph ) {
+	if ( ! get_term_meta( $pcat[ $name ], 'thumbnail_id', true ) ) {
+		update_term_meta( $pcat[ $name ], 'thumbnail_id', $photo( $ph ) );
 	}
 }
 

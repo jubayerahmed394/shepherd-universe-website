@@ -581,7 +581,7 @@ Not sure yet? Start with [the free guide](/free-guide/) and see whether you like
 ::: faq
 <details><summary>What format is it?</summary><p>Three PDF files. Read them on any phone, tablet or computer, or print the pages you need.</p></details>
 <details><summary>How do I get my files?</summary><p>You can download them right after checkout, and you get the links by email too. Nothing is shipped.</p></details>
-<details><summary>How does payment work?</summary><p>Checkout runs on our Shopify store. We never see or store your card details on this website.</p></details>
+<details><summary>How does payment work?</summary><p>The bundle isn’t on sale yet. When it is, checkout will run on Gumroad, which also handles any sales tax. We never see or store your card details.</p></details>
 <details><summary>Is it veterinary advice?</summary><p>No. It’s general, educational information. If your dog has bitten someone, or you’re worried about their health or safety, talk to your vet or a qualified behavior professional.</p></details>
 :::
 :::
@@ -692,6 +692,7 @@ Guardian, Velcro Dog, Athlete or Clown? Find out, then argue about it.
 [Take the quiz](/quiz/)
 :::
 :::
+[su_groups]
 :::
 :::
 ::: section section--paper
@@ -1024,7 +1025,7 @@ This policy explains how Shepherd Universe (“we”) handles personal data on s
 | Visit the site | Technical data in server logs, such as IP address and browser type | Security and keeping the site running |
 | Accept analytics cookies | Pages viewed, approximate location, device type | To understand what readers find useful |
 
-We don’t collect card details. When you buy a digital product, the checkout provider, Shopify for our guide bundle, handles payment under its own privacy policy.
+We don’t collect card details. When you buy a digital product, the checkout provider handles payment under its own privacy policy. For our guides, that will be Gumroad once they go on sale.
 
 ## Our legal reasons
 
@@ -1092,7 +1093,7 @@ You can also delete cookies in your browser settings.
 
 ## Other websites
 
-When you follow a link to a shop, Facebook or our Shopify checkout, that site may set its own cookies under its own policy.
+When you follow a link to a shop, Facebook or a checkout page, that site may set its own cookies under its own policy.
 
 See also our [privacy policy](/privacy-policy/).
 === terms
@@ -1121,7 +1122,7 @@ Please follow our [community guidelines](/community-guidelines/). We may remove 
 
 ## Digital products
 
-Digital guides are sold through a checkout provider, currently Shopify, whose terms apply to payment and delivery. A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Our [refund policy](/refund-policy/) explains how. Nothing here limits the consumer rights you have by law.
+Our paid digital guides aren’t on sale yet. When they are, Gumroad will handle the sale, payment and delivery, and its terms will apply to those. A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Our [refund policy](/refund-policy/) explains how. Nothing here limits the consumer rights you have by law.
 
 ## Courses and Club membership
 
@@ -1188,7 +1189,7 @@ When you follow one of our links and buy from Amazon or another shop, that shop 
 
 ## How refunds are paid
 
-Refunds go back to the payment method you used, through the same checkout provider. How long it takes to show up depends on your bank or card company.
+Refunds go back to the payment method you used, through the same checkout provider. For our digital guides, that will be Gumroad. How long it takes to show up depends on your bank or card company.
 
 ## Your rights by law
 

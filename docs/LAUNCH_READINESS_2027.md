@@ -56,14 +56,16 @@ Not verified: a real payment, Google Lighthouse (the host refuses it from the te
 
 ## Open
 
-1. Payment provider. Checked on the providers' own pages, December 23, 2026. No account exists, so nothing is confirmed.
-   - Dodo Payments: no new merchants from Bangladesh since March 23, 2026. https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories
-   - Lemon Squeezy (chosen by the owner on our advice, which was wrong): closed to new sign-ups, shuts down March 31, 2027. Its help pages still list Bangladesh. https://www.lemonsqueezy.com/
-   - Gumroad (proposed, waiting for the owner): bank payouts to Bangladesh in BDT, $100 minimum balance, 10% + $0.50 plus card processing 2.9% + $0.30. eBooks, courses and memberships. Acts as merchant of record. No Payoneer. https://gumroad.com/help/article/13-getting-paid
-   - Polar (backup): lists Bangladesh; eBooks need closer review. https://polar.sh/docs/merchant-of-record/acceptable-use
-   - To connect Gumroad: Settings > Bundle product page. The buy button appears after the next hourly check. Then replace "Shopify" on the bundle, privacy, cookie and terms pages. Club memberships sold there would need a link to the site's member accounts (not built).
+1. Gumroad, the planned checkout for digital guides and bundles.
+   - Done: the owner confirmed on December 23, 2026 that the account is verified.
+   - Waiting for the owner: confirm the Bangladesh payout settings, and send the product URL. No live sales before both.
+   - Terms, from Gumroad's own pages (December 23, 2026): bank payouts to Bangladesh in BDT, $100 minimum balance, 10% + $0.50 plus card processing 2.9% + $0.30. eBooks, courses and memberships. Acts as merchant of record. No Payoneer. https://gumroad.com/help/article/13-getting-paid
+   - To open sales: paste the URL under Settings > Bundle product page. The buy button appears after the next hourly check. Then change "isn't on sale yet" on the bundle and terms pages. Club memberships sold there would need a link to the site's member accounts (not built).
+   - Ruled out: Dodo Payments (no new merchants from Bangladesh since March 23, 2026) and Lemon Squeezy (closed to new sign-ups, shuts down March 31, 2027).
+   - Shopify and the ShepherdGear store are separate and unchanged, behind the store password.
 2. GA4 Measurement ID.
 3. Kit plan before January 6, 2027.
+4. Addresses of the two Facebook groups, for Settings > Facebook group 1 and 2.
 
 ## Restore
 

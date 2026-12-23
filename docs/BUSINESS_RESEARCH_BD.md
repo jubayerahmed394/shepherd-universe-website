@@ -17,7 +17,8 @@ Confidence key: **High** = consistent across sources, including official pages �
 | **Paddle** (merchant of record) | Bangladesh is not on Paddle's unsupported list, but Paddle reviews applicants and focuses on software/SaaS. **PDF guides may not be accepted**: check its acceptable-use list. Monthly payouts, $100 minimum. | Low–Medium | ⚠️ Possible for the digital products only, if Paddle accepts the product type |
 | **Lemon Squeezy** | Closed to new sellers (Nov 2026) and stops processing payments in Mar 2027. | Medium | ❌ |
 | **Polar** | Reported as accepting Bangladesh; not verified. | Low | Check |
-| **Gumroad / Payhip** | Payouts depend on PayPal or Stripe (Payhip), or on limited bank-payout countries (Gumroad). Bangladesh payouts are unclear. | Low | ⚠️ Only if a payout route is confirmed |
+| **Gumroad** (planned checkout for digital guides) | Bank payouts to Bangladesh in BDT, $100 minimum. Merchant of record. Account verified, per the owner (December 23, 2026). [Gumroad: getting paid](https://gumroad.com/help/article/13-getting-paid) | High | ✅ Planned. The owner still has to confirm the payout settings |
+| **Payhip** | Payouts depend on PayPal or Stripe. | Low | ❌ |
 
 **Recommendation (subject to your verification):**
 1. Keep WooCommerce checkout **disabled** (current state).

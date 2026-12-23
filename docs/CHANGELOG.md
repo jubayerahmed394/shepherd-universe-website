@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23: Gear and shop upgrade, Facebook groups, Gumroad notes, Auto-QA (theme 1.5.0, plugin 1.7.0)
+- Gear and shop: 4:3 pictures (licensed dog photo plus a drawing of the product, `content/products/scenes.js`), a "Best for" tag and a "Before you buy" note on every gear pick. Both texts can be edited on the product screen. /gear/ (Gear Guides) now lists the ten picks under the articles. Shop and shop sections have a photo header and the Amazon disclosure at the top.
+- The Shepherd Club: the Facebook page stays the main button. A second row names the two groups; paste their addresses under Settings to switch the links on.
+- Gumroad is the planned checkout for guides. The bundle no longer falls back to the Shopify product page: with no address under Settings > Bundle product page, nothing is on sale. Bundle, privacy, cookie, terms and refund pages updated.
+- `docs/ARTICLE_AUTO_QA.md` and `tools/article-qa.js`: checks to run before any article, gear review or magazine issue is finished.
+- Our own test visits before this date were counted as affiliate clicks. They no longer are.
+- Backup: `db-before-gear-upgrade.sql.gz`, `theme-plugins-before-gear-upgrade.tgz`, `wp-content-before-gear-upgrade.tgz`.
+
 ## 2026-12-23: Phone cover story, media kit PDF, refund terms (theme 1.4.1, plugin 1.6.1)
 - Phone cover story (768 px and narrower): button and whole dog fit in the first screen. The hero now ends at about 624 px instead of 909 px on a 412 px phone. Cause: `.hero .hero__art` and `.hero__copy` in `main.css` had no height limit on phones. The new rules are the last hero block in that file.
 - Media kit PDF: `content/pdf/media-kit.pdf`, download on /advertise/#media-kit. Verified facts only.
