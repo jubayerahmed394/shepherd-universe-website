@@ -41,7 +41,7 @@ $GLOBALS['wp_rewrite']->set_tag_base( '' );
 wp_update_user( array( 'ID' => $user->ID, 'nickname' => 'Editorial Team', 'display_name' => 'Shepherd Universe Editorial Team', 'user_nicename' => 'editorial-team' ) );
 
 /* ---------- Media ---------- */
-$credits = array_merge( json_decode( (string) file_get_contents( $root . '/tools/sample-media/licensed/credits.json' ), true ) ?: array(), json_decode( (string) file_get_contents( $root . '/content/products/scenes/credits.json' ), true ) ?: array() );
+$credits = json_decode( (string) file_get_contents( $root . '/tools/sample-media/licensed/credits.json' ), true ) ?: array();
 $media   = array();
 /** Import a file once and remember it by name. */
 $import = static function ( $file, $alt = '', $title = '' ) use ( &$media, $credits ) {
@@ -78,7 +78,7 @@ foreach ( glob( $root . '/content/products/*.jpg' ) as $f ) {
 }
 foreach ( glob( $root . '/content/products/scenes/gear-*.jpg' ) as $f ) {
 	$n = pathinfo( $f, PATHINFO_FILENAME );
-	$import( $f, ( $credits[ $n ]['alt'] ?? '' ) . ', with a drawing of a ' . str_replace( '-', ' ', substr( $n, 5 ) ) );
+	$import( $f, 'Illustration of a ' . str_replace( '-', ' ', substr( $n, 5 ) ) );
 }
 $import( $root . '/content/products/scenes/guide-bundle.jpg', 'Covers of Land Shark to Best Friend and Calm on the Leash' );
 $import( $root . '/content/products/scenes/guide-free-guide.jpg', 'Cover of the free guide, 10 Mistakes New Shepherd Owners Make' );
@@ -414,8 +414,9 @@ $shop_page = wc_get_page_id( 'shop' );
 if ( $shop_page > 0 && ! has_post_thumbnail( $shop_page ) ) {
 	set_post_thumbnail( $shop_page, $photo( 'gsd-ball' ) );
 }
-foreach ( array( 'Grooming' => 'gsd-resting', 'Toys & enrichment' => 'gsd-lawn', 'Training & walks' => 'gsd-stick-walk', 'Feeding' => 'lab-lick', 'Digital guides' => 'gsd-puppy-deck' ) as $name => $ph ) {
-	if ( ! get_term_meta( $pcat[ $name ], 'thumbnail_id', true ) ) {
+foreach ( array( 'Grooming' => 'gsd-resting', 'Toys & enrichment' => 'gsd-lawn', 'Training & walks' => 'gsd-stick-walk', 'Feeding' => 'gsd-indoors', 'Digital guides' => 'gsd-puppy-deck' ) as $name => $ph ) {
+	$old = (int) get_term_meta( $pcat[ $name ], 'thumbnail_id', true );
+	if ( ! $old || str_starts_with( (string) get_post_meta( $old, '_su_seed_file', true ), 'lab-lick:' ) ) {
 		update_term_meta( $pcat[ $name ], 'thumbnail_id', $photo( $ph ) );
 	}
 }

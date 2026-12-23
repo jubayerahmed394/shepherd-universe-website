@@ -32,7 +32,7 @@ The script can't judge these:
 - [ ] No clipped heads or ears, on phone or desktop. New photo: add its head position to `inc/focus.php`.
 - [ ] The photo fits the story, and isn't used twice on the same page.
 - [ ] Alt text says what is in the picture. Empty alt only for decoration.
-- [ ] Photo license and credit are in `tools/sample-media/licensed/credits.json`. No Amazon photos. Reader photos only with permission.
+- [ ] Photo license and credit are in `tools/sample-media/licensed/credits.json`. No Amazon photos unless they come through Amazon's Creators API (see `docs/LAUNCH_READINESS_2027.md`). Gear pictures: `content/products/studio.js`. Dog photos on gear and shop pages show German Shepherds. Reader photos only with permission.
 
 ## 4. Read the text
 - [ ] Natural American English for US Shepherd owners. Short, clear, no filler.

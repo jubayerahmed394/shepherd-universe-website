@@ -90,13 +90,13 @@ if ( 'product-reviews' === $sue_slug && 1 === $sue_paged && function_exists( 'wc
 	<section class="section section--paper" id="picks" aria-labelledby="picks-title">
 		<div class="container">
 			<h2 class="lp-title" id="picks-title"><?php esc_html_e( 'Our shortlist, job by job', 'shepherd-editorial' ); ?></h2>
-			<?php echo sue_gear_disclosure(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<?php echo sue_gear_disclosure( __( 'We choose by type and size, and haven’t tested these ourselves yet.', 'shepherd-editorial' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<ul class="product-grid product-grid--picks">
 				<?php foreach ( $sue_picks as $sue_prod ) : ?>
 					<?php get_template_part( 'template-parts/cards/product', null, array( 'product' => $sue_prod ) ); ?>
 				<?php endforeach; ?>
-				<?php echo sue_gear_tile(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</ul>
+			<?php echo sue_gear_band( true ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</div>
 	</section>
 		<?php

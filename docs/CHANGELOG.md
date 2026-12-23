@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23: Shop polish (theme 1.5.1)
+- The ten gear picks have new studio-style pictures, drawn by us (`content/products/studio.js`), in place of dog photos with a corner badge. Amazon's own images need Creators API access, see `docs/LAUNCH_READINESS_2027.md`.
+- "Not sure which one you need?" is a full-width band under the product grid. A single card left in the last row now fills the row.
+- Shorter Amazon disclosure on shop, gear and product pages. Feeding section header shows a German Shepherd.
+- Backup: `db-before-shop-polish.sql.gz`, `theme-plugins-before-shop-polish.tgz`.
+
 ## 2026-12-23: Gear and shop upgrade, Facebook groups, Gumroad notes, Auto-QA (theme 1.5.0, plugin 1.7.0)
 - Gear and shop: 4:3 pictures (licensed dog photo plus a drawing of the product, `content/products/scenes.js`), a "Best for" tag and a "Before you buy" note on every gear pick. Both texts can be edited on the product screen. /gear/ (Gear Guides) now lists the ten picks under the articles. Shop and shop sections have a photo header and the Amazon disclosure at the top.
 - The Shepherd Club: the Facebook page stays the main button. A second row names the two groups; paste their addresses under Settings to switch the links on.

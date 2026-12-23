@@ -58,25 +58,30 @@ add_filter( 'woocommerce_show_page_title', '__return_false' );
 remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
 remove_action( 'woocommerce_archive_description', 'woocommerce_product_archive_description', 10 );
 
-/** What readers should know before they click: how we earn, and that we haven't tested the picks. */
-function sue_gear_disclosure() {
-	return '<p class="gear-note"><strong>' . esc_html__( 'As an Amazon Associate we earn from qualifying purchases.', 'shepherd-editorial' ) . '</strong> ' . esc_html__( 'You pay the same. We pick by type and size, and haven’t tested these products ourselves. The drawings show the kind of product, not the exact one, and the dog photos are only illustrations.', 'shepherd-editorial' ) . ' <a href="' . esc_url( sue_url( 'affiliate-disclosure' ) ) . '">' . esc_html__( 'How our links work', 'shepherd-editorial' ) . '</a></p>';
+/** Amazon disclosure above product lists. Pass a sentence to add something about the picks themselves. */
+function sue_gear_disclosure( $extra = '' ) {
+	return '<p class="gear-note">' . esc_html( sue_amazon_line() ) . ( $extra ? ' ' . esc_html( $extra ) : '' ) . ' <a href="' . esc_url( sue_url( 'affiliate-disclosure' ) ) . '">' . esc_html__( 'How our links work', 'shepherd-editorial' ) . '</a></p>';
+}
+function sue_amazon_line() {
+	return __( 'As an Amazon Associate, we earn from qualifying purchases. Prices and availability may change on Amazon; product visuals are for reference.', 'shepherd-editorial' );
 }
 
 /** Whole 4:3 pictures in shop lists. */
 add_filter( 'single_product_archive_thumbnail_size', static fn() => 'medium_large' );
 add_filter( 'woocommerce_gallery_image_size', static fn() => 'large' );
 
-/** Fills the end of the shop list with a way into the gear guides. */
-add_filter(
-	'woocommerce_product_loop_end',
-	static function ( $html ) {
-		return is_shop() && ! is_search() && ! is_paged() ? sue_gear_tile( 'gear-tile--shop' ) . $html : $html;
-	}
+/** Full-width band under the product list, with a way into the gear guides (or, on the guides page, into the shop). */
+add_action(
+	'woocommerce_after_shop_loop',
+	static function () {
+		if ( is_shop() && ! is_search() && ! is_paged() ) {
+			echo sue_gear_band(); // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	},
+	20
 );
-function sue_gear_tile( $class = '' ) {
-	$shop = false === strpos( $class, 'shop' );
-	return '<li class="gear-tile ' . esc_attr( $class ) . '"><h3>' . esc_html( $shop ? __( 'See everything in one place', 'shepherd-editorial' ) : __( 'Not sure which one you need?', 'shepherd-editorial' ) ) . '</h3><p>' . esc_html( $shop ? __( 'Browse all our picks by type, with our free guides and printables.', 'shepherd-editorial' ) : __( 'Our gear guides compare the options side by side, and say when you can skip them.', 'shepherd-editorial' ) ) . '</p><a class="btn" href="' . esc_url( $shop ? wc_get_page_permalink( 'shop' ) : sue_url( 'product-reviews' ) ) . '">' . esc_html( $shop ? __( 'Open the shop', 'shepherd-editorial' ) : __( 'Read the gear guides', 'shepherd-editorial' ) ) . '</a></li>';
+function sue_gear_band( $shop = false ) {
+	return '<section class="gear-band"><div><h2>' . esc_html( $shop ? __( 'See everything in one place', 'shepherd-editorial' ) : __( 'Not sure which one you need?', 'shepherd-editorial' ) ) . '</h2><p>' . esc_html( $shop ? __( 'Browse all our picks by type, with our free guides and printables.', 'shepherd-editorial' ) : __( 'Our gear guides compare the options side by side, and say when you can skip them.', 'shepherd-editorial' ) ) . '</p></div><a class="btn btn--espresso" href="' . esc_url( $shop ? wc_get_page_permalink( 'shop' ) : sue_url( 'product-reviews' ) ) . '">' . esc_html( $shop ? __( 'Open the shop', 'shepherd-editorial' ) : __( 'Read the gear guides', 'shepherd-editorial' ) ) . '</a></section>';
 }
 
 add_filter(
@@ -202,7 +207,7 @@ add_action(
 	static function () {
 		global $product;
 		if ( sue_is_affiliate_product( $product ) ) {
-			echo '<p class="note">' . esc_html__( 'As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. The drawing shows the kind of product, not the exact one, and the dog photo is only an illustration.', 'shepherd-editorial' ) . ' <a href="' . esc_url( sue_url( 'affiliate-disclosure' ) ) . '">' . esc_html__( 'Read our disclosure', 'shepherd-editorial' ) . '</a></p>';
+			echo '<p class="note">' . esc_html( sue_amazon_line() ) . ' <a href="' . esc_url( sue_url( 'affiliate-disclosure' ) ) . '">' . esc_html__( 'Read our disclosure', 'shepherd-editorial' ) . '</a></p>';
 		}
 	},
 	35

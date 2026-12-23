@@ -66,6 +66,7 @@ Not verified: a real payment, Google Lighthouse (the host refuses it from the te
 2. GA4 Measurement ID.
 3. Kit plan before January 6, 2027.
 4. Addresses of the two Facebook groups, for Settings > Facebook group 1 and 2.
+5. Amazon product photos. Only Amazon's Creators API may supply them (it replaced PA-API). It needs 10 qualifying sales in the last 30 days, and the images may be linked for up to 24 hours but not stored. https://affiliate-program.amazon.com/creatorsapi/docs/ Until then the shop uses our own drawings. Not built yet.
 
 ## Restore
 

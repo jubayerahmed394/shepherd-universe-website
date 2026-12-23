@@ -49,8 +49,11 @@
 .woocommerce ul.products li.product .best-for{margin:1.1rem 1.1rem 0}
 .woocommerce ul.products li.product .best-for+.woocommerce-loop-product__title{padding-top:.5rem}
 .woocommerce ul.products li.product .buy-note{margin:.8rem 1.1rem 0}
-.woocommerce ul.products .gear-tile{margin:0}
-@media (min-width:481px) and (max-width:1000px){.woocommerce ul.products .gear-tile--shop{grid-column:auto}}
+/* One card left over in the last row: picture left, text right, across the whole row. */
+@media (min-width:1001px){.woocommerce ul.products>li.product:last-child:nth-child(3n+1){--pic:calc((100% - 2.5rem)/3)}}
+@media (min-width:600px) and (max-width:1000px){.woocommerce ul.products>li.product:last-child:nth-child(odd){--pic:50%}}
+@media (min-width:1001px){.woocommerce ul.products>li.product:last-child:nth-child(3n+1){grid-column:1/-1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc((min(100vw,82rem) - 6rem)/4)}.woocommerce ul.products>li.product:last-child:nth-child(3n+1) a.woocommerce-loop-product__link{display:block;min-height:100%;padding:.6rem 1.1rem 5.2rem calc(var(--pic) + .8rem);box-sizing:border-box;min-height:var(--h,0)}.woocommerce ul.products>li.product:last-child:nth-child(3n+1) a.woocommerce-loop-product__link img{position:absolute;left:0;top:0;width:var(--pic);height:100%;aspect-ratio:auto;object-fit:cover}.woocommerce ul.products>li.product:last-child:nth-child(3n+1) a.button{position:absolute;left:calc(var(--pic) + 1.9rem);bottom:1.4rem;margin:0;min-width:13rem}}
+@media (min-width:600px) and (max-width:1000px){.woocommerce ul.products>li.product:last-child:nth-child(odd){grid-column:1/-1;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc((min(100vw,82rem) - 6rem)/4)}.woocommerce ul.products>li.product:last-child:nth-child(odd) a.woocommerce-loop-product__link{display:block;min-height:100%;padding:.6rem 1.1rem 5.2rem calc(var(--pic) + .8rem);box-sizing:border-box;min-height:var(--h,0)}.woocommerce ul.products>li.product:last-child:nth-child(odd) a.woocommerce-loop-product__link img{position:absolute;left:0;top:0;width:var(--pic);height:100%;aspect-ratio:auto;object-fit:cover}.woocommerce ul.products>li.product:last-child:nth-child(odd) a.button{position:absolute;left:calc(var(--pic) + 1.9rem);bottom:1.4rem;margin:0;min-width:13rem}}
 .woocommerce div.product .best-for{justify-self:start}
 .woocommerce div.product div.images img{border-radius:var(--radius)}
 .buy-box{margin:1.25rem 0;padding:1rem 1.2rem;background:var(--oat);border-left:4px solid var(--rust);border-radius:.4rem}.buy-box p{margin:.25rem 0 0}
