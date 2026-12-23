@@ -1,60 +1,60 @@
-# Shepherd Universe: launch-readiness report
+# Launch readiness report
 
-Checked 22 December 2026 on shepherduniverse.com, behind maintenance mode. The public sees only “Coming Soon”.
+December 23, 2026. Theme 1.4.0, plugin 1.6.0. The site has been public since December 23, 2026.
 
-## Verdict
-The website is built, installed and tested. It can open as a free magazine with email sign-ups. It can't earn money yet: the Owner's Guide isn't on sale and the affiliate links carry no tracking ID.
+## Audit: what was there, what was done
 
-## What is live behind maintenance mode
-| Part | Content |
-|---|---|
-| Articles | 20, in Stories, Breeds, German Shepherd, Training, Wellness, Nutrition, Lifestyle and Product Reviews |
-| Breed profiles | 10 |
-| Pages | Homepage, 8 topic hubs, Shop, Academy, Digital Products, Club, Partnerships, About, Contact, policies |
-| Campaign pages | Free guide, 30-Day Reset, quiz, Dog of the Week, brush and toy guides, Owner's Guide waitlist |
-| Shop | 10 gear picks (affiliate), 2 free downloads and the $27 bundle, which is sold on Shopify. Cart and checkout here are closed. Hidden from the menu until launch |
-| Downloads | “10 Mistakes” PDF (14 pages) and Reset calendar PDF (2 pages) |
-| Facebook links | 9 short links, `/fb/d02/` to `/fb/d29/`, with click counts |
-
-## Test results
-| Test | Result |
-|---|---|
-| Links | 230 pages and 10 shop links checked on the live site, 0 broken |
-| Speed (Lighthouse) | 100 on phone and desktop for the home page, 100 on phone for an article (22 December, new design). SEO shows 61 only because maintenance mode blocks search engines |
-| Accessibility | 100 in Lighthouse on those pages. A separate check of 20 page types is clean after one contrast fix |
-| Layout | 11 screen widths from 320 to 1920 px, no sideways scrolling |
-| Forms | Live: story form with a video clip. Test copy: all forms, including photo, video clip and link, fake and oversized files, missing usage rights and the spam trap |
-| SEO | Titles, descriptions, sharing images, structured data and sitemap in place |
-| Email | Live, Dec 23: free guide email sent from info@shepherduniverse.com reached a Gmail inbox with SPF, DKIM and DMARC pass; contact form message reached the info@ inbox |
-| **Not verified** | Real purchases; each email platform with a real key |
-
-## Needed from the owner
-| Item | Where it goes | Without it |
+| Requirement | Before | Now |
 |---|---|---|
-| Email platform (MailerLite or Kit) API key | Shepherd Universe → Settings | Sign-ups are saved on the site, but no weekly or Reset emails go out |
-| ShepherdGear store: remove the storefront password, **only after a payment provider is confirmed** | Shopify → Online Store → Preferences | The $27 button opens a waitlist. It switches to checkout by itself within an hour of the store opening |
-| Payout check: which Shopify payment provider can pay you in Bangladesh | Confirm with the provider | Don't start selling |
-| Amazon Associates ID | Settings | Links work but earn nothing |
-| Google Analytics 4 ID | Settings | No visitor statistics |
-| Vet or qualified reviewer | Health articles | Articles say “general information” and name no reviewer |
+| Homepage | Complete | Unchanged design. Section texts are editable |
+| Stories, Training, Puppies, Wellness, Nutrition, Lifestyle, Sports, Rescue archives | Complete | More articles in each main section |
+| Dog breeds and German Shepherd hub | Partial: 80 to 150 words per profile | Full German Shepherd guide, longer profiles for nine breeds |
+| Product reviews | Partial: two guides | Four, including two comparisons |
+| Shop, categories, product pages | Complete for affiliate products | Apparel and Accessories categories are ready, hidden while empty |
+| Academy | Partial: waitlist page only | Course system plus one free seven-lesson course |
+| Digital products | Complete, bundle not on sale | Same |
+| Club | Partial: waitlist only | Membership system, two draft passes without a price, waitlist |
+| Brand partnerships | Complete | Same |
+| About, Contact, Affiliate Disclosure, Privacy, Terms | Complete | Terms and cookie policy cover courses |
+| Refund policy | Missing | Published, waiting for the owner's approval |
+| Second shops (Chewy and others) | Missing | Ready, needs program approval |
+| Click tracking | Partial: totals only | Per month and per program |
+| Empty categories from the first version, guessed addresses | Broken | Redirected |
 
-## Before opening: owner checks
-0. Confirm the rights for the four homepage Reels. See `MEDIA_RIGHTS_AUDIT.md`.
-1. Read the bloat, dangerous foods, feeding and exercise articles. No vet has reviewed them.
-2. Read the privacy policy, terms and affiliate disclosure. They are plain-language drafts, not legal advice.
-3. The gear pages use drawings and link to Amazon searches, not specific products. Pick products you trust, then change them under Shepherd Universe → Links.
-4. The site describes the 30-Day Reset as starting 11 January. Change the date if the plan moves.
-5. The quiz offers “just show my result” without an email. The content calendar says the result comes after sign-up.
+## Content
 
-## Going public
-Hostinger → Tools → Maintenance mode → off. The search-engine block and the hidden sitemap lift by themselves. Then submit `sitemap_index.xml` in Google Search Console.
+35 articles, 10 breed profiles, 1 course with 7 lessons, 37 pages, 13 products (10 affiliate, 3 digital). Health sources are named. No article claims a vet review.
 
-## Undo
-The old theme and plugin are still installed but switched off. A database backup and a copy of the old theme and plugin from before the redesign are in the hosting account, outside the public folder, in `su-backups`. The version just before the warm redesign is there too (`db-before-warm.sql.gz`, `theme-plugin-before-warm.tgz`).
+## Tests
 
-## Updating
-The site sends email from `info@shepherduniverse.com`. Access is a Hostinger Mail API token limited to that mailbox (`SU_MAIL_TOKEN` and `SU_MAIL_BOX` in `wp-config.php`), so changing the mailbox password doesn’t affect it. Deleting the token in hPanel stops all site email.
+| Test | Where | Result |
+|---|---|---|
+| All internal links | Live | 225 addresses, none broken |
+| The 86 addresses from before this update | Live | All still open |
+| Contact, story, media kit forms | Live | Received by info@shepherduniverse.com |
+| Academy and Club waitlists | Live | Saved and synced to Kit with their own tags |
+| Affiliate links | Live | Tag `shepherdunive-20` present, clicks counted |
+| 320 to 1440 px, 18 pages | Live | Nothing overflows, no script errors |
+| Accessibility (axe, WCAG 2.2 AA), 18 pages | Live | 0 violations |
+| Speed, simulated slow 4G phone | Live | Main content in 1.0 to 3.2 s, no layout shift |
+| Titles, descriptions, sitemap, robots | Live | Present; sitemap lists 36 post, 8 course addresses |
+| Orders, download delivery, Club days, refunds, locked lessons | Local copy | Pass |
+| Google Analytics loads only after consent | Local copy, test ID | Pass |
+| Backend: 23 owner screens, publish, edit, image, category, tag, product | Local copy | Pass |
 
-The backup from just before the launch checks is `db-before-launch-qa.sql.gz` and `theme-plugin-before-launch-qa.tgz`.
+Not verified: a real payment, Google Lighthouse (the host refuses it from the test server), Gmail inbox placement, the Amazon product pages behind the links (Amazon refuses automated visits), Google's indexing.
 
-Code lives on the branch `claude/premium-redesign-2027`. On the server, `su-update.sh` pulls it and copies the theme and plugin into place. `tools/seed-editorial.php` adds content and leaves alone anything the owner has edited.
+## Blockers, all with the owner
+
+1. Payment provider that accepts a seller in Bangladesh. None is confirmed. Until then checkout and the Shopify password stay as they are.
+2. Google Analytics 4 ID (Settings > Analytics).
+3. Approval of the refund policy.
+4. A licensed vet for the health articles.
+5. Chewy and pet insurance affiliate approval.
+6. Media kit PDF and Facebook numbers.
+7. Gmail test, then the December 30 newsletter (still an unscheduled draft).
+8. Kit trial ends January 6, 2027.
+
+## Restore
+
+`/home/u843442490/su-backups/db-before-completion.sql.gz` and `theme-plugins-before-completion.tgz`.
