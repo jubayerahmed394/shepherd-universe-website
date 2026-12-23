@@ -33,7 +33,7 @@ $sue_img   = SUE_URI . '/assets/img/';
 		<div class="hero__panel">
 			<svg class="hero__wave" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 520C150 330 330 300 520 350s360 60 480-60 150-180 200-200v510H0Z" fill="currentColor"/></svg>
 			<div class="hero__copy">
-				<p class="hero__about"><?php esc_html_e( 'Independent media for dog people', 'shepherd-editorial' ); ?></p>
+				<p class="hero__about"><?php echo sue_text( 'hero_about' ); ?></p>
 				<p class="eyebrow"><?php echo esc_html( sue_mod( 'hero_eyebrow', __( 'Cover story', 'shepherd-editorial' ) ) ); ?> · <?php sue_kicker( $sue_cover, false ); ?></p>
 				<h1 class="hero__title" id="hero-title"><a href="<?php echo esc_url( get_permalink( $sue_cover ) ); ?>"><?php echo esc_html( get_the_title( $sue_cover ) ); ?></a></h1>
 				<p class="hero__dek"><?php echo esc_html( sue_dek( $sue_cover, 26 ) ); ?></p>

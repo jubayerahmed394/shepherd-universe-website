@@ -96,7 +96,7 @@ $fill = static function ( $html ) use ( &$media, $photo ) {
 
 /** Create or update one item unless the owner changed it. */
 $save = static function ( $type, $slug, $args, $meta = array(), $thumb = 0 ) use ( &$log ) {
-	$old = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 1, 'post_parent' => 0 ) );
+	$old = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 1, 'post_parent' => $args['post_parent'] ?? 0 ) );
 	$old = $old[0] ?? null;
 	if ( $old && ( $seeded = get_post_meta( $old->ID, '_su_seed_hash', true ) ) && md5( $old->post_title . $old->post_content . $old->post_excerpt ) !== $seeded ) {
 		++$log['kept'];
@@ -156,7 +156,7 @@ foreach ( array( 'editors-pick' => 'Editor’s pick', 'start-here' => 'Start her
 $slugs = array( 'best-brushes' => 'best-brushes-for-german-shepherds', 'best-toys' => 'best-toys-for-german-shepherds' );
 foreach ( $data['posts'] as $i => $d ) {
 	$list  = array_map( 'trim', explode( ',', $d['cats'] ) );
-	$time  = time() - 3600 * ( $i + 1 );
+	$time  = time() - 600 * ( $i + 1 );
 	$thumb = $photo( $d['image'], $d['alt'] );
 	$id = $save(
 		'post',
@@ -185,6 +185,22 @@ foreach ( $data['breeds'] as $i => $d ) {
 	}
 	$meta += array( 'rank_math_title' => $d['title'] . ' Breed Profile: Temperament, Size & Care', 'rank_math_description' => wp_html_excerpt( $d['title'] . ' breed profile: ' . lcfirst( $d['energy'] ) . ' energy, ' . $d['weight'] . ', ' . $d['life'] . '. What they’re like to live with, who they suit and what to know first.', 158 ), 'rank_math_focus_keyword' => strtolower( $d['title'] ) );
 	$save( 'su_breed', $d['slug'], array( 'post_title' => $d['title'], 'post_content' => $fill( $d['content'] ), 'post_excerpt' => $d['excerpt'], 'menu_order' => $i + 1 ), $meta, $photo( $d['image'], $d['title'] ) );
+}
+
+/* ---------- Academy ---------- */
+$courses = array();
+foreach ( $data['courses'] as $i => $d ) {
+	$up = isset( $d['course'] ) ? $courses[ $d['course'] ] : 0;
+	$id = $save(
+		'su_course',
+		$d['slug'],
+		array( 'post_title' => $d['title'], 'post_content' => $fill( $d['content'] ), 'post_excerpt' => $d['excerpt'], 'post_parent' => $up, 'menu_order' => $up ? $i : 1 ),
+		$up ? array( 'rank_math_title' => $d['title'] . ' | ' . get_the_title( $up ), 'rank_math_description' => 'Lesson ' . $i . ' of our free course ' . get_the_title( $up ) . '. ' . $d['excerpt'] ) : $seo( $d ),
+		empty( $d['image'] ) ? 0 : $photo( $d['image'] )
+	);
+	if ( ! $up ) {
+		$courses[ $d['slug'] ] = $id;
+	}
 }
 
 /* ---------- Pages ---------- */
@@ -286,6 +302,8 @@ $pdesc = array(
 	'Toys & enrichment' => 'Tough toys, tugs and brain games for German Shepherds and other large dogs, sorted by how your dog likes to play.',
 	'Training & walks'  => 'Long lines, harnesses and other walking gear that support kind, reward-based training for strong dogs.',
 	'Feeding'           => 'Slow feeders and mealtime gear for large dogs, with advice on what to look for before you buy.',
+	'Apparel'           => 'Clothing and gifts for people who live with German Shepherds.',
+	'Accessories'       => 'Collars, tags, bandanas and other everyday things for large dogs.',
 	'Digital guides'    => 'Practical guides and printables from Shepherd Universe, including free downloads for new German Shepherd owners.',
 );
 foreach ( array_keys( $pdesc ) as $name ) {
@@ -328,6 +346,22 @@ foreach ( $gear as $slug => $g ) {
 }
 $product( 'german-shepherd-owners-guide', 'The German Shepherd Bundle', 'Digital guides', 'Two PDF guides for biting puppies and calm walks.', '<p>Two printable PDF guides and a bonus.</p>', "$h/owners-guide/", 'See the bundle', $media['cover-bundle'], 1, array(), 'Digital guide', 'x' );
 $product( 'free-guide-10-mistakes', '10 Mistakes New Shepherd Owners Make', 'Digital guides', 'Free PDF: the ten most common mistakes and how to fix each one.', '<p>A short, practical guide with a printable checklist.</p>', "$h/free-guide/", 'Get it free', $media['cover-free-guide'], 2, array(), 'Free', 'x' );
+/* Club passes: drafts without a price. The owner sets the price and publishes them. */
+foreach ( array( 'club-pass-month' => array( 'Shepherd Club: one month', 30 ), 'club-pass-year' => array( 'Shepherd Club: one year', 365 ) ) as $slug => $c ) {
+	if ( ! get_posts( array( 'post_type' => 'product', 'name' => $slug, 'post_status' => array( 'any', 'trash' ), 'posts_per_page' => 1 ) ) ) {
+		$p = new WC_Product_Simple();
+		$p->set_name( $c[0] );
+		$p->set_slug( $slug );
+		$p->set_status( 'draft' );
+		$p->set_virtual( true );
+		$p->set_sold_individually( true );
+		$p->set_catalog_visibility( 'hidden' );
+		$p->set_short_description( 'Club membership for ' . $c[1] . ' days. It ends by itself and never renews without you.' );
+		$p->update_meta_data( '_su_club_days', $c[1] );
+		$p->save();
+		++$log['created'];
+	}
+}
 $product( 'reset-calendar', '30-Day Shepherd Reset Calendar', 'Digital guides', 'Free printable calendar: one small task a day for 30 days.', '<p>Better walks, calmer evenings and a stronger recall.</p>', "$h/reset/", 'Join free', $media['cover-reset'], 3, array(), 'Free', 'x' );
 /* New covers for the free downloads. */
 foreach ( array( 'free-guide-10-mistakes' => 'cover-free-guide', 'reset-calendar' => 'cover-reset' ) as $slug => $img ) {
@@ -446,6 +480,18 @@ if ( ! get_option( '_su_menu_tools' ) ) {
 	update_option( '_su_menu_tools', 1 );
 }
 $legal = $locations['footer_legal'];
+if ( ! get_option( '_su_menu_refund' ) ) {
+	if ( ! in_array( (int) $page['refund-policy'], array_map( static fn( $i ) => (int) $i->object_id, (array) wp_get_nav_menu_items( $legal ) ), true ) ) {
+		wp_update_nav_menu_item( $legal, 0, array( 'menu-item-title' => 'Refunds', 'menu-item-object' => 'page', 'menu-item-object-id' => $page['refund-policy'], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+	}
+	$have = array_map( static fn( $i ) => (int) $i->object_id, (array) wp_get_nav_menu_items( $locations['primary'] ) );
+	foreach ( (array) wp_get_nav_menu_items( $locations['primary'] ) as $i ) {
+		if ( (int) $i->object_id === (int) $page['guides'] && ! in_array( (int) $page['academy'], $have, true ) ) {
+			wp_update_nav_menu_item( $locations['primary'], 0, array( 'menu-item-title' => 'Academy', 'menu-item-object' => 'page', 'menu-item-object-id' => $page['academy'], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-parent-id' => $i->ID ) );
+		}
+	}
+	update_option( '_su_menu_refund', 1 );
+}
 if ( ! in_array( (int) $page['photo-credits'], array_map( static fn( $i ) => (int) $i->object_id, (array) wp_get_nav_menu_items( $legal ) ), true ) ) {
 	wp_update_nav_menu_item( $legal, 0, array( 'menu-item-title' => 'Photo Credits', 'menu-item-object' => 'page', 'menu-item-object-id' => $page['photo-credits'], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
 }
@@ -481,7 +527,7 @@ $t = array_merge(
 );
 update_option( 'rank-math-options-titles', $t );
 $s = get_option( 'rank-math-options-sitemap', array() );
-$s = array_merge( $s, array( 'pt_post_sitemap' => 'on', 'pt_page_sitemap' => 'on', 'pt_product_sitemap' => 'on', 'pt_su_breed_sitemap' => 'on', 'pt_attachment_sitemap' => 'off', 'tax_category_sitemap' => 'off', 'tax_post_tag_sitemap' => 'off', 'authors_sitemap' => 'off' ) );
+$s = array_merge( $s, array( 'pt_post_sitemap' => 'on', 'pt_page_sitemap' => 'on', 'pt_product_sitemap' => 'on', 'pt_su_breed_sitemap' => 'on', 'pt_su_course_sitemap' => 'on', 'pt_attachment_sitemap' => 'off', 'tax_category_sitemap' => 'off', 'tax_post_tag_sitemap' => 'off', 'authors_sitemap' => 'off' ) );
 update_option( 'rank-math-options-sitemap', $s );
 $g = get_option( 'rank-math-options-general', array() );
 $g['breadcrumbs'] = 'off';

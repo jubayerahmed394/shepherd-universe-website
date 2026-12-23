@@ -35,7 +35,7 @@ add_action(
 	static function () {
 		global $product;
 		if ( ! sup_checkout_on() && $product && ! $product->is_type( 'external' ) ) {
-			echo '<p><strong>Coming soon.</strong> Leave your email and we’ll tell you when it’s in stock.</p>' . do_shortcode( '[su_newsletter lead="shop-waitlist" source="shop" button="Tell me first"]' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<p><strong>Coming soon.</strong> Leave your email and we’ll tell you when ' . ( $product->is_virtual() ? 'it opens' : 'it’s in stock' ) . '.</p>' . do_shortcode( '[su_newsletter lead="shop-waitlist" source="shop" button="Tell me first"]' ); // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 	},
 	30

@@ -81,6 +81,7 @@ function sup_article_box( $post ) {
 	wp_nonce_field( 'sup_meta', 'sup_meta_nonce' );
 	echo '<p><label for="su_reviewed_by"><strong>Medically reviewed by</strong></label><input class="widefat" id="su_reviewed_by" name="su_reviewed_by" placeholder="Name, DVM" value="' . esc_attr( get_post_meta( $post->ID, 'su_reviewed_by', true ) ) . '"><span class="description">Only a licensed vet who really reviewed the article.</span></p>';
 	echo '<p><label for="_su_root_slug"><strong>Short top-level address</strong></label><input class="widefat" id="_su_root_slug" name="_su_root_slug" value="' . esc_attr( get_post_meta( $post->ID, '_su_root_slug', true ) ) . '"><span class="description">Optional. “best-brushes” makes the article live at /best-brushes/.</span></p>';
+	echo '<p><label><input type="checkbox" name="_su_members_only" value="1"' . checked( get_post_meta( $post->ID, '_su_members_only', true ), '1', false ) . '> <strong>Only for Shepherd Club members</strong></label><br><span class="description">Everyone else sees the short summary and an invitation.</span></p>';
 }
 
 add_action(
@@ -93,7 +94,7 @@ add_action(
 			update_post_meta( $post_id, '_su_reel_url', esc_url_raw( wp_unslash( $_POST['_su_reel_url'] ?? '' ), array( 'https' ) ) );
 			return;
 		}
-		$keys = 'su_breed' === get_post_type( $post_id ) ? array_keys( sup_breed_fields() ) : ( 'post' === get_post_type( $post_id ) ? array( 'su_reviewed_by', '_su_root_slug' ) : array() );
+		$keys = 'su_breed' === get_post_type( $post_id ) ? array_keys( sup_breed_fields() ) : ( 'post' === get_post_type( $post_id ) ? array( 'su_reviewed_by', '_su_root_slug', '_su_members_only' ) : array() );
 		foreach ( $keys as $key ) {
 			$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ?? '' ) );
 			update_post_meta( $post_id, $key, '_su_root_slug' === $key ? sanitize_title( $val ) : $val );
@@ -201,6 +202,16 @@ add_action(
 			'gear'                       => 'product-reviews',
 			'privacy'                    => 'privacy-policy',
 			'newsletter'                 => 'free-guide',
+			'club'                       => 'community',
+			'membership'                 => 'community',
+			'brand-partnerships'         => 'partners',
+			'terms-and-conditions'       => 'terms',
+			'refunds'                    => 'refund-policy',
+			'returns'                    => 'refund-policy',
+			'reviews'                    => 'product-reviews',
+			'cookies'                    => 'cookie-policy',
+			'courses'                    => 'academy',
+			'course'                     => 'academy',
 		)[ $path ] ?? '';
 		if ( $to && ! is_preview() ) {
 			wp_safe_redirect( home_url( '/' . $to . '/' ), 301 );
@@ -208,4 +219,35 @@ add_action(
 		}
 	},
 	1
+);
+
+/** Categories left from the first site version lead to the matching section while they hold no articles. */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_category() && ! have_posts() && ! is_paged() ) {
+			$to = array(
+				'behaviour'        => 'training',
+				'health'           => 'wellness',
+				'senior-dogs'      => 'wellness',
+				'owner-stories'    => 'stories',
+				'dog-facts'        => 'stories',
+				'latest'           => 'magazine',
+				'news'             => 'magazine',
+				'uncategorized'    => 'magazine',
+				'breed-guides'     => 'breeds',
+				'rescue-adoption'  => 'rescue',
+				'german-shepherds' => 'german-shepherd',
+			)[ get_queried_object()->slug ?? '' ] ?? '';
+			if ( $to ) {
+				wp_safe_redirect( home_url( '/' . $to . '/' ), 302 );
+				exit;
+			}
+		}
+		if ( function_exists( 'is_product_category' ) && is_product_category() && ! have_posts() && ! is_paged() ) {
+			wp_safe_redirect( wc_get_page_permalink( 'shop' ), 302 );
+			exit;
+		}
+	},
+	2
 );

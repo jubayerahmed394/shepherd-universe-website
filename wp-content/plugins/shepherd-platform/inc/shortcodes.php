@@ -172,7 +172,7 @@ add_shortcode(
 		$go  = sup_find_link( 'go', $a['link'] );
 		$pick = $go && str_contains( (string) get_post_meta( $go->ID, '_su_target', true ), '/dp/' ) ? '<p class="product-box__pick">Our shortlist pick: <strong>' . esc_html( $go->post_title ) . '</strong>. Chosen for its type and size. We haven’t tested it ourselves.</p>' : '';
 		$img = $a['image'] ? wp_get_attachment_image( (int) $a['image'], 'sue-square', false, array( 'loading' => 'lazy' ) ) : '';
-		return '<div class="product-box"' . ( $img ? '' : ' style="grid-template-columns:1fr"' ) . '>' . ( $img ? '<div>' . $img . '</div>' : '' ) . '<div><h3>' . esc_html( $a['name'] ) . '</h3>' . ( $a['for'] ? '<p class="product-box__for">Best for: ' . esc_html( $a['for'] ) . '</p>' : '' ) . '<p>' . wp_kses_post( $text ) . '</p>' . $pick . '<a class="btn btn--sm" rel="sponsored nofollow" href="' . esc_url( home_url( '/go/' . sanitize_title( $a['link'] ) . '/' ) ) . '">' . esc_html( $a['button'] ) . '</a></div></div>';
+		return '<div class="product-box"' . ( $img ? '' : ' style="grid-template-columns:1fr"' ) . '>' . ( $img ? '<div>' . $img . '</div>' : '' ) . '<div><h3>' . esc_html( $a['name'] ) . '</h3>' . ( $a['for'] ? '<p class="product-box__for">Best for: ' . esc_html( $a['for'] ) . '</p>' : '' ) . '<p>' . wp_kses_post( $text ) . '</p>' . $pick . '<a class="btn btn--sm" rel="sponsored nofollow" href="' . esc_url( home_url( '/go/' . sanitize_title( $a['link'] ) . '/' ) ) . '">' . esc_html( $a['button'] ) . '</a>' . sup_shop_buttons( $a['link'] ) . '</div></div>';
 	}
 );
 

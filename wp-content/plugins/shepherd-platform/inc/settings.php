@@ -62,7 +62,7 @@ function sup_fields() {
 			'meta_pixel' => array( 'Meta Pixel ID', 'text', 'Numbers only' ),
 		),
 		'Store'                 => array(
-			'checkout_enabled' => array( 'Allow customers to buy physical products on this site', 'checkbox', 'Leave off until a payment provider has approved your account. While off, own products show “Coming soon”; affiliate links and the guide bundle still work.' ),
+			'checkout_enabled' => array( 'Allow customers to buy on this site: own products, downloads, courses and Club passes', 'checkbox', 'Leave off until a payment provider has approved your account and is set up under WooCommerce → Settings → Payments. While off, own products show “Coming soon”; affiliate links and the guide bundle still work.' ),
 		),
 	);
 }
@@ -175,6 +175,27 @@ function sup_checklist() {
 	);
 }
 
+/** The six income streams: name, status, next step, admin page. */
+function sup_revenue() {
+	$links = array( 0, 0, 0 );
+	foreach ( get_posts( array( 'post_type' => 'su_link', 'post_status' => 'publish', 'posts_per_page' => 500, 'meta_key' => '_su_base', 'meta_value' => 'go' ) ) as $l ) { // phpcs:ignore WordPress.DB.SlowDBQuery
+		++$links[ get_post_meta( $l->ID, '_su_target', true ) ? 0 : 1 ];
+		$links[2] += sup_month_clicks( $l->ID );
+	}
+	$ads = array_count_values( array_map( 'sup_ad_state', get_posts( array( 'post_type' => 'su_ad', 'post_status' => 'any', 'posts_per_page' => 200, 'fields' => 'ids' ) ) ) );
+	$pay = sup_checkout_on() ? 'Checkout is on' : 'Checkout is off';
+	$courses = count( get_posts( array( 'post_type' => 'su_course', 'post_parent' => 0, 'posts_per_page' => 100, 'fields' => 'ids' ) ) );
+	$members = count( get_users( array( 'fields' => 'ID', 'meta_key' => '_su_member_until', 'meta_compare' => '>=', 'meta_value' => wp_date( 'Y-m-d' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	return array(
+		array( 'Magazine: ads and sponsored stories', (int) ( $ads['live'] ?? 0 ) . ' ads running', 'Requests arrive under Messages. Approve one, then add it under Ads.', 'edit.php?post_type=su_ad' ),
+		array( 'Academy: guides and courses', $courses . ' courses published. The guide bundle is ' . ( su_guide_live() ? 'on sale' : 'not on sale yet' ), su_guide_live() ? 'Add the next course.' : 'The Shopify store opens once a payment provider is confirmed.', 'edit.php?post_type=su_course' ),
+		array( 'Affiliate links', $links[0] . ' links work, ' . $links[2] . ' clicks this month', $links[1] ? $links[1] . ' links are waiting for a partner address.' : 'Check your picks once a month.', 'edit.php?post_type=su_link' ),
+		array( 'Online store', $pay, sup_checkout_on() ? 'Watch your orders.' : 'A payment provider that accepts your account, then Settings → Store.', 'edit.php?post_type=product' ),
+		array( 'Shepherd Club', $members . ' members. ' . ( sup_club_open() ? 'On sale' : 'Waitlist open' ), sup_club_open() ? 'Publish something for members.' : 'Set a price on the two draft passes under Products, and switch checkout on.', 'users.php' ),
+		array( 'Brand partnerships', 'Forms and media kit page are live', su_setting( 'file_media_kit' ) ? 'Reply to requests within a few days.' : 'Upload the media kit PDF under Settings.', 'edit.php?post_type=su_message' ),
+	);
+}
+
 /** Overview screen. */
 function sup_home_page() {
 	$count = static function ( $type ) {
@@ -191,6 +212,9 @@ function sup_home_page() {
 		'Ads'                        => 'edit.php?post_type=su_ad',
 		'Affiliate & campaign links' => 'edit.php?post_type=su_link',
 		'Products'                   => 'edit.php?post_type=product',
+		'Academy courses'            => 'edit.php?post_type=su_course',
+		'Club members'               => 'users.php',
+		'Orders'                     => 'admin.php?page=wc-orders',
 	);
 	echo '<div class="wrap"><h1>Shepherd Universe</h1>';
 	echo '<p style="font-size:15px">Subscribers: <a href="edit.php?post_type=su_lead"><strong>' . esc_html( number_format_i18n( $count( 'su_lead' ) ) ) . '</strong></a> &nbsp; Messages: <a href="edit.php?post_type=su_message"><strong>' . esc_html( number_format_i18n( $count( 'su_message' ) ) ) . '</strong></a></p>';
@@ -198,7 +222,11 @@ function sup_home_page() {
 	foreach ( $links as $label => $href ) {
 		echo '<a class="button" style="margin:0 6px 6px 0" href="' . esc_url( admin_url( $href ) ) . '">' . esc_html( $label ) . '</a>';
 	}
-	echo '</p><h2>Launch checklist</h2><table class="widefat striped" style="max-width:760px"><tbody>';
+	echo '</p><h2>How the site earns</h2><table class="widefat striped" style="max-width:960px"><thead><tr><th>Income</th><th>Status</th><th>What it needs next</th></tr></thead><tbody>';
+	foreach ( sup_revenue() as $r ) {
+		echo '<tr><td><a href="' . esc_url( admin_url( $r[3] ) ) . '"><strong>' . esc_html( $r[0] ) . '</strong></a></td><td>' . esc_html( $r[1] ) . '</td><td>' . esc_html( $r[2] ) . '</td></tr>';
+	}
+	echo '</tbody></table><h2>Launch checklist</h2><table class="widefat striped" style="max-width:760px"><tbody>';
 	foreach ( sup_checklist() as $row ) {
 		echo '<tr><td style="width:90px"><strong style="color:' . ( $row[1] ? '#1a7f37' : '#9a5b00' ) . '">' . ( $row[1] ? 'Done' : 'To do' ) . '</strong></td><td><a href="' . esc_url( $row[2] ) . '">' . esc_html( $row[0] ) . '</a></td></tr>';
 	}

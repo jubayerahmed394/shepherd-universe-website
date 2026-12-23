@@ -14,7 +14,7 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 ?>
 <section class="section" id="gear" aria-labelledby="gear-title">
 	<div class="container">
-		<?php sue_section_head( 'gear-title', __( 'Gear', 'shepherd-editorial' ), __( 'Kit that <em>earns its place</em>', 'shepherd-editorial' ), sue_url( 'product-reviews' ), __( 'All gear guides', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'gear-title', sue_text( 'gear_label' ), sue_text( 'gear_title' ), sue_url( 'product-reviews' ), __( 'All gear guides', 'shepherd-editorial' ) ); ?>
 		<div class="gear">
 			<article class="bundle">
 				<div class="bundle__covers" aria-hidden="true">
@@ -52,7 +52,7 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 			<?php endif; ?>
 		</div>
 		<?php if ( $sue_tools ) : ?>
-			<h3 class="tools-title"><?php esc_html_e( 'The starter shortlist', 'shepherd-editorial' ); ?></h3>
+			<h3 class="tools-title"><?php echo sue_text( 'gear_list' ); ?></h3>
 			<ul class="product-grid">
 				<?php foreach ( $sue_tools as $sue_prod ) : ?>
 					<?php get_template_part( 'template-parts/cards/product', null, array( 'product' => $sue_prod ) ); ?>

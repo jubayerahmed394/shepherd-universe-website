@@ -23,6 +23,7 @@ function sue_default_menu( $location ) {
 					'breeds'    => __( 'Dog Breeds', 'shepherd-editorial' ),
 					'best-pet-insurance-for-german-shepherds' => __( 'Pet Insurance', 'shepherd-editorial' ),
 					'puppy-weight-calculator' => __( 'Puppy Weight Calculator', 'shepherd-editorial' ),
+					'academy' => __( 'Academy', 'shepherd-editorial' ),
 				),
 			),
 			'sports'          => __( 'Sports', 'shepherd-editorial' ),
@@ -80,6 +81,7 @@ function sue_default_menu( $location ) {
 			'privacy-policy'       => __( 'Privacy', 'shepherd-editorial' ),
 			'terms'                => __( 'Terms', 'shepherd-editorial' ),
 			'cookie-policy'        => __( 'Cookies', 'shepherd-editorial' ),
+			'refund-policy'        => __( 'Refunds', 'shepherd-editorial' ),
 			'affiliate-disclosure' => __( 'Affiliate Disclosure', 'shepherd-editorial' ),
 		),
 	);

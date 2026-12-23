@@ -259,6 +259,11 @@ function sue_breadcrumbs() {
 		}
 	} elseif ( is_singular( 'su_breed' ) ) {
 		$items[] = '<a href="' . esc_url( sue_url( 'breeds' ) ) . '">' . esc_html__( 'Dog Breeds', 'shepherd-editorial' ) . '</a>';
+	} elseif ( is_singular( 'su_course' ) ) {
+		$items[] = '<a href="' . esc_url( sue_url( 'academy' ) ) . '">' . esc_html__( 'Academy', 'shepherd-editorial' ) . '</a>';
+		foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $anc ) {
+			$items[] = '<a href="' . esc_url( get_permalink( $anc ) ) . '">' . esc_html( get_the_title( $anc ) ) . '</a>';
+		}
 	}
 	echo '<nav class="breadcrumbs" aria-label="Breadcrumb">' . implode( '<span aria-hidden="true">/</span>', $items ) . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput
 }

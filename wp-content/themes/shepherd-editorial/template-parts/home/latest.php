@@ -21,7 +21,7 @@ $sue_lead = array_shift( $sue_posts );
 ?>
 <section class="section" aria-labelledby="latest-title">
 	<div class="container">
-		<?php sue_section_head( 'latest-title', __( 'Stories, breeds and gear', 'shepherd-editorial' ), __( 'The <em>latest</em>', 'shepherd-editorial' ), sue_url( 'magazine' ), __( 'All articles', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'latest-title', sue_text( 'latest_label' ), sue_text( 'latest_title' ), sue_url( 'magazine' ), __( 'All articles', 'shepherd-editorial' ) ); ?>
 		<div class="latest">
 			<?php sue_card( $sue_lead, 'lead', array( 'size' => 'sue-wide' ) ); ?>
 			<div class="latest__side">

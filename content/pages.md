@@ -610,15 +610,15 @@ title: The Academy
 template: landing
 image: gsd-sitting
 seo: Shepherd Universe Academy: Dog Training Courses
-desc: Short video courses for real-life dogs are on the way: puppy foundations, calm walks and reliable recall. Join the waitlist and start for free.
+desc: Take Puppy Foundations, our free seven-lesson course for new German Shepherd owners, and join the waitlist for Calm Walks and Reliable Recall.
 
 ::: lp-hero
 ::: container lp-hero__grid
 :::
-{eyebrow} Academy, coming soon
+{eyebrow} The Academy
 # Lessons for real dogs in real homes
-{lp-hero__dek} Short courses you can follow in ten minutes a day. We’re building the first three now. Join the waitlist and you’ll hear first.
-[su_newsletter lead="academy-waitlist" source="academy" style="inline" button="Join the waitlist"]
+{lp-hero__dek} Short, written courses you can follow in ten minutes a day. The first one is ready, and it’s free.
+[btn Start Puppy Foundations](/course/puppy-foundations/)
 :::
 ::: lp-hero__img
 ![German Shepherd sitting on grass and watching the camera](img:gsd-sitting)
@@ -627,12 +627,10 @@ desc: Short video courses for real-life dogs are on the way: puppy foundations, 
 :::
 ::: section
 ::: container
-{lp-title} ## The first three courses
-::: lp-cards
-::: lp-card
-### Puppy Foundations
-Sleep, biting, potty training and the first social steps.
-:::
+{lp-title} ## Ready now
+[su_courses]
+{lp-title} ## Next in line
+::: lp-cards lp-cards--two
 ::: lp-card
 ### Calm Walks
 From pulling to a loose leash, with a plan for busy streets.
@@ -642,11 +640,15 @@ From pulling to a loose leash, with a plan for busy streets.
 Games that make coming back the best choice in the park.
 :::
 :::
+### Hear about the next course first
+[su_newsletter lead="academy-waitlist" source="academy" style="inline" button="Join the waitlist"]
 :::
 :::
 ::: section section--paper
 ::: container
-{lp-title} ## Start learning today, free
+{lp-title} ## Prefer something you can print?
+[su_shop category="digital-guides"]
+{lp-title} ## Free training guides
 [su_stories category="training" count="6"]
 :::
 :::
@@ -696,8 +698,8 @@ Guardian, Velcro Dog, Athlete or Clown? Find out, then argue about it.
 ::: container lp-two
 :::
 {lp-title} ## Club membership
-We’re planning a membership with extra guides, live questions and member events. It isn’t open yet, and the free community will always stay free.
-[su_newsletter lead="membership-waitlist" source="community" style="inline" button="Tell me when it opens"]
+We’re planning a paid membership, by the month or by the year, with extra guides and courses for members. The free community will always stay free.
+[su_club_plans]
 :::
 ::: div
 {lp-title} ## House rules
@@ -1070,6 +1072,7 @@ Cookies are small files saved by your browser. Similar technologies, such as loc
 
 | Name | Purpose | How long |
 | su_cookie_choice (local storage) | Remembers whether you accepted or rejected analytics | Until you clear it |
+| su_course_progress (local storage) | Remembers which course lessons you’ve marked as done. It stays in your browser | Until you clear it |
 | wordpress_, wp-settings- | Keeps site administrators signed in | Session to 1 year |
 | woocommerce_, wp_woocommerce_session_ | Keeps a shopping cart, if you use one | Session to 2 days |
 
@@ -1118,7 +1121,11 @@ Please follow our [community guidelines](/community-guidelines/). We may remove 
 
 ## Digital products
 
-Digital guides are sold through a checkout provider, currently Shopify, whose terms apply to payment and delivery. A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Nothing here limits the consumer rights you have by law.
+Digital guides are sold through a checkout provider, currently Shopify, whose terms apply to payment and delivery. A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Our [refund policy](/refund-policy/) explains how. Nothing here limits the consumer rights you have by law.
+
+## Courses and Club membership
+
+Free courses need no account. If we open paid courses or a Club membership, you’ll see the price, what’s included and how long it lasts before you pay. Access is for you and your household.
 
 ## Advertising
 
@@ -1137,6 +1144,47 @@ We work hard to be accurate, but we can’t promise that everything is complete,
 We may update these terms. The date at the top shows the latest version. If you keep using the site after a change, the new terms apply.
 
 Questions? Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com) or [contact us](/contact/).
+=== refund-policy
+title: Refund Policy
+subtitle: What happens when something you bought isn’t right.
+seo: Refund Policy
+desc: How refunds work for Shepherd Universe digital guides, courses and memberships, and who to contact about products you buy from Amazon or other shops.
+
+*Last updated: December 2026*
+
+Something not right with a purchase? Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com) or use the [contact form](/contact/). Include the email address you used and your order number, if you have one. We aim to reply within three working days.
+
+## Digital guides and downloads
+
+We’ll replace the file or refund you if:
+
+- The download doesn’t work and we can’t fix it
+- You were charged twice, or bought the same guide twice by mistake
+- The guide is clearly different from its description
+
+Tell us within 30 days of buying, so that we can find your order.
+
+Because you can keep a digital file once you’ve downloaded it, we don’t usually refund a guide because you’ve changed your mind. If you haven’t downloaded it yet, write to us and we’ll refund you.
+
+## Courses and Club membership
+
+Paid courses and Club membership aren’t on sale yet. Before they open, this page will explain cancellation and refunds for both. Free courses cost nothing, so there’s nothing to cancel.
+
+## Physical products
+
+We don’t sell physical products on this website at the moment. When our ShepherdGear store opens, its shipping and returns policy will appear there, before you pay.
+
+## Products from Amazon and other shops
+
+When you follow one of our links and buy from Amazon or another shop, that shop sells and ships the product. Returns, refunds and guarantees follow its rules, and we can’t see or change your order. Our [affiliate disclosure](/affiliate-disclosure/) explains how these links work.
+
+## How refunds are paid
+
+Refunds go back to the payment method you used, through the same checkout provider. How long it takes to show up depends on your bank or card company.
+
+## Your rights by law
+
+Where you live, the law may give you stronger rights. In the UK and the European Union, for example, there are rules on canceling online purchases and on faulty digital content. This policy never takes those rights away.
 === community-guidelines
 title: Community Guidelines
 subtitle: How we treat each other, on this site and on our social pages.

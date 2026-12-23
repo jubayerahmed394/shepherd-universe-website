@@ -15,7 +15,7 @@ $sue_fb = function_exists( 'su_setting' ) ? su_setting( 'social_facebook' ) : ''
 ?>
 <section class="section section--espresso reels-band" aria-labelledby="reels-title">
 	<div class="container">
-		<?php sue_section_head( 'reels-title', __( 'Straight from our page', 'shepherd-editorial' ), __( 'Reels worth a <em>head tilt</em>', 'shepherd-editorial' ), $sue_fb, __( 'More on Facebook', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'reels-title', sue_text( 'reels_label' ), sue_text( 'reels_title' ), $sue_fb, __( 'More on Facebook', 'shepherd-editorial' ) ); ?>
 		<ul class="reels">
 			<?php foreach ( $sue_reels as $sue_r ) : ?>
 				<li>

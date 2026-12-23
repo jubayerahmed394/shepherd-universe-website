@@ -8,9 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $sue_desks = array(
-	'rescue'    => array( __( 'Rescue', 'shepherd-editorial' ), __( 'Adoption, foster and second chances', 'shepherd-editorial' ) ),
-	'sports'    => array( __( 'Sports', 'shepherd-editorial' ), __( 'Give a clever dog a job', 'shepherd-editorial' ) ),
-	'lifestyle' => array( __( 'Lifestyle', 'shepherd-editorial' ), __( 'Home, travel and life together', 'shepherd-editorial' ) ),
+	'rescue'    => array( __( 'Rescue', 'shepherd-editorial' ), sue_text( 'desk_rescue' ) ),
+	'sports'    => array( __( 'Sports', 'shepherd-editorial' ), sue_text( 'desk_sports' ) ),
+	'lifestyle' => array( __( 'Lifestyle', 'shepherd-editorial' ), sue_text( 'desk_lifestyle' ) ),
 );
 ?>
 <section class="section section--olive" aria-label="<?php esc_attr_e( 'Rescue, Sports and Lifestyle', 'shepherd-editorial' ); ?>">
@@ -24,7 +24,7 @@ $sue_desks = array(
 			?>
 			<div class="desk">
 				<h2 class="desk__title"><a href="<?php echo esc_url( sue_url( $sue_slug ) ); ?>"><?php echo esc_html( $sue_d[0] ); ?><span aria-hidden="true">→</span></a></h2>
-				<p class="desk__text"><?php echo esc_html( $sue_d[1] ); ?></p>
+				<p class="desk__text"><?php echo $sue_d[1]; // phpcs:ignore ?></p>
 				<?php sue_card( array_shift( $sue_posts ), 'card' ); ?>
 				<?php if ( $sue_posts ) : ?>
 					<ul class="desk__list">

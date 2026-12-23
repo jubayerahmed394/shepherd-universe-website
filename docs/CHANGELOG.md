@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23: Business model completed (theme 1.4.0, plugin 1.6.0)
+- Academy: courses with lessons (admin menu Academy). A course can be free, for Club members, or for buyers of one product. First course: Puppy Foundations, free, seven lessons, no account. Progress stays in the reader's browser.
+- Shepherd Club: membership until a date, sold as passes for a number of days ("Shepherd Club days" on a product). Paid orders add the days, refunds take them back. Two draft passes without a price wait under Products. Articles can be limited to members. The public page shows the waitlist until a pass is on sale. No automatic renewal.
+- Affiliate: a link named like `slow-feeder-chewy` adds a second shop button (Chewy, Petco, PetSmart, Walmart, Amazon UK, Canada, Australia). The Links screen shows the program, clicks this month and last month.
+- Homepage texts can be edited under Appearance > Customize > Shepherd Universe > Homepage texts. The design didn't change.
+- Shepherd Universe > Overview shows the status of all six income streams.
+- New: /refund-policy/, a full German Shepherd guide, longer profiles for the nine other breeds, and seven articles (harness comparison, food puzzle comparison, crate training, potty training, socialization, home grooming, older Shepherds).
+- Kit tags for the Academy and Club waitlists. Redirects for guessed addresses and for the empty categories of the first site version. Shop categories Apparel and Accessories, hidden until they hold a product.
+
 ## 2026-12-23: Insurance guide, puppy calculator, story form, media kit (theme 1.3.0, plugin 1.5.0)
 - /best-pet-insurance-for-german-shepherds/: what the breed goes to the vet for, Fetch, Pets Best and Lemonade compared from their own websites (checked December 23, 2026), seven questions, and a disclosure. No prices. Facts live in `inc/insurance.php`; recheck them and update the date every few months.
 - Partner buttons: paste the affiliate URL under Shepherd Universe > Links (Fetch, Pets Best or Lemonade pet insurance). The button, its label and the disclosure change by themselves. Until then the button opens the checklist on the page.

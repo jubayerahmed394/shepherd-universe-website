@@ -52,6 +52,8 @@ function sup_kit_tags() {
 		'quiz'           => 'Quiz',
 		'guide-waitlist' => 'Guide bundle waitlist',
 		'shop-waitlist'  => 'Shop waitlist',
+		'academy-waitlist'    => 'Academy waitlist',
+		'membership-waitlist' => 'Club waitlist',
 	);
 }
 

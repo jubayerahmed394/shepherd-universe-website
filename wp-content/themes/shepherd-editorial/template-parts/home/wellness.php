@@ -16,7 +16,7 @@ $sue_lead = array_shift( $sue_well );
 ?>
 <section class="section" aria-labelledby="wellness-title">
 	<div class="container">
-		<?php sue_section_head( 'wellness-title', __( 'Wellness & nutrition', 'shepherd-editorial' ), __( 'Health, <em>explained clearly</em>', 'shepherd-editorial' ), sue_url( 'wellness' ), __( 'All wellness', 'shepherd-editorial' ) ); ?>
+		<?php sue_section_head( 'wellness-title', sue_text( 'wellness_label' ), sue_text( 'wellness_title' ), sue_url( 'wellness' ), __( 'All wellness', 'shepherd-editorial' ) ); ?>
 		<div class="latest latest--flip">
 			<?php sue_card( $sue_lead, 'lead', array( 'size' => 'sue-wide' ) ); ?>
 			<div class="latest__side">

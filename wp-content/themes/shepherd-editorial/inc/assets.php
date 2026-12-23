@@ -18,6 +18,10 @@ add_action(
 		}
 		wp_enqueue_script( 'sue-site', SUE_URI . '/assets/js/site.js', array(), SUE_VERSION . '.' . (int) filemtime( SUE_DIR . '/assets/js/site.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 
+		if ( is_singular( 'su_course' ) ) {
+			wp_enqueue_script( 'sue-course', SUE_URI . '/assets/js/course.js', array(), SUE_VERSION . '.' . (int) filemtime( SUE_DIR . '/assets/js/course.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
+
 		// Block library CSS for core blocks is kept; classic theme CSS is not needed.
 		wp_dequeue_style( 'classic-theme-styles' );
 	}
