@@ -188,7 +188,7 @@ function sup_revenue() {
 	$members = count( get_users( array( 'fields' => 'ID', 'meta_key' => '_su_member_until', 'meta_compare' => '>=', 'meta_value' => wp_date( 'Y-m-d' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	return array(
 		array( 'Magazine: ads and sponsored stories', (int) ( $ads['live'] ?? 0 ) . ' ads running', 'Requests arrive under Messages. Approve one, then add it under Ads.', 'edit.php?post_type=su_ad' ),
-		array( 'Academy: guides and courses', $courses . ' courses published. The guide bundle is ' . ( su_guide_live() ? 'on sale' : 'not on sale yet' ), su_guide_live() ? 'Add the next course.' : 'Gumroad account verified. Confirm the Bangladesh payout settings, then paste the product link under Settings.', 'edit.php?post_type=su_course' ),
+		array( 'Academy: guides and courses', $courses . ' courses published. The guide bundle is ' . ( su_guide_live() ? 'on sale' : 'not on sale yet' ), su_guide_live() ? 'Add the next course.' : 'Gumroad account verified and payout settings saved. Next: paste the product link under Settings.', 'edit.php?post_type=su_course' ),
 		array( 'Affiliate links', $links[0] . ' links work, ' . $links[2] . ' clicks this month', $links[1] ? $links[1] . ' links are waiting for a partner address.' : 'Check your picks once a month.', 'edit.php?post_type=su_link' ),
 		array( 'Online store', $pay, sup_checkout_on() ? 'Watch your orders.' : 'A payment provider that accepts your account, then Settings → Store.', 'edit.php?post_type=product' ),
 		array( 'Shepherd Club', $members . ' members. ' . ( sup_club_open() ? 'On sale' : 'Waitlist open' ), sup_club_open() ? 'Publish something for members.' : 'Set a price on the two draft passes under Products, and switch checkout on.', 'users.php' ),
