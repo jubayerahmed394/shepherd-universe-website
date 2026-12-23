@@ -239,7 +239,7 @@ a.spot__box:hover .spot__btn{background:var(--espresso-3)}
 .topic__art{display:block;position:relative;overflow:hidden;aspect-ratio:1;border-radius:var(--radius-lg)}
 .topic--amber .topic__art{background:var(--amber)}.topic--olive .topic__art{background:var(--olive)}.topic--tomato .topic__art{background:var(--tomato)}
 .topic__art img{position:absolute;left:50%;top:8%;width:78%;transform:translateX(-50%);transition:transform .4s}
-.topic--olive .topic__art img{width:56%;top:7%}.topic--tomato .topic__art img{width:104%;max-width:none;top:7%}
+.topic--olive .topic__art img{width:56%;top:7%}.topic--tomato .topic__art img{width:84%;max-width:none;top:7%;left:58.5%}
 .topic--amber .topic__art img{width:80%;left:44%}
 .topic:hover img{transform:translateX(-50%) scale(1.04)}
 .topic__name{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.5vw,2rem);text-transform:uppercase;margin-top:1rem;line-height:1.1}
@@ -576,7 +576,7 @@ a.spot__box:hover .spot__btn{background:var(--espresso-3)}
   .story-grid__quiz{min-height:27rem}.story-grid__quiz img{bottom:auto;height:calc(100% - 5.5rem);object-position:57% 20%}.story-grid__quiz{background:var(--amber)}.story-grid__quiz-text{left:0;right:0;bottom:0;border-radius:0;min-height:5.5rem}
   .home .section .grid-3{gap:1.5rem}.home .grid-3 .card--card+.card--card{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center}.home .grid-3 .card--card+.card--card .card__body{padding:0}.home .grid-3 .card--card+.card--card .card__media img{aspect-ratio:1}.home .grid-3 .card--card+.card--card .card__dek{display:none}.home .grid-3 .card--card+.card--card .card__title{font-size:1.15rem}
   .topics{gap:.7rem}.topic__art{border-radius:1rem;aspect-ratio:3/4}.topic__art img{top:14%!important}.topic__name{font-size:1.1rem;margin-top:.7rem}.topic__text{display:none}
-  .topic--olive .topic__art img{width:76%}.topic--tomato .topic__art img{width:116%}.topic--amber .topic__art img{width:104%;max-width:none}
+  .topic--olive .topic__art img{width:76%}.topic--tomato .topic__art img{width:102%;left:50%}.topic--amber .topic__art img{width:104%;max-width:none}
   .offer{grid-template-columns:7rem 1fr auto;min-height:10rem}.offer__cover{width:5.4rem;left:1rem}.offer__price{min-width:4.6rem;font-size:1.4rem}.offer__title{font-size:1.18rem}
   .bundle__covers{width:min(17rem,100%);margin-inline:auto}
   .panel__pup{right:1.25rem;width:8.5rem}.puppies{padding-top:7.5rem}
