@@ -521,10 +521,10 @@ Vomiting, diarrhea, drooling, wobbling, tremors, unusual sleepiness or excitemen
 ## Who to call
 
 | Country | Service | Phone |
-| US and Canada | ASPCA Animal Poison Control Center | (888) 426-4435 |
-| US and Canada | Pet Poison Helpline | (855) 764-7661 |
-| UK | Animal PoisonLine | 01202 509000 |
-| Australia | Animal Poisons Helpline | 1300 869 738 |
+| US and Canada | ASPCA Animal Poison Control Center | [(888) 426-4435](tel:+18884264435) |
+| US and Canada | Pet Poison Helpline | [(855) 764-7661](tel:+18557647661) |
+| UK | Animal PoisonLine | [01202 509000](tel:+441202509000) |
+| Australia | Animal Poisons Helpline | [1300 869 738](tel:1300869738) |
 
 Fees and opening hours differ, and some lines aren’t open overnight. If you can’t get through, call the nearest emergency vet. Save the number for your country in your phone today, next to your nearest emergency vet.
 

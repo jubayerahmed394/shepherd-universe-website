@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23: info@ mailbox and Owner Care Guide review (plugin 1.1.2)
+Site stays in maintenance mode.
+- All site email is sent from info@shepherduniverse.com through the Hostinger Mail API; form messages, WordPress and WooCommerce notices go there. Address shown on Contact, Privacy, Terms and in the footer.
+- Owner Care Guides: sources on all 13, softer puppy sleep figure, matching brushing advice, metric sizes, US wording, corrected road-trip caption, tappable poison line numbers.
+- Free guide PDF: clearer disclaimer, sources, poison line numbers, better photo crops.
+- Phones: product drawings no longer cropped; no stray dot under author names; no comment box when visitors can't comment.
+
 ## 2026-12-22: Launch checks (plugin 1.1.1)
 Site stays in maintenance mode.
 - The gear store is now ShepherdGear (dooglike.myshopify.com) everywhere. The old store was deleted.

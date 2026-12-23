@@ -25,7 +25,7 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Layout | 11 screen widths from 320 to 1920 px, no sideways scrolling |
 | Forms | Live: story form with a video clip. Test copy: all forms, including photo, video clip and link, fake and oversized files, missing usage rights and the spam trap |
 | SEO | Titles, descriptions, sharing images, structured data and sitemap in place |
-| Email | Live: contact form message sent from info@shepherduniverse.com reached the Gmail inbox; SPF, DKIM and DMARC pass |
+| Email | Live, Dec 23: free guide email sent from info@shepherduniverse.com reached a Gmail inbox with SPF, DKIM and DMARC pass; contact form message reached the info@ inbox |
 | **Not verified** | Real purchases; each email platform with a real key |
 
 ## Needed from the owner
@@ -36,7 +36,6 @@ The website is built, installed and tested. It can open as a free magazine with 
 | Payout check: which Shopify payment provider can pay you in Bangladesh | Confirm with the provider | Don't start selling |
 | Amazon Associates ID | Settings | Links work but earn nothing |
 | Google Analytics 4 ID | Settings | No visitor statistics |
-| Contact email on the domain | Settings | Form messages go to the site administrator's email |
 | Vet or qualified reviewer | Health articles | Articles say “general information” and name no reviewer |
 
 ## Before opening: owner checks
@@ -54,7 +53,7 @@ Hostinger → Tools → Maintenance mode → off. The search-engine block and th
 The old theme and plugin are still installed but switched off. A database backup and a copy of the old theme and plugin from before the redesign are in the hosting account, outside the public folder, in `su-backups`. The version just before the warm redesign is there too (`db-before-warm.sql.gz`, `theme-plugin-before-warm.tgz`).
 
 ## Updating
-The site sends email from `info@shepherduniverse.com`. If you change that mailbox password, update `SU_SMTP_PASS` in `wp-config.php` too, or emails stop.
+The site sends email from `info@shepherduniverse.com`. Access is a Hostinger Mail API token limited to that mailbox (`SU_MAIL_TOKEN` and `SU_MAIL_BOX` in `wp-config.php`), so changing the mailbox password doesn’t affect it. Deleting the token in hPanel stops all site email.
 
 The backup from just before the launch checks is `db-before-launch-qa.sql.gz` and `theme-plugin-before-launch-qa.tgz`.
 
