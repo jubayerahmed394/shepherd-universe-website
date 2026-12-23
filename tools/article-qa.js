@@ -4,6 +4,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const a = process.argv.slice(2), o = a.indexOf('--out'); const out = o > -1 ? a.splice(o, 2)[1] : require('os').tmpdir();
 const base = a.shift().replace(/\/$/, ''), pages = a, TAG = 'shepherdunive-20', WIDTHS = [320, 390, 768, 1024, 1440];
+if (!pages.length) { console.error('No pages given, nothing was checked.'); process.exit(1); }
 const linkCache = {};
 let free = 8; const wait = []; // At most eight requests at a time, to be gentle on the host.
 const slot = async fn => { if (free) free--; else await new Promise(r => wait.push(r)); try { return await fn(); } finally { wait.length ? wait.shift()() : free++; } };
