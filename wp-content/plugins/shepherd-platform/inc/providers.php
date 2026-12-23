@@ -130,3 +130,15 @@ function sup_api_post( $url, $headers, $body ) {
 	$code = (int) wp_remote_retrieve_response_code( $res );
 	return $code >= 200 && $code < 300 ? 'synced' : 'error: HTTP ' . $code;
 }
+
+/** Links between our own articles don't need a notice to moderate. */
+add_action(
+	'pre_ping',
+	static function ( &$links ) {
+		foreach ( $links as $i => $link ) {
+			if ( str_starts_with( $link, home_url() ) ) {
+				unset( $links[ $i ] );
+			}
+		}
+	}
+);
