@@ -4,6 +4,8 @@
 - Sign-ups go to Kit and get a tag for what they asked for (Weekly email, Free guide, 30-Day Reset, Quiz, waitlists). Any that fail are retried every hour for two days. The key is stored in Shepherd Universe > Settings, never in this repository.
 - The seven 30-Day Reset emails (January 11 to February 9) and the weekly emails live in `content/emails.md`. `tools/kit-emails.py` puts them into Kit as broadcasts, because Kit's free plan has no sequences.
 - The privacy policy names Kit.
+- Kit forms are not used: adding someone to one sends Kit's own confirmation email.
+- Before the first send: verify shepherduniverse.com in Kit (Settings > Email > Verified Sending Domains). Until then Kit email fails DMARC alignment and a test landed in spam.
 
 ## 2026-12-23: Site opened to the public
 The owner approved opening. Maintenance mode is off. The Shopify store password stays on.

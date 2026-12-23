@@ -28,7 +28,7 @@ function sup_fields() {
 		'Email platform'        => array(
 			'mail_provider' => array( 'Send new subscribers to', 'select', 'Sign-ups are always saved on this site too, so nothing is lost before you connect one.', array( '' => 'Not connected (save here only)', 'mailerlite' => 'MailerLite', 'kit' => 'Kit' ) ),
 			'mail_api_key'  => array( 'API key', 'secret', 'MailerLite: Integrations → API. Kit: Settings → Developer → V4 key.' ),
-			'mail_list_id'  => array( 'MailerLite group ID or Kit form ID', 'text', 'Used when a list below is empty.' ),
+			'mail_list_id'  => array( 'MailerLite group ID or Kit form ID', 'text', 'MailerLite: used when a list below is empty. Kit: leave all of these empty. Sign-ups are tagged instead, and a Kit form would also send its own “confirm your subscription” email.' ),
 			'mail_list_free-guide' => array( 'List ID: free guide', 'text', '' ),
 			'mail_list_reset'      => array( 'List ID: 30-Day Reset', 'text', '' ),
 			'mail_list_quiz'       => array( 'List ID: quiz', 'text', '' ),
