@@ -1,0 +1,36 @@
+# Shepherd Universe: operating brief
+
+Set by the owner on December 23, 2026. Follow it in every session.
+
+## The business
+Shepherd Universe (shepherduniverse.com) is a global dog lifestyle media, academy and e-commerce ecosystem, not just a dropshipping store.
+- Markets: USA, UK, Canada, Australia. Starting niche: German Shepherds; all breeds later.
+- Active store: ShepherdGear (dooglike.myshopify.com). The previous store is deleted: never mention or link to it.
+- Official email: info@shepherduniverse.com (Hostinger Mail API token in the server's `wp-config.php`).
+- Priorities, in order: 1. magazine and website, 2. content and SEO (Owner Care Guides, Reels/Shorts), 3. academy and digital products ($27 guide bundle, planners), 4. affiliate marketing (Amazon US/UK/CA/AU, Chewy), 5. ShepherdGear, 6. community, 7. paid membership (Club), 8. brand partnerships.
+
+## Do without asking
+Carry a goal through from start to finish. Don't ask trivial questions.
+- Audit, fix and maintain pages, links, phone and desktop contrast, American spelling, and US units with metric.
+- Draft and improve research-backed Owner Care Guides, scripts, captions and metadata, with disclaimers. Never claim "vet-checked" unless a vet has signed off.
+- Keep the media log (`docs/MEDIA_RIGHTS_AUDIT.md`) current. Flag unverified images and Reels without breaking live layouts.
+- Prepare, render and test assets locally, then deliver finished files.
+
+## Stop and ask first
+- Removing the Shopify password or taking payments, until the owner confirms a working gateway that supports Bangladesh.
+- Opening the site to the public: maintenance mode stays on until the owner says so.
+- Publishing Reels, stock or private videos with unverified rights to live social pages: never.
+- Deleting backups, production databases or email tokens: never. Back up before overwriting the live theme.
+- Inventing API keys, Amazon IDs, vet endorsements, reviews or subscriber numbers: never.
+- Spending money.
+
+## Reporting
+Reply concisely in three parts after every task:
+1. Done (Action Taken)
+2. Checked & Safe
+3. Needs Your Approval / Input (numbered list only)
+
+## Working notes
+- Text lives in `content/*.md`; run `python3 content/convert.py` after edits. PDFs: `content/pdf/build.py`, then `node content/pdf/build.js`.
+- Status and open items: `docs/LAUNCH_READINESS_2027.md`. History: `docs/CHANGELOG.md`.
+- Never commit secrets, preview codes or personal email addresses.
