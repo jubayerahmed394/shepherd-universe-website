@@ -44,7 +44,7 @@ $sue_img   = SUE_URI . '/assets/img/';
 			</div>
 			<div class="hero__art">
 				<span class="hero__arch" aria-hidden="true"></span>
-				<img class="hero__dog" src="<?php echo esc_url( $sue_img . 'dog-hero.webp' ); ?>" srcset="<?php echo esc_url( $sue_img . 'dog-hero-s.webp' ); ?> 440w, <?php echo esc_url( $sue_img . 'dog-hero.webp' ); ?> 715w" sizes="(max-width: 900px) 70vw, 420px" width="715" height="961" alt="<?php esc_attr_e( 'A smiling black and tan German Shepherd with both ears up', 'shepherd-editorial' ); ?>" fetchpriority="high" decoding="async">
+				<img class="hero__dog" src="<?php echo esc_url( $sue_img . 'dog-hero.webp' ); ?>" srcset="<?php echo esc_url( $sue_img . 'dog-hero-s.webp' ); ?> 440w, <?php echo esc_url( $sue_img . 'dog-hero.webp' ); ?> 715w" sizes="(max-width: 768px) 190px, (max-width: 900px) 70vw, 420px" width="715" height="961" alt="<?php esc_attr_e( 'A smiling black and tan German Shepherd with both ears up', 'shepherd-editorial' ); ?>" fetchpriority="high" decoding="async">
 				<span class="hero__burst" aria-hidden="true"><?php echo sue_burst( 'paw' ); // phpcs:ignore ?></span>
 				<a class="ticket-label" href="<?php echo esc_url( sue_url( 'german-shepherd' ) ); ?>"><span><?php esc_html_e( 'German Shepherd', 'shepherd-editorial' ); ?></span></a>
 			</div>

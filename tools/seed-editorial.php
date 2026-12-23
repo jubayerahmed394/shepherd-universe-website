@@ -225,9 +225,9 @@ foreach ( array( 'directory', 'saved-articles', 'join', 'hello-world', 'sample-p
 $up = wp_upload_dir();
 wp_mkdir_p( $up['basedir'] . '/guides' );
 $set = get_option( 'su_settings', array() );
-foreach ( array( 'free-guide' => '10-mistakes-new-shepherd-owners-make.pdf', 'reset-calendar' => '30-day-shepherd-reset-calendar.pdf' ) as $src => $dst ) {
+foreach ( array( 'free-guide' => '10-mistakes-new-shepherd-owners-make.pdf', 'reset-calendar' => '30-day-shepherd-reset-calendar.pdf', 'media-kit' => 'shepherd-universe-media-kit.pdf' ) as $src => $dst ) {
 	copy( "$root/content/pdf/$src.pdf", $up['basedir'] . '/guides/' . $dst );
-	$key = 'reset-calendar' === $src ? 'file_reset' : 'file_free-guide';
+	$key = array( 'free-guide' => 'file_free-guide', 'reset-calendar' => 'file_reset', 'media-kit' => 'file_media_kit' )[ $src ];
 	if ( empty( $set[ $key ] ) || false !== strpos( $set[ $key ], '/guides/' ) ) {
 		$set[ $key ] = $up['baseurl'] . '/guides/' . $dst;
 	}

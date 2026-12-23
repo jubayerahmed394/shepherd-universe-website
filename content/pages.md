@@ -790,7 +790,7 @@ desc: Billboards, web banners, sponsored articles, gear reviews, newsletter spon
 # Put your brand beside the dog
 {lp-hero__dek} Billboards, display, sponsored stories and newsletter partnerships in independent dog media, for readers in the US, the UK, Canada and Australia.
 [btn Request a placement](#book)
-[Request our media kit](#media-kit)
+[See our media kit](#media-kit)
 :::
 ::: lp-hero__img
 ![German Shepherd standing in a meadow in warm evening light](img:gsd-hero)
@@ -848,10 +848,10 @@ Rates and current audience figures are available on request, and every price is 
 ::: section section--paper
 ::: container lp-two
 :::
-<h2 class="lp-title" id="media-kit">Request our media kit</h2>
+<h2 class="lp-title" id="media-kit">Our media kit</h2>
 The facts brands ask for first:
 | Media kit | In short |
-| Community | 396K+ followers on Facebook |
+| Community | 396K+ followers on [Facebook](https://www.facebook.com/ShepherdUniverseOfficial) |
 | Readers we write for | United States, United Kingdom, Canada, Australia |
 | Formats | Billboard ads, display banners, sponsored gear reviews, newsletter and 30-Day Reset sponsorships |
 | Rates | On request |
@@ -859,7 +859,7 @@ The facts brands ask for first:
 Our website is new, so we’d rather send you current numbers than print a figure that’s out of date next month.
 :::
 ::: lp-panel
-<h2>Where should we send it?</h2>
+<h2>Take it with you</h2>
 [su_media_kit]
 :::
 :::
@@ -1154,21 +1154,29 @@ desc: How refunds work for Shepherd Universe digital guides, courses and members
 
 Something not right with a purchase? Email [info@shepherduniverse.com](mailto:info@shepherduniverse.com) or use the [contact form](/contact/). Include the email address you used and your order number, if you have one. We aim to reply within three working days.
 
-## Digital guides and downloads
+## Paid guides aren’t on sale yet
 
-We’ll replace the file or refund you if:
+Checkout on this website is closed for now. The terms below apply to paid digital guides from the day it opens.
 
-- The download doesn’t work and we can’t fix it
+## Paid digital guides: 30 days
+
+You have 30 days from the day you buy to ask for a refund.
+
+**If you haven’t downloaded the guide,** you get a full refund. You don’t need to give a reason.
+
+**If you’ve already downloaded it,** you can keep the file, so we don’t usually refund a change of mind. Within the 30 days we’ll still replace the guide or refund you if:
+
+- The file is damaged or won’t open, and we can’t fix it
 - You were charged twice, or bought the same guide twice by mistake
 - The guide is clearly different from its description
 
-Tell us within 30 days of buying, so that we can find your order.
+## Free guides and free courses
 
-Because you can keep a digital file once you’ve downloaded it, we don’t usually refund a guide because you’ve changed your mind. If you haven’t downloaded it yet, write to us and we’ll refund you.
+Our free guides, printables and courses cost nothing, so there’s nothing to refund. If a free download doesn’t arrive or won’t open, write to us and we’ll send it again. You can unsubscribe from our emails at any time and keep what you’ve downloaded.
 
-## Courses and Club membership
+## Paid courses and Club membership
 
-Paid courses and Club membership aren’t on sale yet. Before they open, this page will explain cancellation and refunds for both. Free courses cost nothing, so there’s nothing to cancel.
+Neither is on sale yet. Before they open, this page will explain cancellation and refunds for both.
 
 ## Physical products
 

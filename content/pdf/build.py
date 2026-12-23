@@ -128,3 +128,33 @@ body=f'''<section class="page"><div class="hd"><img src="{img}/gsd-running.jpg">
 <section class="page"><h1 style="font-size:25pt;margin-bottom:.2in">What to do each day</h1><div class="cols">{lst(1,30)}</div><p style="position:absolute;bottom:.3in;left:.5in;right:.5in;font:500 8pt/1.4 Nunito Sans;color:#6a5444">Missed a day? Just carry on. Go slower with puppies, seniors and dogs with health problems. General information, not veterinary advice. Full guides: shepherduniverse.com/training</p></section>'''
 (here/'reset-calendar.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>The 30-Day Shepherd Reset</title><style>{R}</style>{body}</html>')
 (here/'reset-tasks.json').write_text(json.dumps([{"day":i,"task":t,"how":x} for i,(t,x) in enumerate(T,1)],ensure_ascii=False,indent=1))
+
+# Media kit: verified facts only. No traffic, reach or price figures until there are real ones to print.
+theme = (root/'wp-content/themes/shepherd-editorial/assets/img').as_uri()
+K=f"""@page{{size:letter;margin:0}}{CSS}
+.k1{{background:#3b2618;color:#fff6e6;padding:0}} .k1 .bar{{padding:.6in .75in 0;font:600 17pt Fredoka}} .k1 .bar span{{color:#ffc94d}}
+.k1 .in{{padding:.75in .75in 0;position:relative;z-index:2}} .k1 h1{{font-size:50pt;line-height:1.02;margin:.14in 0 .22in;max-width:6.6in}} .k1 .in p:last-child{{font-size:15pt;max-width:5.4in}} .k1 .eyebrow{{color:#ffc94d;font-size:11pt}}
+.k1 .arch{{position:absolute;right:.75in;bottom:0;width:4.1in;height:4.55in;background:#ffc94d;border-radius:2.05in 2.05in 0 0}} .k1 .dog{{position:absolute;right:.75in;bottom:0;width:4.1in;display:block}}
+.k1 .where{{position:absolute;left:.75in;bottom:.75in;width:2.6in;font-size:11.5pt;line-height:1.5}} .k1 .where b{{display:block;font:600 15pt Fredoka;color:#ffc94d;margin-bottom:.05in}}
+.k h2{{font-size:29pt;margin-bottom:.12in}} .k .lead{{font-size:13.5pt;max-width:6.4in;margin-bottom:.3in}} .k h3{{font-size:15.5pt;margin-bottom:.05in}}
+.big{{background:#ffc94d;border-radius:.22in;padding:.3in .35in;display:flex;gap:.35in;align-items:center;margin-bottom:.18in}} .big b{{font:600 50pt/1 Fredoka;white-space:nowrap}} .big p{{font-size:12.5pt;line-height:1.42}}
+.four{{display:grid;grid-template-columns:repeat(4,1fr);gap:.14in;margin-bottom:.36in}} .four div{{background:#bcd06c;border-radius:.16in;padding:.17in .12in;text-align:center;font:600 13pt/1.2 Fredoka}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:.3in}} .two p,.two li{{font-size:11.5pt;line-height:1.48}} .two ul{{padding-left:.18in}} .two li{{margin-bottom:.05in}} .two img{{width:100%;height:2.75in;object-fit:cover;border-radius:.2in;display:block}}
+.f{{display:grid;grid-template-columns:1.95in 1fr;gap:.25in;padding:.155in 0;border-bottom:1px solid #e6d6bb}} .f p{{font-size:11.5pt;line-height:1.42}} .f h3{{font-size:14.5pt;line-height:1.15}}
+.ct{{background:#3b2618;color:#fff6e6;border-radius:.22in;padding:.3in .35in;margin-top:.28in;display:grid;grid-template-columns:1fr 1.45in;gap:.3in;align-items:center}} .ct h3{{font-size:20pt;color:#ffc94d}} .ct a{{color:#fff6e6;font-weight:700}} .ct p{{font-size:12pt;line-height:1.5}} .ct .r{{text-align:center;border-left:1px solid #7a604c;padding-left:.25in;font-size:10.5pt}} .ct .r b{{display:block;font:600 17pt/1.1 Fredoka}}"""
+FM=[("Billboard ads","The widest space we have, at the top of the homepage and of every section, from Training to Gear. Made for launches and seasonal offers."),
+("Display banners","In the homepage feed, in the middle and at the end of articles, and beside the text on desktop."),
+("Sponsored content and reviews","A useful story built around your expertise, or an honest look at your product. You can check the facts. You can’t buy the verdict."),
+("Newsletter and 30‑Day Reset","One sponsor in an issue of The Shepherd Letter, or a partner for our 30-day training program by email."),
+("Community and public notices","Rescues, clubs, events and small local businesses: tell us what you’d like people to know.")]
+foot=lambda n:f'<div class="foot"><span>Shepherd Universe media kit, December 2026</span><span>{n}</span></div>'
+body=f'''<section class="page k1"><div class="bar"><span>Shepherd</span> Universe</div><div class="in"><p class="eyebrow">Media kit</p><h1>Put your brand beside the dog</h1><p>Independent dog media, built around the German Shepherd.</p></div><div class="arch"></div><img class="dog" src="{theme}/dog-hero.webp"><div class="where"><b>shepherduniverse.com</b>Training, puppies, wellness, nutrition, breeds, rescue, sports and gear</div></section>
+<section class="page k"><h2>Who we are</h2><p class="lead">Shepherd Universe started as a Facebook page for German Shepherd owners. Now it’s also a magazine, with practical guides that name their sources.</p>
+<div class="big"><b>396K+</b><p><strong>followers on Facebook</strong><br>facebook.com/ShepherdUniverseOfficial</p></div>
+<h3>Core markets</h3><div class="four" style="margin-top:.08in"><div>United States</div><div>United Kingdom</div><div>Canada</div><div>Australia</div></div>
+<div class="two"><img src="{img}/gsd-dandelions.jpg" style="object-position:35% 20%"><div><h3>What you can count on</h3><ul><li>Every paid placement is labeled</li><li>Advertisers never decide what we write or recommend</li><li>No pop-ups, autoplay or sound</li><li>No ads inside our emergency health guides</li><li>A click report when a display ad ends</li></ul></div></div>
+<p style="margin-top:.32in;font-size:11.5pt;max-width:6.7in"><strong>About website numbers.</strong> The site opened in December 2026, so we don’t print traffic figures yet. Ask us, and we’ll send what we have on the day.</p>{foot(2)}</section>
+<section class="page k"><h2>Ways to work with us</h2>{''.join(f'<div class="f"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in FM)}
+<div style="margin-top:.26in"><h3>What we don’t run</h3><p style="font-size:11.5pt;line-height:1.48">Shock, prong or choke collars, puppy sales, health claims without evidence, and gambling, adult, political or misleading ads.</p></div>
+<div class="ct"><div><h3>Tell us what you’re planning</h3><p>Send your goal and dates. We’ll reply with formats, availability and a price. Nothing runs before you say yes.</p><p style="margin-top:.1in"><a href="mailto:info@shepherduniverse.com">info@shepherduniverse.com</a><br><a href="https://shepherduniverse.com/advertise/">shepherduniverse.com/advertise</a></p></div><div class="r">Rates<b>On request</b></div></div>{foot(3)}</section>'''
+(here/'media-kit.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Shepherd Universe Media Kit</title><style>{K}</style>{body}</html>')

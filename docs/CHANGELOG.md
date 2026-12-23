@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23: Phone cover story, media kit PDF, refund terms (theme 1.4.1, plugin 1.6.1)
+- Phone cover story (768 px and narrower): button and whole dog fit in the first screen. The hero now ends at about 624 px instead of 909 px on a 412 px phone. Cause: `.hero .hero__art` and `.hero__copy` in `main.css` had no height limit on phones. The new rules are the last hero block in that file.
+- Media kit PDF: `content/pdf/media-kit.pdf`, download on /advertise/#media-kit. Verified facts only.
+- Refund policy: 30 days for paid guides once checkout opens, separate terms for downloaded and free guides.
+
 ## 2026-12-23: Business model completed (theme 1.4.0, plugin 1.6.0)
 - Academy: courses with lessons (admin menu Academy). A course can be free, for Club members, or for buyers of one product. First course: Puppy Foundations, free, seven lessons, no account. Progress stays in the reader's browser.
 - Shepherd Club: membership until a date, sold as passes for a number of days ("Shepherd Club days" on a product). Paid orders add the days, refunds take them back. Two draft passes without a price wait under Products. Articles can be limited to members. The public page shows the waitlist until a pass is on sale. No automatic renewal.

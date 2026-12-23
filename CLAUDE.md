@@ -24,6 +24,10 @@ Carry a goal through from start to finish. Don't ask trivial questions.
 - Inventing API keys, Amazon IDs, vet endorsements, reviews or subscriber numbers: never.
 - Spending money.
 
+## Owner decisions (December 23, 2026)
+- Amazon Associates only for now; no Chewy or insurance applications yet. Media kit rates: "On request".
+- Payments: see "Open" in `docs/LAUNCH_READINESS_2027.md`. Dodo Payments takes no new merchants from Bangladesh.
+
 ## Reporting
 Reply concisely in three parts after every task:
 1. Done (Action Taken)

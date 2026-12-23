@@ -95,7 +95,7 @@ add_shortcode(
 			. sup_form_open( 'mediakit' ) . '<div class="su-form__grid">' . sup_field( 'Your name', 'name', 'text', 'required autocomplete="name"' ) . sup_field( 'Work email', 'email', 'email', 'required autocomplete="email"' ) . '</div>'
 			. sup_field( 'Company or brand', 'company', 'text', 'required autocomplete="organization"' )
 			. sup_field( 'What are you planning? (optional)', 'message', 'textarea', 'class="su-short" placeholder="Product, dates or format, if you know them"' )
-			. '<button class="btn" type="submit">Request the media kit</button><p class="su-form__hint">We use your details only to reply. See our ' . sup_privacy_link() . '.</p></form>';
+			. '<button class="btn" type="submit">' . ( $file ? 'Send my question' : 'Request the media kit' ) . '</button><p class="su-form__hint">We use your details only to reply. See our ' . sup_privacy_link() . '.</p></form>';
 	}
 );
 
