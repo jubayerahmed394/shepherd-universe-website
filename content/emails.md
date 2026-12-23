@@ -57,7 +57,7 @@ Week 2 is about body care. The goal isn’t a perfectly groomed dog. It’s a do
 
 If your dog growls, stiffens or pulls away when you touch a certain spot, stop and call your vet. It may hurt.
 
-Not sure which brush to use today? Read [the only 3 brushes you need](https://shepherduniverse.com/product-reviews/best-brushes-for-german-shepherds/).
+Not sure which brush to use today? Read [the only 3 brushes you need](https://shepherduniverse.com/best-brushes-for-german-shepherds/).
 
 *That guide contains affiliate links. If you buy through them, we may earn a commission at no extra cost to you.*
 
@@ -127,7 +127,7 @@ Today is day 30. One last task: do your dog’s favorite task again, and take a 
 
 Whether you did all 30 days or 12 of them, your Shepherd got more of your time and attention this month. That counts.
 
-Now a favor. We’d love to see your dog and hear what changed, even if it’s one small thing. [Share your story and photo here](https://shepherduniverse.com/submit-your-story/). We only publish with your permission, and we’ll email you first.
+Now a favor. We’d love to see your dog and hear what changed, even if it’s one small thing. [Share your story and photo here](https://shepherduniverse.com/dog-of-the-week/). We only publish with your permission, and we’ll email you first.
 
 What now? Pick the two or three tasks that helped most and keep them. Five minutes a day is enough.
 
