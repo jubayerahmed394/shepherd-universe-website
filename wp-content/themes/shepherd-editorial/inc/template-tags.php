@@ -122,6 +122,7 @@ function sue_cat_accent( $slug ) {
 		'stories'         => 'ember',
 		'breeds'          => 'sable',
 		'lifestyle'       => 'slate',
+		'sports'          => 'moss',
 		'product-reviews' => 'moss',
 	);
 	return $map[ $slug ] ?? 'sable';
@@ -183,7 +184,19 @@ function sue_byline( $post = null, $show_author = true ) {
 function sue_dek( $post = null, $words = 24 ) {
 	$post = get_post( $post );
 	$text = has_excerpt( $post ) ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
-	return wp_trim_words( $text, $words, '…' );
+	$limit = $words + 12; // A little slack lets a second sentence in.
+	if ( str_word_count( $text ) <= $limit ) {
+		return $text;
+	}
+	// End on a full sentence when one fits, so teasers never stop mid-thought.
+	$dek = '';
+	foreach ( preg_split( '/(?<=[.!?])\s+/u', $text ) as $sentence ) {
+		if ( str_word_count( $dek . ' ' . $sentence ) > $limit ) {
+			break;
+		}
+		$dek = trim( $dek . ' ' . $sentence );
+	}
+	return $dek ? $dek : preg_replace( '/[\s,;:–—-]+…$/u', '…', wp_trim_words( $text, $words, '…' ) );
 }
 
 /**

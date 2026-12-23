@@ -1,6 +1,6 @@
 <?php
 /**
- * Public form endpoint: newsletter, contact, partnership and Submit your story.
+ * Public form endpoint: newsletter, contact, partnership, ad booking and Submit your story.
  *
  * Forms carry no nonce on purpose: pages are cached, visitors are anonymous, and nothing here
  * acts on a logged-in user's behalf. Spam control: honeypot and rate limits.
@@ -93,6 +93,10 @@ function sup_process_form( WP_REST_Request $req ) {
 		return esc_html__( 'Thank you. We’ll review your brief and reply by email within two working days.', 'shepherd-platform' );
 	}
 
+	if ( 'ad' === $type ) {
+		return sup_process_ad( $req, $get, $long, $name, $email );
+	}
+
 	if ( 'dog' === $type ) {
 		if ( ! $req->get_param( 'permission' ) ) {
 			return new WP_Error( 'permission', __( 'Please check the usage-rights box so we’re allowed to share your photo or video.', 'shepherd-platform' ) );
@@ -136,9 +140,9 @@ function sup_process_form( WP_REST_Request $req ) {
 }
 
 /** Save an uploaded photo: images only, resized, re-encoded so location data is removed. */
-function sup_store_photo( $file ) {
+function sup_store_photo( $file, $prefix = 'dog', $title = 'Story submission photo' ) {
 	if ( ! $file || ! empty( $file['error'] ) || empty( $file['tmp_name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
-		return new WP_Error( 'photo', __( 'Please add a photo of your dog (JPG, PNG or WebP, up to 8 MB).', 'shepherd-platform' ) );
+		return new WP_Error( 'photo', __( 'That photo didn’t arrive. Please send a JPG, PNG or WebP up to 8 MB.', 'shepherd-platform' ) );
 	}
 	$info = @getimagesize( $file['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 	if ( $file['size'] > 8 * MB_IN_BYTES || ! $info || ! in_array( $info[2], array( IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP ), true ) || $info[0] * $info[1] > 50000000 ) {
@@ -158,14 +162,17 @@ function sup_store_photo( $file ) {
 		$scale = 2000 / max( imagesx( $img ), imagesy( $img ) );
 		$img   = imagescale( $img, (int) round( imagesx( $img ) * $scale ), (int) round( imagesy( $img ) * $scale ) );
 	}
+	$flat = imagecreatetruecolor( imagesx( $img ), imagesy( $img ) ); // Transparent areas become white, not black.
+	imagefill( $flat, 0, 0, imagecolorallocate( $flat, 255, 255, 255 ) );
+	imagecopy( $flat, $img, 0, 0, 0, 0, imagesx( $img ), imagesy( $img ) );
 	ob_start();
-	imagejpeg( $img, null, 86 );
-	$up = wp_upload_bits( 'dog-' . strtolower( wp_generate_password( 14, false ) ) . '.jpg', null, ob_get_clean() );
+	imagejpeg( $flat, null, 86 );
+	$up = wp_upload_bits( $prefix . '-' . strtolower( wp_generate_password( 14, false ) ) . '.jpg', null, ob_get_clean() );
 	if ( ! empty( $up['error'] ) ) {
 		return new WP_Error( 'photo', __( 'We couldn’t save the photo. Please try again.', 'shepherd-platform' ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'Story submission photo', 'post_status' => 'private' ), $up['file'] );
+	$id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => $title, 'post_status' => 'private' ), $up['file'] );
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $up['file'] ) );
 	return $id;
 }
@@ -322,6 +329,11 @@ add_filter(
 			'callback'             => static function ( $email ) {
 				$n = 0;
 				foreach ( sup_person_posts( $email ) as $p ) {
+					$ad = (int) get_post_meta( $p->ID, '_su_ad', true );
+					if ( $ad && 'draft' === get_post_status( $ad ) ) { // An unpublished ad goes with its request.
+						wp_delete_attachment( (int) get_post_thumbnail_id( $ad ), true );
+						wp_delete_post( $ad, true );
+					}
 					foreach ( array_filter( array( get_post_thumbnail_id( $p ), (int) get_post_meta( $p->ID, '_su_video', true ) ) ) as $file ) {
 						wp_delete_attachment( $file, true );
 					}

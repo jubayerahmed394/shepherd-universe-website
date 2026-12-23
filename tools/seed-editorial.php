@@ -30,7 +30,7 @@ $log = array( 'created' => 0, 'updated' => 0, 'kept' => 0 );
 
 /* ---------- Settings ---------- */
 update_option( 'blogname', 'Shepherd Universe' );
-update_option( 'blogdescription', 'German Shepherd training, care, stories and honest gear advice' );
+update_option( 'blogdescription', 'Dog stories, guides, sports and honest gear advice' );
 update_option( 'comment_moderation', 1 );
 update_option( 'permalink_structure', '/%category%/%postname%/' );
 $GLOBALS['wp_rewrite']->set_permalink_structure( '/%category%/%postname%/' );
@@ -134,7 +134,8 @@ $cats = array(
 	'lifestyle'       => array( 'Lifestyle', 'Homes, travel and everyday life with a dog.' ),
 	'stories'         => array( 'Stories', 'Famous dogs, working dogs and yours.' ),
 	'breeds'          => array( 'Breeds', 'Breed advice, temperament and how to choose.' ),
-	'product-reviews' => array( 'Product Reviews', 'What to buy, what to skip and how to choose.' ),
+	'sports'          => array( 'Sports', 'Agility, rally, scent work and other jobs for clever dogs.' ),
+	'product-reviews' => array( 'Gear', 'What to buy, what to skip and how to choose.' ),
 );
 $cat = array();
 foreach ( $cats as $slug => $c ) {
@@ -371,7 +372,7 @@ $locations = get_theme_mod( 'nav_menu_locations', array() );
 $names     = array( 'primary' => 'Main menu', 'utility' => 'Top bar', 'footer_explore' => 'Footer: Explore', 'footer_shop' => 'Footer: Shop', 'footer_company' => 'Footer: Company', 'footer_legal' => 'Footer: Legal' );
 foreach ( $names as $loc => $name ) {
 	$have = wp_get_nav_menu_object( $name );
-	$new  = '2' !== (string) get_option( '_su_menu_rev' ) && 'footer_legal' !== $loc; // The redesign changed these menus once.
+	$new  = '3' !== (string) get_option( '_su_menu_rev' ) && 'footer_legal' !== $loc; // The redesign changed these menus once.
 	if ( $have && ! $new ) {
 		$locations[ $loc ] = $have->term_id;
 		continue;
@@ -380,18 +381,24 @@ foreach ( $names as $loc => $name ) {
 		wp_delete_post( $item->ID, true );
 	}
 	$menu = $have ? $have->term_id : wp_create_nav_menu( $name );
-	foreach ( sue_default_menu( $loc ) as $slug => $label ) {
+	$add = static function ( $slug, $label, $parent = 0 ) use ( $menu, $page, $shop ) {
 		$pid = 'shop' === $slug ? $shop : ( $page[ $slug ] ?? 0 );
 		if ( ! $pid ) {
 			WP_CLI::warning( "Menu item without page: $slug" );
-			continue;
+			return 0;
 		}
-		wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $label, 'menu-item-object' => 'page', 'menu-item-object-id' => $pid, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+		return wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => $label, 'menu-item-object' => 'page', 'menu-item-object-id' => $pid, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-parent-id' => $parent ) );
+	};
+	foreach ( sue_default_menu( $loc ) as $slug => $label ) {
+		$item = $add( $slug, is_array( $label ) ? $label[0] : $label );
+		foreach ( is_array( $label ) ? $label[1] : array() as $sub => $sub_label ) {
+			$add( $sub, $sub_label, $item );
+		}
 	}
 	$locations[ $loc ] = $menu;
 }
 set_theme_mod( 'nav_menu_locations', $locations );
-update_option( '_su_menu_rev', '2' );
+update_option( '_su_menu_rev', '3' );
 $legal = $locations['footer_legal'];
 if ( ! in_array( (int) $page['photo-credits'], array_map( static fn( $i ) => (int) $i->object_id, (array) wp_get_nav_menu_items( $legal ) ), true ) ) {
 	wp_update_nav_menu_item( $legal, 0, array( 'menu-item-title' => 'Photo Credits', 'menu-item-object' => 'page', 'menu-item-object-id' => $page['photo-credits'], 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );

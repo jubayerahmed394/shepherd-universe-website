@@ -8,16 +8,16 @@
 defined( 'ABSPATH' ) || exit;
 
 $sue_tiles = array(
-	array( 'puppies', __( 'Puppies', 'shepherd-editorial' ), __( 'Biting, sleep and those ears', 'shepherd-editorial' ), 'puppy-lie.webp', 'amber', 469, 606 ),
-	array( 'training', __( 'Training', 'shepherd-editorial' ), __( 'Ten kind minutes a day', 'shepherd-editorial' ), 'dog-run.webp', 'olive', 466, 1128 ),
-	array( 'rescue', __( 'Rescue', 'shepherd-editorial' ), __( 'Adopt, foster and settle in', 'shepherd-editorial' ), 'dog-longcoat.webp', 'tomato', 560, 792 ),
+	array( 'puppies', __( 'Puppies', 'shepherd-editorial' ), __( 'Biting, sleep and the first year', 'shepherd-editorial' ), 'puppy-lie.webp', 'amber', 469, 606 ),
+	array( 'training', __( 'Training', 'shepherd-editorial' ), __( 'Clear lessons, ten minutes a day', 'shepherd-editorial' ), 'dog-run.webp', 'olive', 466, 1128 ),
+	array( 'rescue', __( 'Rescue', 'shepherd-editorial' ), __( 'Adopting, fostering and settling in', 'shepherd-editorial' ), 'dog-longcoat.webp', 'tomato', 560, 792 ),
 );
 ?>
 <section class="section section--tight" aria-labelledby="topics-title">
 	<div class="container">
 		<header class="collection-head">
-			<h2 class="section-head__title" id="topics-title"><?php esc_html_e( 'Where are you with your Shepherd?', 'shepherd-editorial' ); ?></h2>
-			<p><?php esc_html_e( 'Land shark, teenager or a second chance: start with the stage you’re in.', 'shepherd-editorial' ); ?></p>
+			<h2 class="section-head__title" id="topics-title"><?php esc_html_e( 'Start where you are', 'shepherd-editorial' ); ?></h2>
+			<p><?php esc_html_e( 'A new puppy, a strong-willed teenager or a rescue finding its feet: pick your stage.', 'shepherd-editorial' ); ?></p>
 		</header>
 		<ul class="topics">
 			<?php foreach ( $sue_tiles as $sue_t ) : ?>

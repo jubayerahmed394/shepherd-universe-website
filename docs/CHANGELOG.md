@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-23: Ads, Sports and Guides (plugin 1.2.0)
+Site stays in maintenance mode.
+- Ads: homepage billboard, homepage sponsored card and article card. Labeled “Sponsored” or “Partner”, with start and end dates and a click count. No tracking code, no pop-ups. Empty places show our own promo or nothing.
+- `/advertise/`: placements, ad rules and a request form. Each request is emailed to info@ and saved as a draft ad.
+- New Sports section with three guides, a Guides page, and a shorter menu: Shepherds, Guides, Sports, Lifestyle, Stories, Gear.
+- Copy polish across homepage, footer, partner, about, story and policy pages. Teasers end on a full sentence.
+- Phones: larger tap areas, no stray dots in date lines, better photo crops, Escape closes menus.
+
+### Running an ad
+1. Shepherd Universe > Ads: open the draft made by the request, or press Add ad.
+2. Check the placement, label, text, link, image and dates. Agree on price and rights in writing first.
+3. Press Publish. It shows between the two dates, then our own promo returns.
+4. Two ads in one place: the lowest Order number shows first.
+5. Settings > “Ads: what an empty placement shows” picks the promo, or nothing.
+
 ## 2026-12-23: info@ mailbox and Owner Care Guide review (plugin 1.1.2)
 Site stays in maintenance mode.
 - All site email is sent from info@shepherduniverse.com through the Hostinger Mail API; form messages, WordPress and WooCommerce notices go there. Address shown on Contact, Privacy, Terms and in the footer.

@@ -42,19 +42,19 @@ $sue_tools = function_exists( 'wc_get_products' ) ? wc_get_products( array( 'sta
 					<p><?php esc_html_e( 'Shop dog gear at the ShepherdGear store. Checkout, shipping and returns are handled there.', 'shepherd-editorial' ); ?></p>
 					<a class="btn btn--espresso" href="<?php echo esc_url( $sue_store ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Visit ShepherdGear', 'shepherd-editorial' ); ?><span aria-hidden="true">→</span></a>
 				<?php else : ?>
-					<p><?php esc_html_e( 'The ShepherdGear store is getting ready to open. Until then, use our buying guides to work out what your dog needs.', 'shepherd-editorial' ); ?></p>
+					<p><?php esc_html_e( 'Our store opens soon. Until then, our buying guides will help you choose what your dog needs.', 'shepherd-editorial' ); ?></p>
 					<a class="btn btn--espresso" href="<?php echo esc_url( sue_url( 'product-reviews' ) ); ?>"><?php esc_html_e( 'Read the gear guides', 'shepherd-editorial' ); ?></a>
 				<?php endif; ?>
 			</article>
 			<article class="soon-card" id="shop-launch">
 				<p class="pill-tag"><?php esc_html_e( 'Shop · Coming Soon', 'shepherd-editorial' ); ?></p>
-				<h3><?php echo esc_html( $sue_open ? __( 'More Shepherd gear is on the way', 'shepherd-editorial' ) : __( 'Be first through the door', 'shepherd-editorial' ) ); ?></h3>
+				<h3><?php echo esc_html( $sue_open ? __( 'More Shepherd gear is on the way', 'shepherd-editorial' ) : __( 'Be first to shop', 'shepherd-editorial' ) ); ?></h3>
 				<p><?php echo esc_html( $sue_open ? __( 'Leave your email and we’ll tell you when new gear arrives at ShepherdGear.', 'shepherd-editorial' ) : __( 'Leave your email and we’ll tell you the day ShepherdGear opens.', 'shepherd-editorial' ) ); ?></p>
 				<?php echo sue_shortcode( 'su_newsletter', 'lead="shop-waitlist" source="home-shop" style="stacked" button="Get notified at launch"' ); // phpcs:ignore ?>
 			</article>
 		</div>
 		<?php if ( $sue_tools ) : ?>
-			<h3 class="tools-title"><?php esc_html_e( 'Four tools we’d look at first', 'shepherd-editorial' ); ?></h3>
+			<h3 class="tools-title"><?php esc_html_e( 'Four tools to start with', 'shepherd-editorial' ); ?></h3>
 			<ul class="product-grid">
 				<?php foreach ( $sue_tools as $sue_prod ) : ?>
 					<?php get_template_part( 'template-parts/cards/product', null, array( 'product' => $sue_prod ) ); ?>

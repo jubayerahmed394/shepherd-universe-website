@@ -13,12 +13,12 @@ defined( 'ABSPATH' ) || exit;
 	<div class="container">
 		<div class="standards__box">
 			<div class="standards__intro">
-				<h2 class="standards__title" id="standards-title"><?php esc_html_e( 'Editorial Standards & About', 'shepherd-editorial' ); ?></h2>
-				<p><?php esc_html_e( 'An independent magazine that grew out of a Facebook page for German Shepherd people.', 'shepherd-editorial' ); ?> <a href="<?php echo esc_url( sue_url( 'about' ) ); ?>"><?php esc_html_e( 'About us', 'shepherd-editorial' ); ?></a></p>
+				<h2 class="standards__title" id="standards-title"><?php esc_html_e( 'How we work', 'shepherd-editorial' ); ?></h2>
+				<p><?php esc_html_e( 'An independent magazine that grew out of a Facebook page for German Shepherd owners.', 'shepherd-editorial' ); ?> <a href="<?php echo esc_url( sue_url( 'about' ) ); ?>"><?php esc_html_e( 'About us', 'shepherd-editorial' ); ?></a></p>
 			</div>
 			<ul class="standards__list">
-				<li><?php echo sue_icon( 'book' ); // phpcs:ignore ?><span><?php esc_html_e( 'Research-backed, and we say so when experts disagree', 'shepherd-editorial' ); ?></span></li>
-				<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Brands can’t buy a good review', 'shepherd-editorial' ); ?></span></li>
+				<li><?php echo sue_icon( 'book' ); // phpcs:ignore ?><span><?php esc_html_e( 'Care guides that list their sources', 'shepherd-editorial' ); ?></span></li>
+				<li><?php echo sue_icon( 'check' ); // phpcs:ignore ?><span><?php esc_html_e( 'Sponsors never decide what we recommend', 'shepherd-editorial' ); ?></span></li>
 				<li><?php echo sue_icon( 'heart' ); // phpcs:ignore ?><span><?php esc_html_e( 'Reader photos only with permission', 'shepherd-editorial' ); ?></span></li>
 			</ul>
 			<a class="btn btn--line" href="<?php echo esc_url( sue_url( 'editorial-policy' ) ); ?>"><?php esc_html_e( 'Read our standards', 'shepherd-editorial' ); ?></a>
@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="container footer__top">
 		<div class="footer__brand">
 			<?php sue_wordmark( 'wordmark--light' ); ?>
-			<p><?php echo esc_html( sue_mod( 'footer_about', __( 'Shepherd Universe is an independent dog lifestyle magazine.', 'shepherd-editorial' ) ) ); ?></p>
+			<p><?php echo esc_html( sue_mod( 'footer_about', __( 'Shepherd Universe is an independent dog magazine.', 'shepherd-editorial' ) ) ); ?></p>
 			<?php $sue_mail = function_exists( 'su_setting' ) ? su_setting( 'public_email' ) : ''; ?>
 			<?php if ( $sue_mail ) : ?>
 				<p><a href="mailto:<?php echo esc_attr( antispambot( $sue_mail ) ); ?>"><?php echo esc_html( antispambot( $sue_mail ) ); ?></a></p>
@@ -59,12 +59,12 @@ defined( 'ABSPATH' ) || exit;
 		</nav>
 		<div class="footer__col footer__signup">
 			<h2 class="footer__heading"><?php esc_html_e( 'The weekly letter', 'shepherd-editorial' ); ?></h2>
-			<p><?php esc_html_e( 'Training, stories and honest gear picks. Free, and easy to leave.', 'shepherd-editorial' ); ?></p>
+			<p><?php esc_html_e( 'Training, stories and honest gear advice. Free, and easy to leave.', 'shepherd-editorial' ); ?></p>
 			<?php echo sue_shortcode( 'su_newsletter', 'source="footer" style="compact" button="Subscribe"' ); // phpcs:ignore ?>
 		</div>
 	</div>
 	<div class="container footer__bottom">
-		<p class="footer__legal-note"><?php esc_html_e( 'Some links on this site are affiliate links: we may earn a commission at no extra cost to you. Content is for general information and is not a substitute for advice from your veterinarian.', 'shepherd-editorial' ); ?></p>
+		<p class="footer__legal-note"><?php esc_html_e( 'Some links are affiliate links: we may earn a commission at no extra cost to you. Paid placements are labeled “Sponsored” or “Partner”. Our content is general information, not a substitute for advice from your veterinarian.', 'shepherd-editorial' ); ?></p>
 		<div class="footer__bar">
 			<p>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Shepherd Universe. <?php esc_html_e( 'All rights reserved.', 'shepherd-editorial' ); ?></p>
 			<nav aria-label="<?php esc_attr_e( 'Legal', 'shepherd-editorial' ); ?>"><?php sue_menu( 'footer_legal', 'footer__legal' ); ?></nav>

@@ -52,6 +52,11 @@ function sup_fields() {
 			'amazon_ca' => array( 'Amazon.ca tracking ID', 'text', '' ),
 			'amazon_au' => array( 'Amazon.com.au tracking ID', 'text', '' ),
 		),
+		'Ads: what an empty placement shows' => array(
+			'house_billboard' => array( 'Homepage billboard', 'select', 'Used only when no paid ad is running. Add paid ads under Shepherd Universe → Ads.', array( 'advertise' => '“Feature your dog brand here”', 'bundle' => 'The guide bundle', 'quiz' => 'The personality quiz', 'none' => 'Nothing (hide the slot)' ) ),
+			'house_feed'      => array( 'Homepage sponsored card', 'select', '', array( 'bundle' => 'The guide bundle', 'advertise' => '“Feature your dog brand here”', 'quiz' => 'The personality quiz', 'none' => 'Nothing (hide the slot)' ) ),
+			'house_article'   => array( 'Article card', 'select', '', array( 'bundle' => 'The guide bundle', 'advertise' => '“Feature your dog brand here”', 'quiz' => 'The personality quiz', 'none' => 'Nothing (hide the slot)' ) ),
+		),
 		'Analytics (loads only after cookie consent)' => array(
 			'ga4_id'     => array( 'Google Analytics 4 ID', 'text', 'Starts with G-' ),
 			'meta_pixel' => array( 'Meta Pixel ID', 'text', 'Numbers only' ),
@@ -183,6 +188,7 @@ function sup_home_page() {
 		'Menus'                      => 'nav-menus.php',
 		'Reels'                      => 'edit.php?post_type=su_reel',
 		'Breed profiles'             => 'edit.php?post_type=su_breed',
+		'Ads'                        => 'edit.php?post_type=su_ad',
 		'Affiliate & campaign links' => 'edit.php?post_type=su_link',
 		'Products'                   => 'edit.php?post_type=product',
 	);

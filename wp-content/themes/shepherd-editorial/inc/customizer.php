@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 function sue_home_sections() {
 	return array(
 		'hero'        => __( 'Hero (cover story) and offers', 'shepherd-editorial' ),
+		'billboard'   => __( 'Billboard ad under the cover story', 'shepherd-editorial' ),
 		'topics'      => __( 'Puppies, Training, Rescue tiles', 'shepherd-editorial' ),
 		'reels'       => __( 'Reels', 'shepherd-editorial' ),
 		'latest'      => __( 'Latest articles', 'shepherd-editorial' ),
@@ -19,6 +20,7 @@ function sue_home_sections() {
 		'puppies'     => __( 'Puppies', 'shepherd-editorial' ),
 		'wellness'    => __( 'Wellness & nutrition', 'shepherd-editorial' ),
 		'rescue'      => __( 'Rescue', 'shepherd-editorial' ),
+		'sports'      => __( 'Dog sports', 'shepherd-editorial' ),
 		'gear'        => __( 'Recommended Gear & Tools', 'shepherd-editorial' ),
 		'breeds'      => __( 'Popular breeds', 'shepherd-editorial' ),
 		'community'   => __( 'Submit your story', 'shepherd-editorial' ),
@@ -73,12 +75,12 @@ add_action(
 
 		// Newsletter.
 		$wp_customize->add_section( 'sue_news', array( 'title' => __( 'Newsletter band', 'shepherd-editorial' ), 'panel' => 'sue_panel' ) );
-		$text( 'news_title', __( 'Title', 'shepherd-editorial' ), 'sue_news', __( 'The Shepherd letter. Start with the free guide.', 'shepherd-editorial' ) );
-		$text( 'news_text', __( 'Text', 'shepherd-editorial' ), 'sue_news', __( 'One useful email a week: training that works, real owner stories and honest gear picks. Start with our free PDF, “10 Mistakes New Shepherd Owners Make”.', 'shepherd-editorial' ), 'textarea' );
+		$text( 'news_title', __( 'Title', 'shepherd-editorial' ), 'sue_news', __( 'The weekly letter for dog people', 'shepherd-editorial' ) );
+		$text( 'news_text', __( 'Text', 'shepherd-editorial' ), 'sue_news', __( 'One useful email a week: practical training, good stories and honest gear advice. Sign up and get our free PDF, “10 Mistakes New Shepherd Owners Make”.', 'shepherd-editorial' ), 'textarea' );
 
 		// Footer.
 		$wp_customize->add_section( 'sue_footer', array( 'title' => __( 'Footer', 'shepherd-editorial' ), 'panel' => 'sue_panel' ) );
-		$text( 'footer_about', __( 'About text', 'shepherd-editorial' ), 'sue_footer', __( 'Shepherd Universe is an independent dog lifestyle magazine. We started with German Shepherds, and they’re still at the heart of everything we publish: stories, training, wellness and honest gear advice.', 'shepherd-editorial' ), 'textarea' );
+		$text( 'footer_about', __( 'About text', 'shepherd-editorial' ), 'sue_footer', __( 'Shepherd Universe is an independent dog magazine: stories, guides, sports, lifestyle and honest gear advice. We started with German Shepherds, and they still lead the pack.', 'shepherd-editorial' ), 'textarea' );
 	}
 );
 

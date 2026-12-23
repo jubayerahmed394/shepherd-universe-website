@@ -42,7 +42,7 @@ defined( 'ABSPATH' ) || exit;
 			<form role="search" method="get" class="site-search__form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<label class="screen-reader-text" for="site-search-input"><?php esc_html_e( 'Search Shepherd Universe', 'shepherd-editorial' ); ?></label>
 				<?php echo sue_icon( 'search' ); // phpcs:ignore ?>
-				<input id="site-search-input" type="search" name="s" placeholder="<?php esc_attr_e( 'Search puppies, training, shedding…', 'shepherd-editorial' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
+				<input id="site-search-input" type="search" name="s" placeholder="<?php esc_attr_e( 'Search guides, stories and gear', 'shepherd-editorial' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
 				<button class="btn btn--espresso btn--sm" type="submit"><?php esc_html_e( 'Search', 'shepherd-editorial' ); ?></button>
 			</form>
 		</div>

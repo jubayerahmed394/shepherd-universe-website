@@ -1,13 +1,13 @@
 === home
 title: Home
-seo: Shepherd Universe: German Shepherd Training, Care & Stories
-desc: The magazine for German Shepherd owners: puppy help, training, wellness, rescue advice, real stories and honest gear guides.
+seo: Shepherd Universe: Dog Stories, Guides, Sports and Gear
+desc: An independent dog magazine for German Shepherd owners and dog lovers: stories, care guides, training, sports, lifestyle and honest gear advice.
 
 The homepage is built from sections. To change its text or switch sections on and off, go to Appearance, Customize, Shepherd Universe.
 === magazine
 title: All Articles
 seo: All Articles
-desc: Every Shepherd Universe article in one place: stories, training, wellness, nutrition, breeds, lifestyle and product guides for dog owners.
+desc: Every Shepherd Universe article in one place: stories, care guides, training, sports, lifestyle and gear advice for dog owners.
 === stories
 title: Stories
 template: hub
@@ -21,7 +21,7 @@ title: Dog Breeds
 template: hub
 hub: breeds
 image: gsd-running
-subtitle: What they’re really like to live with, including the parts the ads leave out.
+subtitle: What each breed is really like to live with, including the hard parts.
 seo: Dog Breeds: Honest Profiles and Buying Advice
 desc: Honest dog breed profiles covering temperament, exercise, coat, health and who each breed suits, plus advice on choosing a breeder or a rescue.
 
@@ -79,16 +79,87 @@ title: Lifestyle
 template: hub
 hub: lifestyle
 image: gsd-stick-walk
-subtitle: Homes, travel, seasons and the small rituals of life with a dog.
+subtitle: Home, travel and the everyday rituals of life with a dog.
 seo: Dog Lifestyle: Home, Travel and Everyday Life
-desc: Life with dogs, in small homes, on road trips and through the seasons. Practical ideas for owners who take their dog almost everywhere.
+desc: Everyday life with dogs, from small homes to long road trips. Practical ideas for owners who take their dog almost everywhere.
+=== sports
+title: Dog Sports
+template: hub
+hub: sports
+image: gsd-garden-run
+subtitle: Agility, rally, scent work and more. Clear starting points for dogs who need a job, and for people who’ve never competed.
+seo: Dog Sports: Agility, Rally, Scent Work and Tracking
+desc: Beginner-friendly dog sports guides: agility, rally obedience, scent work, tracking, herding and IGP, with age limits, first steps and safety advice.
+=== guides
+title: Guides
+image: gsd-friendly
+template: landing
+seo: Dog Care Guides: Puppies, Training, Health and Food
+desc: Find the right dog care guide: puppies, training, wellness, nutrition, rescue and breeds. Practical, plain-English help for everyday life with a dog.
+
+::: lp-hero
+::: container lp-hero__grid
+:::
+{eyebrow} Guides
+# Good answers for everyday dog life
+{lp-hero__dek} Clear, practical help for each stage, from the first night home to the senior years. Pick a topic, or start with the essentials.
+[btn New here? Start with these](/start-here/)
+:::
+::: lp-hero__img
+![A red and black German Shepherd with a soft expression](img:gsd-friendly)
+:::
+:::
+:::
+::: section
+::: container
+{lp-title} ## Choose a topic
+::: lp-cards
+::: lp-card
+### Puppies
+The first week, biting, sleep, ears and good habits for year one.
+[Read puppy guides](/puppies/)
+:::
+::: lp-card
+### Training
+Loose-leash walking, recall, settling and exercise by age.
+[Read training guides](/training/)
+:::
+::: lp-card
+### Wellness
+Coat care, safe chews and the warning signs every owner should know.
+[Read wellness guides](/wellness/)
+:::
+::: lp-card
+### Nutrition
+How much to feed, how often, and which foods are dangerous.
+[Read nutrition guides](/nutrition/)
+:::
+::: lp-card
+### Rescue
+Questions to ask, the first 30 days and what fostering involves.
+[Read rescue guides](/rescue/)
+:::
+::: lp-card
+### Dog breeds
+Honest profiles, including the parts that are hard work.
+[Explore breeds](/breeds/)
+:::
+:::
+:::
+:::
+::: section section--paper
+::: container
+{lp-title} ## Start with the essentials
+[su_stories tag="start-here" count="6"]
+:::
+:::
 === product-reviews
-title: Product Reviews
+title: Gear Guides
 template: hub
 hub: product-reviews
 image: gsd-chew
-subtitle: What to buy, what to skip and how to choose. We tell you when we’ve tested something, and when we haven’t.
-seo: Dog Product Reviews and Buying Guides
+subtitle: What to buy, what to skip and how to choose. If we haven’t tested something ourselves, we say so.
+seo: Dog Gear Guides: What to Buy and What to Skip
 desc: Honest buying guides for dog owners: brushes, toys and gear for German Shepherds and other breeds, with clear advice on what to look for.
 === start-here
 title: Start Here
@@ -150,7 +221,7 @@ desc: Download the free PDF guide to the ten most common mistakes new German She
 :::
 {eyebrow} Free PDF guide
 # 10 mistakes new Shepherd owners make
-{lp-hero__dek} Most German Shepherd problems start small. Here are the ten we see most often, and how to fix each one, starting today.
+{lp-hero__dek} Most German Shepherd problems start small. Here are ten common mistakes, and how to fix each one, starting today.
 [su_newsletter lead="free-guide" source="free-guide-page" style="inline" button="Send me the guide"]
 :::
 ::: lp-hero__cover
@@ -261,7 +332,7 @@ Missed one? Carry on with the next. Nobody is counting except your dog.
 :::
 ::: lp-card
 ### 3. Share your progress
-Post your wins, and your disasters, with other Shepherd owners on [our Facebook page](https://www.facebook.com/share/19zCbAqksg/).
+Post your wins, and your setbacks, with other Shepherd owners on [our Facebook page](https://www.facebook.com/share/19zCbAqksg/).
 :::
 :::
 :::
@@ -280,14 +351,14 @@ title: Submit Your Story
 template: landing
 image: gsd-waiting
 seo: Submit Your Dog’s Story, Photo or Video
-desc: Send us a photo, a video link or a clip and a short story about your dog. Each week we feature one dog from the Shepherd Universe community.
+desc: Send us a photo, a video link or a clip and a short story about your dog. We plan to feature one dog from our community every week.
 
 ::: lp-hero lp-hero--ember
 ::: container lp-hero__grid
 :::
 {eyebrow} From the community
 # Submit your story
-{lp-hero__dek} First walks, senior years, a rescue who finally slept through the night. Every week we feature one dog from our community. Yours could be next.
+{lp-hero__dek} First walks, senior years, a rescue who finally slept through the night. Tell us about yours. We plan to feature one dog from our community every week.
 [btn Submit your story](#nominate)
 :::
 ::: lp-hero__img
@@ -462,7 +533,7 @@ desc: Join the Shepherd Club, a friendly community for German Shepherd owners an
 :::
 {eyebrow} Community
 # The Shepherd Club
-{lp-hero__dek} Our Facebook page is where Shepherd people swap photos and advice. Come for the ridiculous sleeping positions. Stay for the good advice.
+{lp-hero__dek} Our Facebook page is where Shepherd owners swap photos, stories and advice. Come for the ridiculous sleeping positions. Stay for the company.
 [btn Follow us on Facebook](https://www.facebook.com/share/19zCbAqksg/)
 :::
 ::: lp-hero__img
@@ -476,7 +547,7 @@ desc: Join the Shepherd Club, a friendly community for German Shepherd owners an
 ::: lp-cards
 ::: lp-card
 ### Submit your story
-Send a photo or video and a few lines. We feature one dog every week.
+Send a photo or video and a few lines. We plan to feature one dog every week.
 [Submit your story](/dog-of-the-week/)
 :::
 ::: lp-card
@@ -518,7 +589,7 @@ desc: Work with an independent magazine for German Shepherd owners in the US and
 :::
 {eyebrow} For brands
 # Meet owners who treat their dogs like family
-{lp-hero__dek} Shepherd Universe is written for German Shepherd owners, first of all in the United States. We work with a small number of brands whose products we’d be happy to recommend to a friend.
+{lp-hero__dek} Shepherd Universe is a magazine for German Shepherd owners and other dog people in the US, the UK, Canada and Australia. We work with a small number of brands whose products suit our readers.
 [btn Start a conversation](#inquiry)
 :::
 ::: lp-hero__img
@@ -528,8 +599,12 @@ desc: Work with an independent magazine for German Shepherd owners in the US and
 :::
 ::: section
 ::: container
-{lp-title} ## What we can do together
+{lp-title} ## Ways to work together
 ::: lp-cards
+::: lp-card
+### Billboard and card ads
+A clearly labeled place on the homepage or inside our articles. [See placements and book](/advertise/).
+:::
 ::: lp-card
 ### Sponsored stories
 A useful, well-made article or video built around your expertise, clearly labeled.
@@ -547,12 +622,8 @@ Posts, Reels and giveaways for the Facebook community, using the platform’s pa
 One sponsor per issue, written in our voice.
 :::
 ::: lp-card
-### Affiliate partnerships
-A place in the relevant buying guide, if the product earns it.
-:::
-::: lp-card
-### Long-term partnerships
-Series, seasonal programs and co-created products.
+### Affiliates and series
+A place in a relevant buying guide if the product earns it, or a series we plan together.
 :::
 :::
 :::
@@ -574,9 +645,72 @@ Check the media kit box in the form and we’ll send current audience figures, f
 :::
 :::
 :::
+=== advertise
+title: Advertise
+template: landing
+image: gsd-hero
+seo: Advertise With Shepherd Universe: Ads and Sponsorship
+desc: Book a clearly labeled ad on Shepherd Universe: homepage billboard, sponsored card or article placement. See the formats and rules, then send a request.
+
+::: lp-hero
+::: container lp-hero__grid
+:::
+{eyebrow} Advertise and sponsor
+# Put your brand where dog people read
+{lp-hero__dek} Three simple placements, one advertiser at a time in each. Always labeled, never a pop-up, and reviewed by us before it runs.
+[btn Request a placement](#book)
+:::
+::: lp-hero__img
+![German Shepherd standing in a meadow in warm evening light](img:gsd-hero)
+:::
+:::
+:::
+::: section
+::: container
+{lp-title} ## Choose a placement
+::: lp-cards
+::: lp-card
+### Homepage billboard
+The widest placement, right under the cover story. Best for a launch or a seasonal offer.
+:::
+::: lp-card
+### Homepage sponsored card
+A compact card beside our latest articles. Best for a single product or offer.
+:::
+::: lp-card
+### Article card
+Shown after the text of our articles, once the reader has finished. Best for steady visibility.
+:::
+:::
+{ad-demo-title} ### What a billboard looks like
+[su_spot_preview]
+:::
+:::
+::: section section--paper
+::: container lp-two
+:::
+{lp-title} ## How it works
+1. **Send your request.** Choose a placement and dates, and add your image and text
+2. **We review it.** We check that it suits our readers and reply with availability and price
+3. **You approve.** We agree on dates and price in writing before anything runs
+4. **Your ad goes live.** When it ends, we send you the number of clicks
+<h2 class="lp-title" id="rules">Ad rules</h2>
+- Every ad carries the word “Sponsored” or “Partner”
+- No pop-ups, autoplay video, sound or tracking code
+- No shock, prong or choke collars, and no puppy sales
+- No health claims without evidence, and no gambling, adult, political or misleading ads
+- An ad never changes what we write or recommend
+Looking for a sponsored story, a review or a longer project? See [brand partnerships](/partners/). Or email [info@shepherduniverse.com](mailto:info@shepherduniverse.com).
+:::
+::: lp-panel
+<h2 id="book">Request a placement</h2>
+[su_ad_form]
+:::
+:::
+:::
 === about
 title: About Shepherd Universe
-subtitle: An independent dog lifestyle magazine that started with one very serious breed.
+subtitle: An independent dog magazine that started with one very serious breed.
 image: gsd-portrait
 seo: About Shepherd Universe
 desc: Shepherd Universe is an independent dog lifestyle magazine. Meet the idea behind it, what we publish, how we earn money and what we stand for.
@@ -590,7 +724,8 @@ This website is the next step. It’s a place for the things that don’t fit in
 - **[Stories](/stories/)** about famous dogs, working dogs and yours
 - **[Training](/training/)** that’s kind, clear and possible on a Tuesday evening
 - **[Wellness](/wellness/)** and **[nutrition](/nutrition/)** guides that help you ask your vet better questions
-- **[Product guides](/product-reviews/)** that tell you what to look for, and what to skip
+- **[Sports](/sports/)** and **[lifestyle](/lifestyle/)** ideas, from a first agility class to life in a small home
+- **[Gear guides](/product-reviews/)** that tell you what to look for, and what to skip
 
 We started with German Shepherds and now we’re adding other breeds, because good care has no breed standard.
 
@@ -618,7 +753,7 @@ desc: Contact the Shepherd Universe team with questions, corrections, story idea
 ## Other ways to reach us
 
 - **Email:** [info@shepherduniverse.com](mailto:info@shepherduniverse.com)
-- **Brands and agencies:** use the [partnership form](/partners/)
+- **Brands and agencies:** [book an ad](/advertise/) or [ask about a partnership](/partners/)
 - **Your dog’s story:** send photos and videos [here](/dog-of-the-week/)
 - **Facebook:** message us through [our page](https://www.facebook.com/share/19zCbAqksg/)
 === editorial-policy
@@ -646,6 +781,8 @@ We explain how we chose. If we’ve tested a product ourselves, we say how. If w
 ## Sponsored content
 
 Sponsored articles, posts and emails are clearly labeled. Sponsors may check facts about their product, but don’t approve our conclusions.
+
+Ads appear only in marked places and carry the word “Sponsored” or “Partner”. We review every ad before it runs. An ad isn’t a recommendation, and advertisers have no say in our articles. The rules are on our [advertising page](/advertise/).
 
 ## Stories and photos
 
@@ -701,6 +838,7 @@ This policy explains how Shepherd Universe (“we”) handles personal data on s
 | Sign up for emails, a guide, a challenge or a waitlist | Email address, first name if given, what you signed up for, the date | To send what you asked for and our weekly email |
 | Take the quiz and enter your email | The above, plus your quiz result | To send tips that match it |
 | Send a message or partnership inquiry | Name, email, company if given, your message | To reply |
+| Request an ad | Name, email, brand, ad text, link and image | To review the request, reply and run the ad if we agree |
 | Submit your story | Name, email, location if given, your story, photo and video | To choose and publish features, with your permission |
 | Leave a comment | Name, email, comment, IP address | To show the comment and prevent spam |
 | Visit the site | Technical data in server logs, such as IP address and browser type | Security and keeping the site running |
@@ -724,7 +862,7 @@ We don’t sell your personal data. These providers may process data outside you
 ## How long we keep it
 
 - **Email subscribers:** until you unsubscribe, plus a short record so that we don’t email you again
-- **Messages:** up to 24 months after our last contact
+- **Messages and ad requests:** up to 24 months after our last contact
 - **Story submissions:** up to 12 months if not used. Published features stay online until you ask us to remove them
 
 ## Your rights
@@ -803,6 +941,10 @@ Please follow our [community guidelines](/community-guidelines/). We may remove 
 ## Digital products
 
 Digital guides are sold through a checkout provider, currently Shopify, whose terms apply to payment and delivery. A purchase gives one household the right to use the guide. If something is wrong with your download, [contact us](/contact/) and we’ll put it right. Nothing here limits the consumer rights you have by law.
+
+## Advertising
+
+An ad request isn’t a booking. An ad runs only after we’ve reviewed it and agreed on dates and price in writing. We may decline or remove an ad that breaks our [ad rules](/advertise/#rules). Advertisers confirm that they own or may use everything they send us.
 
 ## Links to other sites
 

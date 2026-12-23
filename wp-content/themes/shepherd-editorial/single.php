@@ -84,6 +84,7 @@ while ( have_posts() ) :
 		</div>
 
 		<div class="container container--narrow">
+			<?php echo function_exists( 'su_spot' ) ? su_spot( 'article' ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php get_template_part( 'template-parts/sections/inline-signup' ); ?>
 			<div class="author-box">
 				<?php echo '<span class="author-box__mark" aria-hidden="true">' . sue_icon( 'paw' ) . '</span>'; ?>

@@ -43,6 +43,12 @@
 		if ( e.key !== 'Escape' ) { return; }
 		if ( drawer && ! drawer.hidden ) { setDrawer( false ); }
 		if ( search && ! search.hidden ) { setSearch( false ); toggle.focus(); }
+		$$( '.primary-nav .is-open' ).forEach( function ( li ) {
+			var btn = $( '.submenu-toggle', li );
+			li.classList.remove( 'is-open' );
+			btn.setAttribute( 'aria-expanded', 'false' );
+			btn.focus();
+		} );
 	} );
 
 	// Submenus.
