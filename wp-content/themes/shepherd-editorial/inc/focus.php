@@ -46,6 +46,7 @@ function sue_head_boxes() {
 		'gsd-snow'           => array( 31, 90, 9, 66 ),
 		'gsd-stick-walk'     => array( 8, 93, 15, 50 ),
 		'gsd-waiting'        => array( 42, 78, 7, 76 ),
+		'beagle-harness'     => array( 26, 48, 30, 62 ),
 		'huskies-harness'    => array( 20, 92, 4, 62 ),
 		'husky-blue'         => array( 34, 82, 6, 82 ),
 		'lab-heather'        => array( 44, 70, 9, 45 ),
