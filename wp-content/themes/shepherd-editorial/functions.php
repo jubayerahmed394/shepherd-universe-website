@@ -18,6 +18,7 @@ require_once SUE_DIR . '/inc/navigation.php';
 require_once SUE_DIR . '/inc/customizer.php';
 require_once SUE_DIR . '/inc/hub-meta.php';
 require_once SUE_DIR . '/inc/focus.php';
+require_once SUE_DIR . '/inc/share-image.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once SUE_DIR . '/inc/woocommerce.php';

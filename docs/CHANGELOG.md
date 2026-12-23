@@ -5,6 +5,7 @@
 - Homepage: a line at the top says what the site is. Buttons for the guide bundle say it isn't on sale yet.
 - Sports guides no longer carry the "No vet has reviewed this article" line. Health, nutrition and puppy guides keep it.
 - Privacy policy names the regulators in Canada and Australia. The affiliate page tells UK, Canadian and Australian readers what to do.
+- Link previews on Facebook: every page now has a 1200 × 630 JPEG with the dog's head in view (`inc/share-image.php`, files in uploads/share/). Before, they were WebP files labeled as JPEG.
 - Kit test 6 reached the Hostinger inbox with SPF, DKIM and DMARC passing. The December 30 newsletter is still a draft.
 
 ## 2026-12-23: Final design and content check
