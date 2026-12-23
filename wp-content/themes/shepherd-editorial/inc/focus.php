@@ -43,7 +43,7 @@ function sue_head_boxes() {
 		'gsd-resting'        => array( 58, 81, 8, 52 ),
 		'gsd-running'        => array( 53, 78, 10, 50 ),
 		'gsd-sitting'        => array( 26, 50, 0, 43 ),
-		'gsd-snow'           => array( 31, 90, 7, 64 ),
+		'gsd-snow'           => array( 31, 90, 9, 66 ),
 		'gsd-stick-walk'     => array( 8, 93, 15, 50 ),
 		'gsd-waiting'        => array( 42, 78, 7, 76 ),
 		'huskies-harness'    => array( 20, 92, 4, 62 ),
