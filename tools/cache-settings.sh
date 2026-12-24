@@ -8,9 +8,9 @@ o cache-priv 0
 o cache-commenter 0
 o cache-rest 0
 o cache-mobile 0
-o cache-ttl_pub 28800       # 8 hours
-o cache-ttl_frontpage 28800
-o cache-ttl_feed 28800
+o cache-ttl_pub 172800      # 2 days; a new day clears everything anyway
+o cache-ttl_frontpage 172800
+o cache-ttl_feed 172800
 o purge-upgrade 1
 o purge-stale 1             # keep serving the old copy while a new one is built
 o purge-post_all 1          # hubs, homepage and "keep reading" lists all change with a post

@@ -1,10 +1,10 @@
 # Changelog
 
-## 2026-12-24: indexing fixes and full-page cache (plugin 1.7.4)
+## 2026-12-24: indexing fixes and full-page cache (plugin 1.7.5)
 - **Duplicates:** made-up page numbers (`/about/page/2/`, `/page/2/`) showed the same page again with status 200. They now 301 to the first page. Page 2 and 3 of the German Shepherd hub have their own canonical address and description.
 - **404s:** addresses of the first site version now 301 to their successor; the old directory, saved articles and sample pages answer 410.
 - Old category addresses use 301 instead of 302. Feeds and gear category pages are `noindex`.
-- **Cache:** LiteSpeed Cache keeps full pages (`tools/cache-settings.sh`), cleared on content, menu, settings, ad and link changes and once per day. `tools/warm-cache.sh` fills it after a deploy. Forms, `/go/`, `/visit/`, cart and member lessons are never kept.
+- **Cache:** LiteSpeed Cache keeps full pages (`tools/cache-settings.sh`), cleared on content, menu, settings, ad and link changes and once per day. `tools/warm-cache.sh` fills it after a deploy and once an hour (server cron), and WordPress jobs run from a server cron every 15 minutes. Forms, `/go/`, `/visit/`, cart and member lessons are never kept.
 
 ## 2026-12-23: Bundle staged, "publishing pending PDF verification" (plugin 1.7.3)
 - The Gumroad link is saved, but the buy button needs a second switch, "The Gumroad listing is checked and ready to sell". The owner's overview shows the status; visitors still see "Checkout opens soon".

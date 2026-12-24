@@ -13,6 +13,7 @@ add_action(
 	static function () {
 		if ( isset( $_GET['su_msg'] ) || preg_match( '#^(go|visit)(/|$)#', sup_request_path() ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			do_action( 'litespeed_control_set_nocache', 'personal reply or counted link' );
+			nocache_headers(); // The CDN in front keeps public pages too.
 		}
 	},
 	-20
