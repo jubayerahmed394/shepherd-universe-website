@@ -240,7 +240,7 @@ add_action(
 				'german-shepherds' => 'german-shepherd',
 			)[ get_queried_object()->slug ?? '' ] ?? '';
 			if ( $to ) {
-				wp_safe_redirect( home_url( '/' . $to . '/' ), 302 );
+				wp_safe_redirect( home_url( '/' . $to . '/' ), 301 );
 				exit;
 			}
 		}
